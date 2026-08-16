@@ -1,0 +1,28 @@
+# Data and results — never commit. Partition and other frozen
+# artifacts live under these trees; they are pinned by
+# results/immutable_checksums.json, not by git.
+data/
+results/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

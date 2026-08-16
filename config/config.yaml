@@ -113,6 +113,17 @@ features:
 
 models:
   enet_l1_ratio: [0.01, 0.05, 0.1, 0.3, 0.5, 0.9, 0.99]
+  # 0c selected l1_ratio was bimodal at the old bounds (89 at 0.1, 59 at 0.99).
+  # 0.7 and 0.95 had zero selections in the 150-fit diagnostic, so no fit
+  # outcome depends on their removal, but the grids are not strictly nested.
+  enet_l1_ratio_previous: [0.1, 0.5, 0.7, 0.9, 0.95, 0.99]
+  enet_l1_ratio_dropped: [0.7, 0.95]
+  enet_l1_ratio_added: [0.01, 0.05, 0.3]
+  enet_l1_ratio_note: >
+    l1_ratio 0.7 and 0.95 were dropped from the grid alongside the additions
+    (0.01, 0.05, 0.3). Both dropped values had zero selections in the 150-fit
+    diagnostic, so no fit outcome depends on their removal, but the grids are
+    not strictly nested.
   enet_n_alphas: 10
   enet_inner_cv: 3
   enet_max_iter: 2000
