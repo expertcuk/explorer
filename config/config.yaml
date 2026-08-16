@@ -1,0 +1,135 @@
+# ALL thresholds, seeds, paths. Nothing hardcoded in code.
+seed: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  results: results
+
+download:
+  # Never re-download a cached file inside a run. sha256 is recorded on first fetch.
+  sources:
+    gdsc2_dose_response:
+      filename: GDSC2_fitted_dose_response_27Oct23.xlsx
+      urls:
+        - https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.5/GDSC2_fitted_dose_response_27Oct23.xlsx
+        - https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.4/GDSC2_fitted_dose_response_24Jul22.xlsx
+      sha256: null
+    gdsc_cell_lines:
+      filename: Cell_Lines_Details.xlsx
+      urls:
+        - https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.5/Cell_Lines_Details.xlsx
+        - https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.4/Cell_Lines_Details.xlsx
+      sha256: null
+    gdsc_compounds:
+      filename: screened_compounds_rel_8.5.csv
+      urls:
+        - https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.5/screened_compounds_rel_8.5.csv
+        - https://www.cancerrxgene.org/api/compounds?download=1
+      sha256: null
+    cmp_model_list:
+      filename: model_list.csv.gz
+      urls:
+        - https://cog.sanger.ac.uk/cmp/download/model_list_latest.csv.gz
+        - https://cog.sanger.ac.uk/cmp/download/model_list.csv.gz
+      sha256: null
+    depmap_model:
+      filename: Model.csv
+      urls:
+        - https://ndownloader.figshare.com/files/46489732
+      sha256: null
+    depmap_expression:
+      filename: OmicsExpressionProteinCodingGenesTPMLogp1.csv
+      urls:
+        - https://ndownloader.figshare.com/files/46490878
+      sha256: null
+    depmap_mutations:
+      filename: OmicsSomaticMutations.csv
+      urls:
+        - https://ndownloader.figshare.com/files/46500367
+      sha256: null
+    depmap_mutations_hotspot:
+      filename: OmicsSomaticMutationsMatrixHotspot.csv
+      urls:
+        - https://ndownloader.figshare.com/files/46500379
+      sha256: null
+    depmap_copy_number:
+      filename: OmicsCNGene.csv
+      urls:
+        - https://ndownloader.figshare.com/files/46489771
+      sha256: null
+    ctrpv2_archive:
+      filename: CTRPv2.0_2015_ctd2_ExpandedDataset.zip
+      urls:
+        - https://ctd2-data.nci.nih.gov/Public/Broad/CTRPv2.0_2015_ctd2_ExpandedDataset/CTRPv2.0_2015_ctd2_ExpandedDataset.zip
+        - ftp://caftpd.nci.nih.gov/pub/OCG-DCC/CTD2/Broad/CTRPv2.0_2015_ctd2_ExpandedDataset/CTRPv2.0_2015_ctd2_ExpandedDataset.zip
+        - https://ocg.cancer.gov/sites/default/files/CTRPv2.0_2015_ctd2_ExpandedDataset.zip
+      sha256: null
+      min_bytes: 1000000
+    cellosaurus:
+      filename: cellosaurus.txt
+      urls:
+        - https://ftp.expasy.org/databases/cellosaurus/cellosaurus.txt
+        - https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/docs/cellosaurus.txt
+      sha256: null
+
+harmonize:
+  min_match_rate: 0.70
+
+clean:
+  dataset: GDSC2
+  target_column: AUC
+  fit_statistic_column: RMSE
+  max_rmse: 0.3
+  sign_check:
+    drug_names:
+      - vemurafenib
+      - plx-4032
+      - plx4032
+      - plx 4032
+      # GDSC2 does not screen vemurafenib by name; these are the GDSC2 BRAF
+      # V600E inhibitors used for the same sign-convention assertion.
+      - plx-4720
+      - plx4720
+      - dabrafenib
+    mutation_gene: BRAF
+    alpha: 0.05
+
+partition:
+  frozen_fraction: 0.15
+  n_folds: 5
+  # Drug axis is a config flag defaulting to off — not a rewrite if later reinstated.
+  freeze_drugs: false
+  frozen_drug_fraction: 0.20
+  sanity_compounds_pin_to_development:
+    - vemurafenib
+    - lapatinib
+  lineage_min_n: 10
+
+features:
+  top_k_genes: 1500
+  lineage_min_n: 10
+
+models:
+  enet_l1_ratio: [0.01, 0.05, 0.1, 0.3, 0.5, 0.9, 0.99]
+  enet_n_alphas: 10
+  enet_inner_cv: 3
+  enet_max_iter: 2000
+  ridge_alphas: [0.001, 0.01, 0.1, 1, 10, 100, 1000, 10000]
+  ridge_inner_cv: 5
+  n_jobs: -1
+
+evaluation:
+  min_n_cell_lines: 100
+  min_auc_iqr: 0.015321  # frozen from training-fold 10th percentile
+  spearman_thresholds: [0.2, 0.3, 0.4]
+  n_bootstrap: 1000
+  rho_min: 0.1
+  max_ceiling_ci_width: 0.3
+  n_shared_min: 50
+
+# Block 0c — sampled regularization diagnostic. Not part of the default run.
+block0c:
+  n_drugs: 30
+  determinism_atol: 1.0e-10
