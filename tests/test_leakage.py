@@ -183,9 +183,10 @@ def test_baseline_means_from_training_rows_alone():
     saved = json.loads(path.read_text(encoding="utf-8"))
     pairs = load_development_pairs(cfg)
     for fold_s, stats in saved.items():
+        if not str(fold_s).isdigit():
+            continue
         fold = int(fold_s)
         train = pairs.loc[pairs["fold"].ne(fold)]
-        test_cells = set(pairs.loc[pairs["fold"].eq(fold), "cell_id"].astype(str))
         assert abs(stats["global_mean"] - float(train["auc"].mean())) < 1e-10
 
         drug_means = train.groupby("drug_id")["auc"].mean()
@@ -196,15 +197,12 @@ def test_baseline_means_from_training_rows_alone():
             )
             assert abs(mu - float(drug_means.loc[drug_id])) < 1e-10
 
-        cell_means = train.groupby(train["cell_id"].astype(str))["auc"].mean()
-        stored_cells = set(stats["cell_means"])
-        assert stored_cells.isdisjoint(test_cells), (
-            f"fold {fold} cell means include test-fold cells: "
-            f"{sorted(stored_cells & test_cells)[:5]}"
+        # B2 deleted: per-cell mean deviation is undefined under a cell-blind
+        # split (the test cell has no training responses). Do not re-add
+        # cell_means or pred_b2.
+        assert "cell_means" not in stats, (
+            f"fold {fold} still stores cell_means; B2 was removed and must stay gone"
         )
-        for cell_id, mu in stats["cell_means"].items():
-            assert cell_id in cell_means.index, f"fold {fold} cell mean for unseen cell {cell_id}"
-            assert abs(mu - float(cell_means.loc[cell_id])) < 1e-10
 
 
 def test_gene_selection_index_differs_across_folds():
@@ -216,3 +214,76 @@ def test_gene_selection_index_differs_across_folds():
     assert len(folds) >= 2
     indices = [tuple(load_fold_transform(directory, f).gene_index.tolist()) for f in folds]
     assert len(set(indices)) > 1, "gene-selection index is identical across folds"
+
+
+def test_two_stage_stage2_never_sees_test_residuals():
+    """Stage-1 residuals are train-only; poisoning test y must not change stage 2."""
+    from sklearn.linear_model import RidgeCV
+
+    from drugresp.two_stage_full import (
+        _fit_one_two_stage_fold,
+        assert_train_only_residuals,
+        stage1_training_residuals,
+    )
+
+    rng = np.random.RandomState(0)
+    n_train, n_test, p_lin, p_gene = 40, 12, 5, 8
+    D_tr = rng.randn(n_train, p_lin)
+    D_te = rng.randn(n_test, p_lin)
+    X_tr = rng.randn(n_train, p_gene)
+    X_te = rng.randn(n_test, p_gene)
+    beta = rng.randn(p_lin)
+    y_tr = D_tr @ beta + 0.1 * rng.randn(n_train)
+    y_te = rng.randn(n_test)
+    y_te_poison = y_te + 100.0
+    gene_names = [f"G{i}" for i in range(p_gene)]
+    alphas = np.logspace(-2, 2, 8)
+    kwargs = dict(
+        drug_id=1,
+        fold=0,
+        D_train=D_tr,
+        X_train=X_tr,
+        y_train=y_tr,
+        D_test=D_te,
+        X_test=X_te,
+        test_cell_ids=[f"c{i}" for i in range(n_test)],
+        gene_names=gene_names,
+        alphas=alphas,
+        inner_cv=3,
+        stage2="ridge",
+        l1_ratio=[0.5],
+        n_alphas=5,
+        max_iter=2000,
+        seed=42,
+        persist_top_k=200,
+    )
+    clean = _fit_one_two_stage_fold(test_auc=y_te, **kwargs)
+    poisoned = _fit_one_two_stage_fold(test_auc=y_te_poison, **kwargs)
+    assert not clean["skipped"] and not poisoned["skipped"]
+    np.testing.assert_allclose(
+        clean["pred"]["pred_2s_ridge"].to_numpy(),
+        poisoned["pred"]["pred_2s_ridge"].to_numpy(),
+        atol=0.0,
+        rtol=0.0,
+        err_msg="stage-2 test predictions changed when test y was poisoned",
+    )
+    np.testing.assert_allclose(
+        clean["pred"]["pred_lineage_stage1"].to_numpy(),
+        poisoned["pred"]["pred_lineage_stage1"].to_numpy(),
+        atol=0.0,
+        rtol=0.0,
+    )
+    assert clean["meta"]["n_train_cells"] == n_train
+    assert clean["meta"]["n_test_cells"] == n_test
+
+    model = RidgeCV(alphas=alphas, cv=3, scoring="neg_mean_squared_error", fit_intercept=True)
+    model.fit(D_tr, y_tr)
+    resid = stage1_training_residuals(model, D_tr, y_tr)
+    assert resid.shape[0] == n_train
+    assert_train_only_residuals(n_resid=resid.shape[0], n_train=n_train, n_test=n_test)
+    with pytest.raises(ValueError, match="test residuals"):
+        stage1_training_residuals(model, D_tr, np.concatenate([y_tr, y_te]))
+    with pytest.raises(RuntimeError, match="include test cells"):
+        assert_train_only_residuals(n_resid=n_train + n_test, n_train=n_train, n_test=n_test)
+    with pytest.raises(RuntimeError, match="expected n_train"):
+        assert_train_only_residuals(n_resid=n_train + 1, n_train=n_train, n_test=n_test)

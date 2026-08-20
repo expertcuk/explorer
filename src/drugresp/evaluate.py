@@ -18,6 +18,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 def within_group_spearman(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    """Pooled Spearman. Biased under fold-varying levels; kept for old-metric tables."""
     y_true = np.asarray(y_true, dtype=np.float64)
     y_pred = np.asarray(y_pred, dtype=np.float64)
     mask = np.isfinite(y_true) & np.isfinite(y_pred)
@@ -27,6 +28,53 @@ def within_group_spearman(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     if np.unique(y_true).size < 2 or np.unique(y_pred).size < 2:
         return float("nan")
     return float(spearmanr(y_true, y_pred).correlation)
+
+
+def fold_spearman(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    """Spearman on one fold's test cells.
+
+    Zero-variance predictions (or truth, or n<3) score 0.0 — not NaN, not
+    dropped. A constant predictor carries zero rank information.
+    """
+    y_true = np.asarray(y_true, dtype=np.float64)
+    y_pred = np.asarray(y_pred, dtype=np.float64)
+    mask = np.isfinite(y_true) & np.isfinite(y_pred)
+    y_true, y_pred = y_true[mask], y_pred[mask]
+    if len(y_true) < 3:
+        return 0.0
+    if np.unique(y_pred).size < 2 or np.unique(y_true).size < 2:
+        return 0.0
+    return float(spearmanr(y_true, y_pred).correlation)
+
+
+def per_drug_fold_averaged_spearman(
+    frame: pd.DataFrame,
+    pred_col: str,
+    true_col: str = "auc",
+    fold_col: str = "fold",
+) -> pd.DataFrame:
+    """Option A: per-(drug, fold) Spearman, then mean across folds.
+
+    Fold scores of 0.0 are kept in the average. Dropping them would inflate
+    any arm with intercept-only / per-fold-constant fits.
+    """
+    rows = []
+    for drug_id, block in frame.groupby("drug_id"):
+        fold_scores = []
+        for fold, sub in block.groupby(fold_col):
+            fold_scores.append(
+                fold_spearman(sub[true_col].to_numpy(), sub[pred_col].to_numpy())
+            )
+        rows.append(
+            {
+                "drug_id": int(drug_id),
+                "n_rows": int(len(block)),
+                "n_folds": int(len(fold_scores)),
+                "spearman": float(np.mean(fold_scores)) if fold_scores else 0.0,
+                "fold_scores": fold_scores,
+            }
+        )
+    return pd.DataFrame(rows).sort_values("drug_id").reset_index(drop=True)
 
 
 def bootstrap_spearman_ci(
@@ -206,6 +254,18 @@ def resolve_inclusion(
         report["n_excluded_iqr"],
     )
     dest = Path(cfg["paths"]["results"]) / "inclusion.json"
+    # inclusion.json is frozen (Prompt 1). Never rewrite it.
+    if dest.is_file():
+        existing = json.loads(dest.read_text(encoding="utf-8"))
+        existing_ids = [int(x) for x in existing["included_drug_ids"]]
+        computed_ids = [int(x) for x in report["included_drug_ids"]]
+        if existing_ids != computed_ids:
+            raise RuntimeError(
+                "Computed inclusion differs from frozen results/inclusion.json; halt. "
+                f"existing n={len(existing_ids)} computed n={len(computed_ids)}"
+            )
+        LOGGER.info("Inclusion matches frozen %s; not rewriting", dest)
+        return included, existing
     dest.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return included, report
 

@@ -40,18 +40,15 @@ def fit_fold_baselines(
     """Return test-row predictions and the training-only sufficient statistics."""
     global_mean = float(train["auc"].mean())
     drug_means = train.groupby("drug_id")["auc"].mean().to_dict()
-    cell_means = train.groupby(train["cell_id"].astype(str))["auc"].mean().to_dict()
 
     pred = test[["cell_id", "drug_id", "fold", "auc", "collapsed_lineage"]].copy()
     pred["pred_b0"] = global_mean
     pred["pred_b1"] = pred["drug_id"].map(drug_means).astype(float)
-    # Unseen test cells have no training cell mean — deviation falls back to 0.
-    cell_dev = (
-        pred["cell_id"].astype(str).map(cell_means).astype(float) - global_mean
-    )
-    pred["pred_b2"] = pred["pred_b1"] + cell_dev.fillna(0.0)
     pred["pred_b1"] = pred["pred_b1"].fillna(global_mean)
-    pred["pred_b2"] = pred["pred_b2"].fillna(pred["pred_b1"])
+    # B2 (per-cell mean deviation) deleted. Under a cell-blind split the test
+    # cell line has no training responses to any drug, so the per-cell mean
+    # deviation is undefined, not merely leaky. Confirmed empirically: B2 and
+    # B1 were identical to three decimals. Do not re-add.
 
     enc_drug = _encoder()
     enc_lin = _encoder()
@@ -74,7 +71,6 @@ def fit_fold_baselines(
     stats = {
         "global_mean": global_mean,
         "drug_means": {str(int(k)): float(v) for k, v in drug_means.items()},
-        "cell_means": {str(k): float(v) for k, v in cell_means.items()},
         "ridge_alpha": float(ridge.alpha_),
         "n_train": int(len(train)),
         "n_test": int(len(test)),
@@ -128,9 +124,9 @@ def run_baselines(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
         "n_pairs_oof": int(len(oof)),
         "n_included_pairs_oof": int(len(included_oof)),
         "inclusion": inclusion,
-        "all_drugs": {name: _block_metrics(oof, f"pred_{name}") for name in ("b0", "b1", "b2", "b3")},
+        "all_drugs": {name: _block_metrics(oof, f"pred_{name}") for name in ("b0", "b1", "b3")},
         "included_drugs": {
-            name: _block_metrics(included_oof, f"pred_{name}") for name in ("b0", "b1", "b2", "b3")
+            name: _block_metrics(included_oof, f"pred_{name}") for name in ("b0", "b1", "b3")
         },
     }
     b3 = summary["included_drugs"]["b3"]["within_drug_spearman"]["median"]
@@ -164,7 +160,7 @@ def run_baselines(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     per_drug = per_drug_metric_table(included_oof, "pred_b3").rename(
         columns={"spearman": "spearman_b3", "n": "n_cell_lines"}
     )
-    for name in ("b0", "b1", "b2"):
+    for name in ("b0", "b1"):
         extra = per_drug_metric_table(included_oof, f"pred_{name}")[["drug_id", "spearman"]]
         extra = extra.rename(columns={"spearman": f"spearman_{name}"})
         per_drug = per_drug.merge(extra, on="drug_id", how="left")

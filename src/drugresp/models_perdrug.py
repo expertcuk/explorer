@@ -33,7 +33,7 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import ElasticNetCV
 from tqdm import tqdm
 
-from drugresp.config import load_config
+from drugresp.config import assert_inside_run_dir, create_run_dir, load_config
 from drugresp.evaluate import (
     bootstrap_spearman_ci,
     load_drug_annotations,
@@ -290,10 +290,21 @@ def run_perdrug_enet(
     cfg: dict[str, Any] | None = None,
     *,
     drug_ids: Sequence[int] | None = None,
-    persist_main: bool = True,
+    persist_main: bool = False,
     output_prefix: str = "enet",
+    run_dir: Path | None = None,
 ) -> dict[str, Any]:
     cfg = cfg or load_config()
+    if persist_main:
+        raise RuntimeError(
+            "persist_main writes to results/ root and data/processed/; forbidden. "
+            "Pass run_dir and persist_main=False."
+        )
+    if run_dir is None:
+        raise RuntimeError(
+            "run_dir is required; every run writes only under results/runs/<run_id>/"
+        )
+    run_dir = Path(run_dir)
     pairs = load_development_pairs(cfg)
     included, inclusion = resolve_inclusion(pairs, cfg)
     cfg = load_config(reload=True)
@@ -328,7 +339,11 @@ def run_perdrug_enet(
     n_jobs = _physical_core_count()
     seed = int(cfg["seed"])
     n_boot = int(cfg["evaluation"]["n_bootstrap"])
-    LOGGER.info("Elastic net drug-loop n_jobs=%d (physical cores); BLAS threads=1", n_jobs)
+    LOGGER.info(
+        "Elastic net drug-loop n_jobs=%d (physical cores); BLAS threads=1; l1_ratio=%s",
+        n_jobs,
+        l1_ratio,
+    )
 
     oof_rows: list[pd.DataFrame] = []
     coef_rows: list[dict[str, Any]] = []
@@ -413,8 +428,6 @@ def run_perdrug_enet(
         raise RuntimeError("Elastic net produced no out-of-fold predictions")
 
     oof = pd.concat(oof_rows, ignore_index=True)
-    processed = Path(cfg["paths"]["processed"])
-    results = Path(cfg["paths"]["results"])
     coef_cols = ["drug_id", "fold", "gene_id", "feature_type", "coefficient"]
     coef_df = (
         pd.DataFrame(coef_rows, columns=coef_cols)
@@ -427,20 +440,12 @@ def run_perdrug_enet(
     )
     stab = coefficient_stability(coef_df, n_folds_by_drug)
 
-    if persist_main:
-        coef_path = results / "enet_coefficients.parquet"
-        meta_path = results / "enet_fit_meta.parquet"
-        stab_path = results / "enet_coefficient_stability.parquet"
-        oof_path = processed / "oof_enet.parquet"
-        summary_path = results / "enet_summary.json"
-        warn_path = results / "enet_warnings.log"
-    else:
-        coef_path = results / f"{output_prefix}_coefficients.parquet"
-        meta_path = results / f"{output_prefix}_fit_meta.parquet"
-        stab_path = results / f"{output_prefix}_coefficient_stability.parquet"
-        oof_path = results / f"{output_prefix}_oof.parquet"
-        summary_path = results / f"{output_prefix}_summary.json"
-        warn_path = results / f"{output_prefix}_warnings.log"
+    coef_path = assert_inside_run_dir(run_dir / f"{output_prefix}_coefficients.parquet", run_dir)
+    meta_path = assert_inside_run_dir(run_dir / f"{output_prefix}_fit_meta.parquet", run_dir)
+    stab_path = assert_inside_run_dir(run_dir / f"{output_prefix}_coefficient_stability.parquet", run_dir)
+    oof_path = assert_inside_run_dir(run_dir / f"{output_prefix}_oof.parquet", run_dir)
+    summary_path = assert_inside_run_dir(run_dir / f"{output_prefix}_summary.json", run_dir)
+    warn_path = assert_inside_run_dir(run_dir / f"{output_prefix}_warnings.log", run_dir)
 
     oof.to_parquet(oof_path, index=False)
     coef_df.to_parquet(coef_path, index=False)
@@ -476,72 +481,9 @@ def run_perdrug_enet(
             "oof": str(oof_path),
             "warnings": str(warn_path),
         },
+        "l1_ratio_grid": l1_ratio,
+        "run_dir": str(run_dir),
     }
-
-    if persist_main:
-        base_path = processed / "oof_baselines.parquet"
-        if base_path.is_file():
-            base = pd.read_parquet(base_path)
-            merged = base.merge(
-                oof[["cell_id", "drug_id", "fold", "pred_enet"]],
-                on=["cell_id", "drug_id", "fold"],
-                how="left",
-            )
-            merged.to_parquet(results / "oof_predictions.parquet", index=False)
-        else:
-            oof.to_parquet(results / "oof_predictions.parquet", index=False)
-
-        anno = load_drug_annotations(cfg)
-        folds_fit = n_folds_by_drug
-        rows = []
-        for drug_id, block in oof.groupby("drug_id"):
-            rho = within_group_spearman(block["auc"].to_numpy(), block["pred_enet"].to_numpy())
-            lo, hi = bootstrap_spearman_ci(
-                block["auc"].to_numpy(),
-                block["pred_enet"].to_numpy(),
-                n_boot=n_boot,
-                seed=seed + int(drug_id),
-            )
-            rows.append(
-                {
-                    "drug_id": int(drug_id),
-                    "n_cell_lines": int(block["cell_id"].nunique()),
-                    "n_oof_rows": int(len(block)),
-                    "n_folds_fit": int(folds_fit.get(int(drug_id), 0)),
-                    "spearman_enet": rho,
-                    "spearman_enet_ci_lo": lo,
-                    "spearman_enet_ci_hi": hi,
-                    # Replaces the discarded positional top_coefficients column.
-                    "coefficient_stability": _stability_json(stab, int(drug_id)),
-                }
-            )
-        table = pd.DataFrame(rows)
-        if not anno.empty:
-            table = table.merge(anno, on="drug_id", how="left")
-
-        b3_path = results / "baseline_per_drug.parquet"
-        if b3_path.is_file():
-            b3 = pd.read_parquet(b3_path)[
-                ["drug_id", "spearman_b3", "spearman_b1", "spearman_b0", "spearman_b2"]
-            ]
-            table = table.merge(b3, on="drug_id", how="left")
-            table["lift_over_b3"] = table["spearman_enet"] - table["spearman_b3"]
-
-        table.to_parquet(results / "per_drug_enet.parquet", index=False)
-
-        dist = summarize_spearman(table["spearman_enet"])
-        summary["spearman_enet"] = dist
-        summary["share_spearman_ge"] = {
-            str(t): float((table["spearman_enet"] >= t).mean())
-            for t in cfg["evaluation"]["spearman_thresholds"]
-        }
-        LOGGER.info(
-            "Elastic net: %d drugs, median Spearman=%.4f (q25=%.4f, q75=%.4f)",
-            dist["n"],
-            dist["median"],
-            dist["q25"],
-            dist["q75"],
-        )
 
     summary_path.write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     return summary
@@ -720,12 +662,107 @@ def _determinism_check(
     }
 
 
-def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Sampled regularization diagnostic. Does not overwrite cached OOF."""
+def _sha256_file(path: Path) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    with Path(path).open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def hash_directory(path: Path) -> list[dict[str, Any]]:
+    root = Path(path)
+    if not root.is_dir():
+        raise FileNotFoundError(root)
+    rows = []
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            rows.append(
+                {
+                    "path": str(p.relative_to(root)).replace("\\", "/"),
+                    "sha256": _sha256_file(p),
+                    "size_bytes": p.stat().st_size,
+                }
+            )
+    return rows
+
+
+def _prediction_delta(
+    new_oof: pd.DataFrame,
+    archived_path: Path,
+    drug_ids: Sequence[int],
+) -> dict[str, Any]:
+    keys = ["cell_id", "drug_id", "fold"]
+    wanted = {int(d) for d in drug_ids}
+    new = new_oof.loc[:, keys + ["pred_enet"]].copy()
+    new["cell_id"] = new["cell_id"].astype(str)
+    new["drug_id"] = new["drug_id"].astype(int)
+    new["fold"] = new["fold"].astype(int)
+    cached = pd.read_parquet(archived_path, columns=keys + ["pred_enet"])
+    cached["cell_id"] = cached["cell_id"].astype(str)
+    cached["drug_id"] = cached["drug_id"].astype(int)
+    cached["fold"] = cached["fold"].astype(int)
+    cached = cached.loc[cached["drug_id"].isin(wanted), keys + ["pred_enet"]]
+    merged = new.merge(
+        cached,
+        on=keys,
+        how="outer",
+        suffixes=("_new", "_cached"),
+        indicator=True,
+    )
+    both = merged.loc[merged["_merge"].eq("both")]
+    finite = both["pred_enet_new"].notna() & both["pred_enet_cached"].notna()
+    dev = (both.loc[finite, "pred_enet_new"] - both.loc[finite, "pred_enet_cached"]).abs()
+    return {
+        "archived_path": str(archived_path),
+        "n_rows_new": int(len(new)),
+        "n_rows_archived": int(len(cached)),
+        "n_rows_matched": int((merged["_merge"] == "both").sum()),
+        "n_rows_new_only": int((merged["_merge"] == "left_only").sum()),
+        "n_rows_archived_only": int((merged["_merge"] == "right_only").sum()),
+        "n_finite_pairs": int(finite.sum()),
+        "max_abs_deviation": float(dev.max()) if len(dev) else float("nan"),
+        "median_abs_deviation": float(dev.median()) if len(dev) else float("nan"),
+        "n_rows_with_nonzero_diff": int((dev > 0).sum()) if len(dev) else 0,
+    }
+
+
+def _grep_convergence_warnings(run_dir: Path) -> dict[str, Any]:
+    hits: list[str] = []
+    files_scanned: list[str] = []
+    for path in sorted(run_dir.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.suffix.lower() not in {".log", ".txt"}:
+            continue
+        files_scanned.append(path.name)
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for i, line in enumerate(text.splitlines(), start=1):
+            if "ConvergenceWarning" in line:
+                hits.append(f"{path.name}:{i}:{line}")
+    return {
+        "n_from_log_grep": len(hits),
+        "files_scanned": files_scanned,
+        "hits": hits[:50],
+    }
+
+
+def run_block0c(
+    cfg: dict[str, Any] | None = None,
+    *,
+    run_id: str,
+    run_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Sampled regularization diagnostic. Writes only under results/runs/<run_id>/."""
     cfg = cfg or load_config()
+    if run_dir is None:
+        run_dir = create_run_dir(cfg, run_id)
+    run_dir = Path(run_dir)
     results = Path(cfg["paths"]["results"])
-    results.mkdir(parents=True, exist_ok=True)
-    block_log = results / "block0c.log"
+
+    block_log = assert_inside_run_dir(run_dir / "block0c.log", run_dir)
     handler = logging.FileHandler(block_log, encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
     logging.getLogger().addHandler(handler)
@@ -737,19 +774,37 @@ def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     atol = float(block_cfg.get("determinism_atol", 1e-10))
     seed = int(cfg["seed"])
 
+    expected_grid = [0.01, 0.05, 0.1, 0.3, 0.5, 0.9, 0.99]
+    grid = [float(x) for x in cfg["models"]["enet_l1_ratio"]]
+    if grid != expected_grid:
+        raise RuntimeError(f"l1_ratio grid is {grid}, expected {expected_grid}; config did not load")
+
+    archive_sample_path = results / "runs" / "v1_grid_narrow" / "block0c_sample.json"
+    archive_oof_path = results / "runs" / "v1_grid_narrow" / "block0c_oof.parquet"
     inclusion_path = results / "inclusion.json"
-    if not inclusion_path.is_file():
-        raise FileNotFoundError(f"Missing {inclusion_path}; run the enet step first")
+    tdir = fold_transform_dir(cfg)
+    for required in (archive_sample_path, archive_oof_path, inclusion_path, tdir):
+        if not Path(required).exists():
+            raise FileNotFoundError(f"Named path does not exist: {required}")
+
     inclusion = json.loads(inclusion_path.read_text(encoding="utf-8"))
     included = [int(x) for x in inclusion["included_drug_ids"]]
     if len(included) < n_sample:
         raise RuntimeError(f"Only {len(included)} included drugs; need {n_sample}")
 
-    # Sample before any per-drug metric is loaded. inclusion.json has ids only.
     rng = np.random.default_rng(seed)
     drawn = [int(x) for x in rng.choice(np.asarray(included, dtype=np.int64), size=n_sample, replace=False)]
     sample = sorted(drawn)
-    sample_path = results / "block0c_sample.json"
+    archived_sample = json.loads(archive_sample_path.read_text(encoding="utf-8"))
+    if drawn != [int(x) for x in archived_sample["drawn_in_rng_order"]]:
+        raise RuntimeError("Seed-42 redraw does not match archived v1_grid_narrow sample; halt")
+    if sample != [int(x) for x in archived_sample["drug_ids_sorted"]]:
+        raise RuntimeError("Sorted sample does not match archived v1_grid_narrow sample; halt")
+
+    # Five arbitrary drugs: first five of the original draw order.
+    repeat_drugs = [int(x) for x in drawn[:5]]
+
+    sample_path = assert_inside_run_dir(run_dir / "block0c_sample.json", run_dir)
     sample_path.write_text(
         json.dumps(
             {
@@ -759,7 +814,9 @@ def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
                 "n_sample": n_sample,
                 "drawn_in_rng_order": drawn,
                 "drug_ids_sorted": sample,
+                "repeat_drug_ids": repeat_drugs,
                 "sampled_from": "results/inclusion.json included_drug_ids",
+                "matched_archived_sample": str(archive_sample_path),
                 "metrics_consulted": False,
             },
             indent=2,
@@ -767,14 +824,20 @@ def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
         encoding="utf-8",
     )
     LOGGER.info(
-        "Block 0c: sampled %d drugs from %d included (seed=%d); ids=%s",
+        "Block 0c run_id=%s: sampled %d drugs from %d included (seed=%d); ids=%s",
+        run_id,
         n_sample,
         len(included),
         seed,
         sample,
     )
 
-    cpu_path = results / "block0c_cpu.csv"
+    fold_hash_before = hash_directory(tdir)
+    (run_dir / "fold_transforms_sha256_before.json").write_text(
+        json.dumps(fold_hash_before, indent=2), encoding="utf-8"
+    )
+
+    cpu_path = assert_inside_run_dir(run_dir / "block0c_cpu.csv", run_dir)
     stop = threading.Event()
     monitor = threading.Thread(
         target=_cpu_monitor, args=(stop, cpu_path, 10.0), daemon=True
@@ -787,6 +850,14 @@ def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
             drug_ids=sample,
             persist_main=False,
             output_prefix="block0c",
+            run_dir=run_dir,
+        )
+        repeat_summary = run_perdrug_enet(
+            cfg,
+            drug_ids=repeat_drugs,
+            persist_main=False,
+            output_prefix="repeat5",
+            run_dir=run_dir,
         )
     finally:
         stop.set()
@@ -794,43 +865,62 @@ def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     t1 = datetime.now(timezone.utc)
     wall_s = (t1 - t0).total_seconds()
 
-    meta_df = pd.read_parquet(results / "block0c_fit_meta.parquet")
-    coef_df = pd.read_parquet(results / "block0c_coefficients.parquet")
-    oof = pd.read_parquet(results / "block0c_oof.parquet")
-    warn_path = results / "block0c_warnings.log"
+    meta_df = pd.read_parquet(run_dir / "block0c_fit_meta.parquet")
+    coef_df = pd.read_parquet(run_dir / "block0c_coefficients.parquet")
+    oof = pd.read_parquet(run_dir / "block0c_oof.parquet")
+    repeat_oof = pd.read_parquet(run_dir / "repeat5_oof.parquet")
+    warn_path = run_dir / "block0c_warnings.log"
     warn_text = warn_path.read_text(encoding="utf-8") if warn_path.is_file() else ""
-    n_warn_log = len([ln for ln in warn_text.splitlines() if ln.strip()])
+    n_warn_catch_log = len([ln for ln in warn_text.splitlines() if ln.strip()])
     n_warn_meta = (
         int(meta_df["n_convergence_warnings"].sum())
         if "n_convergence_warnings" in meta_df.columns
-        else n_warn_log
+        else n_warn_catch_log
     )
+    grep = _grep_convergence_warnings(run_dir)
 
     n_fits = int(len(meta_df))
     nz = meta_df["n_nonzero"].to_numpy(dtype=np.float64)
     intercept_only = nz == 0
     ratio = meta_df["alpha_"] / meta_df["alpha_max"].replace(0, np.nan)
-    l1_counts = {
-        str(k): int(v) for k, v in meta_df["l1_ratio_"].value_counts().sort_index().items()
-    }
-    grid = [float(x) for x in cfg["models"]["enet_l1_ratio"]]
-    for g in grid:
-        l1_counts.setdefault(str(g), 0)
 
-    cached_oof = results / "oof_predictions.parquet"
-    determinism = _determinism_check(oof, cached_oof, sample, atol)
+    def _l1_key(value: float) -> str:
+        return format(float(value), ".12g")
+
+    l1_counts = {_l1_key(g): 0 for g in grid}
+    for raw_val, count in meta_df["l1_ratio_"].value_counts().items():
+        l1_counts[_l1_key(float(raw_val))] = int(count)
+
+    new_grid_values = {0.01, 0.05, 0.3}
+    n_new_grid = 0
+    for raw_val, count in meta_df["l1_ratio_"].value_counts().items():
+        if any(abs(float(raw_val) - v) < 1e-12 for v in new_grid_values):
+            n_new_grid += int(count)
+
+    vs_v1 = _prediction_delta(oof, archive_oof_path, sample)
+    intra = _determinism_check(repeat_oof, run_dir / "block0c_oof.parquet", repeat_drugs, atol)
     lineage = _lineage_selection_report(coef_df, meta_df)
     cpu = _summarize_cpu(cpu_path)
 
+    fold_hash_after = hash_directory(tdir)
+    (run_dir / "fold_transforms_sha256_after.json").write_text(
+        json.dumps(fold_hash_after, indent=2), encoding="utf-8"
+    )
+    fold_unchanged = fold_hash_before == fold_hash_after
+
     report = {
         "block": "0c",
+        "run_id": run_id,
+        "run_dir": str(run_dir),
         "started_utc": t0.isoformat(),
         "finished_utc": t1.isoformat(),
         "wall_seconds": wall_s,
         "seed": seed,
+        "l1_ratio_grid": grid,
         "n_drugs_sampled": n_sample,
         "n_fits": n_fits,
         "drug_ids": sample,
+        "repeat_drug_ids": repeat_drugs,
         "sample_path": str(sample_path),
         "n_jobs_drugs": fit_summary.get("n_jobs_drugs"),
         "intercept_only_fraction": float(intercept_only.mean()) if n_fits else float("nan"),
@@ -843,6 +933,7 @@ def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
             "max": float(nz.max()) if n_fits else float("nan"),
         },
         "l1_ratio_counts": l1_counts,
+        "n_fits_new_grid_l1": n_new_grid,
         "alpha_over_alpha_max": {
             "min": float(ratio.min()) if n_fits else float("nan"),
             "q10": _percentile(ratio.dropna().to_numpy(), 10),
@@ -854,11 +945,15 @@ def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
         },
         "convergence_warnings": {
             "n_from_worker_catch": n_warn_meta,
-            "n_from_log_grep": n_warn_log,
+            "n_from_worker_log_lines": n_warn_catch_log,
+            "n_from_log_grep": grep["n_from_log_grep"],
             "log_path": str(warn_path),
+            "grep": grep,
         },
         "lineage_selection": lineage,
-        "determinism": determinism,
+        "vs_v1_grid_narrow": vs_v1,
+        "intra_run_repeat5": intra,
+        "fold_transforms_unchanged": fold_unchanged,
         "cpu": cpu,
         "fit_summary": {
             k: fit_summary[k]
@@ -870,33 +965,24 @@ def run_block0c(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
             )
             if k in fit_summary
         },
+        "repeat_summary": {
+            k: repeat_summary[k]
+            for k in ("n_drug_fold_fits", "n_drug_fold_skipped", "coefficient_store")
+            if k in repeat_summary
+        },
     }
-    report_path = results / "block0c_report.json"
+    report_path = assert_inside_run_dir(run_dir / "block0c_report.json", run_dir)
     report_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
     LOGGER.info("Wrote Block 0c report %s", report_path)
 
-    man_path = results / "run_manifest.json"
-    if man_path.is_file():
-        try:
-            manifest = json.loads(man_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            manifest = {}
-        manifest["block0c"] = report
-        manifest["timestamp_utc_block0c"] = t1.isoformat()
-        man_path.write_text(json.dumps(manifest, indent=2, default=str), encoding="utf-8")
-
-    if not determinism["passed"]:
-        LOGGER.error(
-            "Block 0c determinism FAILED: max_abs=%.3e exceed=%d new_only=%d cached_only=%d",
-            determinism["max_abs_deviation"],
-            determinism["n_rows_exceeding_atol"],
-            determinism["n_rows_new_only"],
-            determinism["n_rows_cached_only"],
+    if not fold_unchanged:
+        raise RuntimeError("fold_transforms SHA256 changed during the run; halt")
+    if n_new_grid == 0:
+        raise RuntimeError(
+            "No fit selected l1_ratio in {0.01, 0.05, 0.3}; config did not take effect. Halt."
         )
-    else:
-        LOGGER.info(
-            "Block 0c determinism passed: max_abs=%.3e over %d rows",
-            determinism["max_abs_deviation"],
-            determinism["n_rows_matched"],
+    if not intra["passed"]:
+        raise RuntimeError(
+            f"Intra-run repeat of 5 drugs failed 1e-10 check: max_abs={intra['max_abs_deviation']}"
         )
     return report

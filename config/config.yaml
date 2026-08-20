@@ -67,6 +67,13 @@ download:
         - https://ocg.cancer.gov/sites/default/files/CTRPv2.0_2015_ctd2_ExpandedDataset.zip
       sha256: null
       min_bytes: 1000000
+    ctrpv2_pset:
+      filename: PSet_CTRPv2.rds
+      urls:
+        - https://zenodo.org/api/records/7826870/files/PSet_CTRPv2.rds/content
+        - https://zenodo.org/records/7826870/files/PSet_CTRPv2.rds?download=1
+      sha256: 95c74304c08912f69d5e35e2863c1fe248cd0cbd21ade282a5e4e45200ee442e
+      min_bytes: 1000000
     cellosaurus:
       filename: cellosaurus.txt
       urls:
@@ -134,6 +141,7 @@ models:
 evaluation:
   min_n_cell_lines: 100
   min_auc_iqr: 0.015321  # frozen from training-fold 10th percentile
+  ctrp_min_auc_iqr: 0.701  # frozen from CTRP training-fold 10th percentile
   spearman_thresholds: [0.2, 0.3, 0.4]
   n_bootstrap: 1000
   rho_min: 0.1
@@ -144,3 +152,12 @@ evaluation:
 block0c:
   n_drugs: 30
   determinism_atol: 1.0e-10
+
+# Three-arm comparison RidgeCV (does not change B3 ridge_alphas / ridge_inner_cv).
+# Inner CV fold count is models.enet_inner_cv so it matches the EN arms.
+# Grid raised to 1e9 after 16/150 v2_ridge_compare fits pinned at 1e6.
+ridge_compare:
+  n_alphas: 60
+  alpha_log10_min: -2
+  alpha_log10_max: 9
+  persist_top_k: 200

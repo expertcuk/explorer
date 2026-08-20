@@ -51,3 +51,29 @@ def load_config(path: Path | None = None, *, reload: bool = False) -> dict[str, 
 def raw_path(cfg: dict[str, Any], source_key: str) -> Path:
     spec = cfg["download"]["sources"][source_key]
     return Path(cfg["paths"]["raw"]) / spec["filename"]
+
+
+def create_run_dir(cfg: dict[str, Any], run_id: str) -> Path:
+    """Create results/runs/<run_id>/. Halt if it already exists.
+
+    Runs never write to results/ root. The directory is created here and
+    nowhere else so a collision cannot be silently reused.
+    """
+    if not run_id or not str(run_id).strip():
+        raise ValueError("run_id is required")
+    run_id = str(run_id).strip()
+    if "/" in run_id or "\\" in run_id or run_id in {".", ".."}:
+        raise ValueError(f"run_id must be a single path segment, got {run_id!r}")
+    dest = Path(cfg["paths"]["results"]) / "runs" / run_id
+    if dest.exists():
+        raise FileExistsError(f"Run directory already exists: {dest}. Halt.")
+    dest.mkdir(parents=True, exist_ok=False)
+    return dest
+
+
+def assert_inside_run_dir(path: Path, run_dir: Path) -> Path:
+    path = Path(path).resolve()
+    run_dir = Path(run_dir).resolve()
+    if not path.is_relative_to(run_dir):
+        raise RuntimeError(f"Refusing to write outside run dir {run_dir}: {path}")
+    return path
