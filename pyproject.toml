@@ -24,6 +24,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest"]
+web = ["fastapi", "uvicorn", "pyyaml"]
 
 [project.scripts]
 drugresp = "drugresp.pipeline:main"

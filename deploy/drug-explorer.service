@@ -1,0 +1,14 @@
+[Unit]
+Description=Drug Explorer
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/cellpanel
+Environment=PYTHONPATH=/opt/cellpanel/src
+ExecStart=/opt/cellpanel/.venv/bin/python -m drugresp serve --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

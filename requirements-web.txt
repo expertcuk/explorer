@@ -1,0 +1,4 @@
+# Drug Explorer only. No modelling stack.
+fastapi>=0.110
+uvicorn>=0.27
+pyyaml>=6
