@@ -1,0 +1,861 @@
+{
+  "run_id": "v12_resampling_audit",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v12_resampling_audit",
+  "no_training": true,
+  "frozen_block_refit": false,
+  "ctrp_touched": false,
+  "drug_explorer_touched": false,
+  "seed": 42,
+  "part_a": {
+    "a1_inner_cv": {
+      "summary": "Every arm that uses inner CV passes a plain integer k, or builds sklearn.model_selection.KFold(n_splits=k, shuffle=False) from that integer. None of them pass a GroupKFold, a GroupShuffleSplit, or a precomputed list of index pairs keyed on patient_group_id. Inner splits are therefore ungrouped k-fold inside the outer training fold. Outer folds are patient-grouped; inner splits are not. Sibling lines from the same patient can sit on both sides of a hyperparameter split. The leak is shared across arms and does not by itself invalidate the arm comparison, but it is leakage within the training fold.",
+      "k_ridge_en_shared_two_stage_joint": "int(cfg['models']['enet_inner_cv']) == 3, passed as cv=inner_cv to RidgeCV / ElasticNetCV, or used as n_splits for KFold.",
+      "k_b3": "int(cfg['models']['ridge_inner_cv']) == 5, passed as cv=int(ridge_cv) to RidgeCV.",
+      "grouped_by_patient_group_id": false,
+      "arms": {
+        "lineage_only": {
+          "cv": "integer",
+          "value": "inner_cv = int(cfg['models']['enet_inner_cv'])  # 3",
+          "passed_to": "RidgeCV(..., cv=inner_cv) in compare_estimators._fit_one_ridge_fold",
+          "grouped_by_patient_group_id": false
+        },
+        "elastic_net": {
+          "cv": "integer",
+          "value": "inner_cv from cfg['models']['enet_inner_cv']  # 3",
+          "passed_to": "ElasticNetCV(..., cv=inner_cv) in models_perdrug._fit_one_drug",
+          "grouped_by_patient_group_id": false
+        },
+        "expression_ridge": {
+          "cv": "integer",
+          "value": "inner_cv = int(cfg['models']['enet_inner_cv'])  # 3",
+          "passed_to": "RidgeCV(..., cv=inner_cv) in compare_estimators._fit_one_ridge_fold",
+          "grouped_by_patient_group_id": false
+        },
+        "shared_std": {
+          "cv": "integer",
+          "value": "inner_cv = int(cfg['models']['enet_inner_cv'])  # 3",
+          "passed_to": "RidgeCV via _fit_one_ridge_fold (same as expression-ridge)",
+          "grouped_by_patient_group_id": false
+        },
+        "two_stage_ridge_stage1": {
+          "cv": "integer",
+          "value": "inner_cv = int(cfg['models']['enet_inner_cv'])  # 3",
+          "passed_to": "RidgeCV(..., cv=inner_cv) on D_train in two_stage_full._fit_two_stage_one",
+          "grouped_by_patient_group_id": false
+        },
+        "two_stage_ridge_stage2": {
+          "cv": "integer",
+          "value": "same inner_cv integer",
+          "passed_to": "RidgeCV(..., cv=inner_cv) on residualized X_train",
+          "grouped_by_patient_group_id": false
+        },
+        "two_stage_en_stage2": {
+          "cv": "integer",
+          "value": "same inner_cv integer, forwarded to ElasticNetCV",
+          "passed_to": "_fit_one_drug(..., inner_cv, ...) -> ElasticNetCV(cv=inner_cv)",
+          "grouped_by_patient_group_id": false
+        },
+        "joint_2p": {
+          "cv": "KFold splitter object, not grouped",
+          "value": "KFold(n_splits=min(inner_cv, max(2, n//3)), shuffle=False); kf.split(y)",
+          "passed_to": "joint_penalty._inner_mse_grid; inner_cv is the integer 3",
+          "grouped_by_patient_group_id": false
+        },
+        "joint_unpen": {
+          "cv": "KFold splitter object, not grouped",
+          "value": "KFold(n_splits=min(inner_cv, max(2, n//3)), shuffle=False); kf.split(y)",
+          "passed_to": "joint_penalty._inner_mse_unpen",
+          "grouped_by_patient_group_id": false
+        },
+        "b3": {
+          "cv": "integer",
+          "value": "ridge_cv = int(cfg['models']['ridge_inner_cv'])  # 5",
+          "passed_to": "RidgeCV(..., cv=int(ridge_cv)) in baselines.fit_fold_baselines",
+          "grouped_by_patient_group_id": false
+        }
+      },
+      "quotes": {
+        "elastic_net": "models_perdrug.py ElasticNetCV(..., cv=inner_cv, ...)",
+        "ridge_family": "compare_estimators.py RidgeCV(..., cv=inner_cv, scoring='neg_mean_squared_error', fit_intercept=True)",
+        "two_stage": "two_stage_full.py stage1/stage2 RidgeCV(..., cv=inner_cv, ...)",
+        "joint": "joint_penalty.py kf = KFold(n_splits=n_splits, shuffle=False); for tr, te in kf.split(y):",
+        "b3": "baselines.py ridge = RidgeCV(alphas=..., cv=int(ridge_cv))"
+      }
+    },
+    "a2_joint_unpen_intercept_and_rank": {
+      "intercept_fitted": true,
+      "lineage_complete_one_hot": true,
+      "reference_category_dropped": false,
+      "how_handled": "pseudo-inverse via np.linalg.lstsq on [1 | D]",
+      "ridge_floor_on_lineage": false,
+      "rank_deficient": true,
+      "numerical_consequence": "daug = [1 | D] with D a complete one-hot has columns that sum to the intercept whenever every training cell has exactly one lineage. lstsq returns a minimum-norm solution in that column space: intercept and the lineage coefficients are not separately identified (any constant can move between them), but fitted values daug @ gamma_aug are unique. Predictions are therefore well-defined; individual gamma entries and the intercept should not be interpreted as unique effects. No reference level is dropped and lambda_D is exactly 0, so the deficiency is not regularised away.",
+      "quotes": {
+        "design": "daug = np.hstack([np.ones((n, 1), dtype=np.float64), D])",
+        "solve": "coef_y, *_ = np.linalg.lstsq(daug, y, rcond=None)",
+        "intercept": "intercept = float(gamma_aug[0]); gamma = gamma_aug[1:]"
+      }
+    },
+    "a3_lineage_coding": {
+      "exactly_one_column_per_cell_when_level_known": true,
+      "absent_level": "one_hot_lineage writes a zero row. lookup.get(val) is None, so no column is set to 1. The cell contributes no lineage signal and is not silently assigned to Other at encoding time. Other is only applied earlier, when collapse_map misses a raw lineage (fillna('Other')).",
+      "level_list_scope": "lineage_levels is the sorted unique collapsed_lineage over all development cells, stored on every fold transform. It is not a per-fold subset. A development cell's collapsed lineage is therefore always in the list. A cell whose lineage is absent from that list (e.g. a frozen-only level that was not collapsed to Other) becomes an all-zero row.",
+      "b3_encoder": "OneHotEncoder(handle_unknown='ignore', drop default None): complete one-hot on the training fold; unseen test levels become all zeros."
+    }
+  },
+  "part_b": {
+    "n_compounds": 30,
+    "sampled_drug_ids": [
+      1009,
+      1012,
+      1033,
+      1043,
+      1062,
+      1068,
+      1192,
+      1268,
+      1401,
+      1553,
+      1613,
+      1614,
+      1617,
+      1618,
+      1621,
+      1730,
+      1777,
+      1817,
+      1835,
+      1840,
+      1915,
+      1928,
+      1933,
+      1939,
+      1940,
+      1998,
+      2000,
+      2057,
+      2172,
+      2177
+    ],
+    "n_boot": 2000,
+    "seed": 42,
+    "abs_diff_2s_ridge": {
+      "n": 60000,
+      "median": 0.005893685236716822,
+      "q90": 0.01615508133380557,
+      "maximum": 0.16705512837142591,
+      "mean": 0.007893622261620156
+    },
+    "abs_diff_lineage_only": {
+      "n": 60000,
+      "median": 0.005694877083696578,
+      "q90": 0.015534752808063478,
+      "maximum": 0.1086385945857605,
+      "mean": 0.007575813462949977
+    },
+    "abs_diff_lift": {
+      "n": 60000,
+      "median": 0.005640260356032489,
+      "q90": 0.015769333082570367,
+      "maximum": 0.1597984092393456,
+      "mean": 0.007628008762573548
+    },
+    "paired_lift_ci_fast": {
+      "point_median": 0.07311908363154745,
+      "n_replicates": 2000,
+      "median_of_replicates": 0.07242588111863277,
+      "ci_lo": 0.050946879715521434,
+      "ci_hi": 0.09524906231134088,
+      "width": 0.044302182595819445,
+      "excludes_zero": true
+    },
+    "paired_lift_ci_exact": {
+      "point_median": 0.07311908363154745,
+      "n_replicates": 2000,
+      "median_of_replicates": 0.07201389529821262,
+      "ci_lo": 0.05018489374868308,
+      "ci_hi": 0.09513749097568015,
+      "width": 0.04495259722699707,
+      "excludes_zero": true
+    },
+    "endpoint_difference_fast_minus_exact": {
+      "ci_lo": 0.0007619859668383522,
+      "ci_hi": 0.00011157133566072619
+    },
+    "acceptance_threshold": 0.002,
+    "approximation_acceptable": true,
+    "verdict": "CI endpoints differ by less than 0.002. The fast rank bootstrap is an acceptable approximation and will be documented as such in the Methods.",
+    "per_drug": [
+      {
+        "drug_id": 1009,
+        "n_cells": 117,
+        "abs_diff_ridge_median": 0.02072164535679801,
+        "abs_diff_ridge_max": 0.16705512837142591,
+        "abs_diff_lin_median": 0.01916746463949881,
+        "abs_diff_lin_max": 0.1086385945857605
+      },
+      {
+        "drug_id": 1012,
+        "n_cells": 578,
+        "abs_diff_ridge_median": 0.006280148392476148,
+        "abs_diff_ridge_max": 0.03554383497759506,
+        "abs_diff_lin_median": 0.005789920951503408,
+        "abs_diff_lin_max": 0.03271961921825656
+      },
+      {
+        "drug_id": 1033,
+        "n_cells": 570,
+        "abs_diff_ridge_median": 0.004519290604088212,
+        "abs_diff_ridge_max": 0.02608251887040433,
+        "abs_diff_lin_median": 0.004121112293063833,
+        "abs_diff_lin_max": 0.023367028566698395
+      },
+      {
+        "drug_id": 1043,
+        "n_cells": 574,
+        "abs_diff_ridge_median": 0.004532731470875878,
+        "abs_diff_ridge_max": 0.02590393241617228,
+        "abs_diff_lin_median": 0.004470317754170838,
+        "abs_diff_lin_max": 0.02627446367380243
+      },
+      {
+        "drug_id": 1062,
+        "n_cells": 570,
+        "abs_diff_ridge_median": 0.004570507564128967,
+        "abs_diff_ridge_max": 0.02859774812678062,
+        "abs_diff_lin_median": 0.0043288616996549345,
+        "abs_diff_lin_max": 0.02515036913212887
+      },
+      {
+        "drug_id": 1068,
+        "n_cells": 492,
+        "abs_diff_ridge_median": 0.005453014778037529,
+        "abs_diff_ridge_max": 0.030723969048789046,
+        "abs_diff_lin_median": 0.006057939626126052,
+        "abs_diff_lin_max": 0.03179948591837001
+      },
+      {
+        "drug_id": 1192,
+        "n_cells": 152,
+        "abs_diff_ridge_median": 0.016310778352936303,
+        "abs_diff_ridge_max": 0.08799889670368588,
+        "abs_diff_lin_median": 0.015139051817034205,
+        "abs_diff_lin_max": 0.08793885938639695
+      },
+      {
+        "drug_id": 1268,
+        "n_cells": 540,
+        "abs_diff_ridge_median": 0.005345183300395434,
+        "abs_diff_ridge_max": 0.029415534121988163,
+        "abs_diff_lin_median": 0.004932594919842756,
+        "abs_diff_lin_max": 0.028923004444168815
+      },
+      {
+        "drug_id": 1401,
+        "n_cells": 452,
+        "abs_diff_ridge_median": 0.006057266086097662,
+        "abs_diff_ridge_max": 0.03305798349664196,
+        "abs_diff_lin_median": 0.006854798821739672,
+        "abs_diff_lin_max": 0.041723024703593625
+      },
+      {
+        "drug_id": 1553,
+        "n_cells": 544,
+        "abs_diff_ridge_median": 0.005179562025768497,
+        "abs_diff_ridge_max": 0.026539820047349172,
+        "abs_diff_lin_median": 0.004766662444689818,
+        "abs_diff_lin_max": 0.0254194941535619
+      },
+      {
+        "drug_id": 1613,
+        "n_cells": 538,
+        "abs_diff_ridge_median": 0.006308270408881961,
+        "abs_diff_ridge_max": 0.03582615246408266,
+        "abs_diff_lin_median": 0.005862843501851234,
+        "abs_diff_lin_max": 0.033178654718266476
+      },
+      {
+        "drug_id": 1614,
+        "n_cells": 538,
+        "abs_diff_ridge_median": 0.004531140771958611,
+        "abs_diff_ridge_max": 0.025064472444225078,
+        "abs_diff_lin_median": 0.0044289412659308455,
+        "abs_diff_lin_max": 0.026222438910612815
+      },
+      {
+        "drug_id": 1617,
+        "n_cells": 532,
+        "abs_diff_ridge_median": 0.004849281938089395,
+        "abs_diff_ridge_max": 0.025435690940988798,
+        "abs_diff_lin_median": 0.0045285320064840096,
+        "abs_diff_lin_max": 0.025840222626365983
+      },
+      {
+        "drug_id": 1618,
+        "n_cells": 534,
+        "abs_diff_ridge_median": 0.004820929529057341,
+        "abs_diff_ridge_max": 0.025116983026228584,
+        "abs_diff_lin_median": 0.004765017179614514,
+        "abs_diff_lin_max": 0.025846954076543832
+      },
+      {
+        "drug_id": 1621,
+        "n_cells": 538,
+        "abs_diff_ridge_median": 0.005604979194092086,
+        "abs_diff_ridge_max": 0.03061569834737843,
+        "abs_diff_lin_median": 0.005194848830753079,
+        "abs_diff_lin_max": 0.028399296483455405
+      },
+      {
+        "drug_id": 1730,
+        "n_cells": 451,
+        "abs_diff_ridge_median": 0.0063751733652140374,
+        "abs_diff_ridge_max": 0.03264173012378996,
+        "abs_diff_lin_median": 0.0059249541654917415,
+        "abs_diff_lin_max": 0.03246116330343335
+      },
+      {
+        "drug_id": 1777,
+        "n_cells": 450,
+        "abs_diff_ridge_median": 0.006435867092616468,
+        "abs_diff_ridge_max": 0.043675217016659384,
+        "abs_diff_lin_median": 0.005949502035214181,
+        "abs_diff_lin_max": 0.03151677884687967
+      },
+      {
+        "drug_id": 1817,
+        "n_cells": 450,
+        "abs_diff_ridge_median": 0.005996339376730525,
+        "abs_diff_ridge_max": 0.035590503545288255,
+        "abs_diff_lin_median": 0.005497807575063407,
+        "abs_diff_lin_max": 0.029529509240504487
+      },
+      {
+        "drug_id": 1835,
+        "n_cells": 450,
+        "abs_diff_ridge_median": 0.006227497197509563,
+        "abs_diff_ridge_max": 0.032981836806614984,
+        "abs_diff_lin_median": 0.005587091401948685,
+        "abs_diff_lin_max": 0.033649779005188785
+      },
+      {
+        "drug_id": 1840,
+        "n_cells": 450,
+        "abs_diff_ridge_median": 0.0066527802367190025,
+        "abs_diff_ridge_max": 0.0345418287053485,
+        "abs_diff_lin_median": 0.006423934011666826,
+        "abs_diff_lin_max": 0.04708415721550352
+      },
+      {
+        "drug_id": 1915,
+        "n_cells": 582,
+        "abs_diff_ridge_median": 0.004483705165166885,
+        "abs_diff_ridge_max": 0.022709995976240016,
+        "abs_diff_lin_median": 0.005788014830622218,
+        "abs_diff_lin_max": 0.03817774482029396
+      },
+      {
+        "drug_id": 1928,
+        "n_cells": 577,
+        "abs_diff_ridge_median": 0.005625891335671762,
+        "abs_diff_ridge_max": 0.03002645557355868,
+        "abs_diff_lin_median": 0.005387949379312057,
+        "abs_diff_lin_max": 0.03032669847627223
+      },
+      {
+        "drug_id": 1933,
+        "n_cells": 577,
+        "abs_diff_ridge_median": 0.005424539589460736,
+        "abs_diff_ridge_max": 0.035608545738586295,
+        "abs_diff_lin_median": 0.005186877688418301,
+        "abs_diff_lin_max": 0.027549895115036485
+      },
+      {
+        "drug_id": 1939,
+        "n_cells": 467,
+        "abs_diff_ridge_median": 0.006043708831585157,
+        "abs_diff_ridge_max": 0.035460281602269245,
+        "abs_diff_lin_median": 0.0055226184372920185,
+        "abs_diff_lin_max": 0.02949173581930227
+      },
+      {
+        "drug_id": 1940,
+        "n_cells": 576,
+        "abs_diff_ridge_median": 0.004292587455657387,
+        "abs_diff_ridge_max": 0.028613265880036043,
+        "abs_diff_lin_median": 0.004082912217581419,
+        "abs_diff_lin_max": 0.02803975593640745
+      },
+      {
+        "drug_id": 1998,
+        "n_cells": 467,
+        "abs_diff_ridge_median": 0.005488871813303289,
+        "abs_diff_ridge_max": 0.03030012767944533,
+        "abs_diff_lin_median": 0.005317385094748741,
+        "abs_diff_lin_max": 0.02638842337897044
+      },
+      {
+        "drug_id": 2000,
+        "n_cells": 467,
+        "abs_diff_ridge_median": 0.005567488526353703,
+        "abs_diff_ridge_max": 0.03991676946865628,
+        "abs_diff_lin_median": 0.006489842077551461,
+        "abs_diff_lin_max": 0.031095149564787962
+      },
+      {
+        "drug_id": 2057,
+        "n_cells": 245,
+        "abs_diff_ridge_median": 0.011233910785330481,
+        "abs_diff_ridge_max": 0.07031400082409645,
+        "abs_diff_lin_median": 0.009733441555074676,
+        "abs_diff_lin_max": 0.061121443356145944
+      },
+      {
+        "drug_id": 2172,
+        "n_cells": 570,
+        "abs_diff_ridge_median": 0.006928793196609634,
+        "abs_diff_ridge_max": 0.03769754595336933,
+        "abs_diff_lin_median": 0.006051037589682867,
+        "abs_diff_lin_max": 0.03634923601488699
+      },
+      {
+        "drug_id": 2177,
+        "n_cells": 572,
+        "abs_diff_ridge_median": 0.005379740704584912,
+        "abs_diff_ridge_max": 0.028165600399224444,
+        "abs_diff_lin_median": 0.005874027936663251,
+        "abs_diff_lin_max": 0.03129765194987638
+      }
+    ]
+  },
+  "part_c": {
+    "min_cell_lines": 30,
+    "n_boot": 1000,
+    "scoring": "Two-way scores use the fast rank method on rows expanded by patient-group multiplicity (Part B accepted this approximation). Point medians are exact fold-averaged Spearman on the original sample.",
+    "two_way_method": "Resample patient_group_id with replacement and compounds with replacement independently. A resampled compound is the intersection of its screened cells with the drawn patient groups, expanded by group multiplicity. Compounds with fewer than 30 unique cells in the intersection are dropped.",
+    "gdsc2_development": {
+      "two_stage_ridge_minus_lineage": {
+        "contrast": "two_stage_ridge_minus_lineage",
+        "pred_a": "pred_2s_ridge",
+        "pred_b": "pred_lineage",
+        "point_median": 0.09078622013475213,
+        "n_positive": 239,
+        "n_negative": 27,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.09078622013475213,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08940391852627949,
+            "ci_lo": 0.07992603263972356,
+            "ci_hi": 0.09728680695149225,
+            "width": 0.01736077431176869,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.09078622013475213,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09078622013475213,
+            "ci_lo": 0.07474767482459037,
+            "ci_hi": 0.1058550544040915,
+            "width": 0.031107379579501132,
+            "excludes_zero": true
+          },
+          "nested_hierarchical": {
+            "point_median": 0.09078622013475213,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08927766081514776,
+            "ci_lo": 0.07533492491139793,
+            "ci_hi": 0.10344037930578741,
+            "width": 0.02810545439438948,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.09078622013475213,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.0891298445502125,
+            "ci_lo": 0.06916248921143345,
+            "ci_hi": 0.1104326844710915,
+            "width": 0.041270195259658055,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 266000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 266.0,
+              "min_compounds_remaining_per_draw": 266,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 585,
+              "n_compounds": 266
+            }
+          }
+        },
+        "widths": {
+          "cell_line": 0.01736077431176869,
+          "compound": 0.031107379579501132,
+          "nested_hierarchical": 0.02810545439438948,
+          "two_way": 0.041270195259658055
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "nested_hierarchical": true,
+          "two_way": true
+        }
+      },
+      "joint_2p_minus_lineage": {
+        "contrast": "joint_2p_minus_lineage",
+        "pred_a": "pred_joint_2p",
+        "pred_b": "pred_lineage",
+        "point_median": 0.09180170036670429,
+        "n_positive": 238,
+        "n_negative": 28,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09002937194727076,
+            "ci_lo": 0.08163218451875057,
+            "ci_hi": 0.09772566016317535,
+            "width": 0.016093475644424787,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09154330561628277,
+            "ci_lo": 0.07423751444899426,
+            "ci_hi": 0.1066750513590512,
+            "width": 0.032437536910056936,
+            "excludes_zero": true
+          },
+          "nested_hierarchical": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08993200876792869,
+            "ci_lo": 0.07538260927250674,
+            "ci_hi": 0.10466736573521193,
+            "width": 0.02928475646270519,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08972973133583642,
+            "ci_lo": 0.06934437447557106,
+            "ci_hi": 0.11179776810094909,
+            "width": 0.04245339362537803,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 266000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 266.0,
+              "min_compounds_remaining_per_draw": 266,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 585,
+              "n_compounds": 266
+            }
+          }
+        },
+        "widths": {
+          "cell_line": 0.016093475644424787,
+          "compound": 0.032437536910056936,
+          "nested_hierarchical": 0.02928475646270519,
+          "two_way": 0.04245339362537803
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "nested_hierarchical": true,
+          "two_way": true
+        }
+      },
+      "joint_unpen_minus_lineage": {
+        "contrast": "joint_unpen_minus_lineage",
+        "pred_a": "pred_joint_unpen",
+        "pred_b": "pred_lineage",
+        "point_median": 0.09163429344853787,
+        "n_positive": 243,
+        "n_negative": 23,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.09163429344853787,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08695669792023136,
+            "ci_lo": 0.08018144180365168,
+            "ci_hi": 0.09395812517767765,
+            "width": 0.013776683374025975,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.09163429344853787,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09163429344853787,
+            "ci_lo": 0.07807229098078369,
+            "ci_hi": 0.09827843535773881,
+            "width": 0.020206144376955115,
+            "excludes_zero": true
+          },
+          "nested_hierarchical": {
+            "point_median": 0.09163429344853787,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08724376363398048,
+            "ci_lo": 0.0735463202114227,
+            "ci_hi": 0.10036520458199051,
+            "width": 0.026818884370567814,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.09163429344853787,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08698984378765084,
+            "ci_lo": 0.06936314805057991,
+            "ci_hi": 0.10563253681411043,
+            "width": 0.036269388763530516,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 266000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 266.0,
+              "min_compounds_remaining_per_draw": 266,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 585,
+              "n_compounds": 266
+            }
+          }
+        },
+        "widths": {
+          "cell_line": 0.013776683374025975,
+          "compound": 0.020206144376955115,
+          "nested_hierarchical": 0.026818884370567814,
+          "two_way": 0.036269388763530516
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "nested_hierarchical": true,
+          "two_way": true
+        }
+      }
+    },
+    "gdsc2_frozen": {
+      "contrast": "two_stage_ridge_minus_lineage",
+      "pred_a": "pred_2s_ridge",
+      "pred_b": "pred_lineage",
+      "point_median": 0.0969573092202306,
+      "n_positive": 221,
+      "n_negative": 45,
+      "intervals": {
+        "cell_line": {
+          "point_median": 0.0969573092202306,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.08536735348373777,
+          "ci_lo": 0.07140444660334794,
+          "ci_hi": 0.10114877827780402,
+          "width": 0.029744331674456087,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": 0.0969573092202306,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.0969573092202306,
+          "ci_lo": 0.07757639583301079,
+          "ci_hi": 0.11331768807212339,
+          "width": 0.0357412922391126,
+          "excludes_zero": true
+        },
+        "nested_hierarchical": {
+          "point_median": 0.0969573092202306,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.08555007177373881,
+          "ci_lo": 0.06623290648884521,
+          "ci_hi": 0.10550835366812271,
+          "width": 0.0392754471792775,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": 0.0969573092202306,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.08763950817415934,
+          "ci_lo": 0.05370417187674793,
+          "ci_hi": 0.12812981910628676,
+          "width": 0.07442564722953883,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 266000,
+            "n_slots_dropped_lt30": 13307,
+            "share_slots_dropped": 0.05002631578947368,
+            "n_unique_cells_lt30": 13307,
+            "median_compounds_remaining_per_draw": 253.0,
+            "min_compounds_remaining_per_draw": 239,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 105,
+            "n_compounds": 266
+          }
+        }
+      },
+      "widths": {
+        "cell_line": 0.029744331674456087,
+        "compound": 0.0357412922391126,
+        "nested_hierarchical": 0.0392754471792775,
+        "two_way": 0.07442564722953883
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "nested_hierarchical": true,
+        "two_way": true
+      }
+    },
+    "ctrpv2_development": {
+      "contrast": "two_stage_ridge_minus_lineage",
+      "pred_a": "pred_2s_ridge",
+      "pred_b": "pred_lineage",
+      "point_median": 0.06858072118302355,
+      "n_positive": 406,
+      "n_negative": 77,
+      "intervals": {
+        "cell_line": {
+          "point_median": 0.06858072118302355,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.06535877136091219,
+          "ci_lo": 0.06034886825169785,
+          "ci_hi": 0.07052561542373625,
+          "width": 0.010176747172038404,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": 0.06858072118302355,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.0686397295756129,
+          "ci_lo": 0.06015537192928877,
+          "ci_hi": 0.07473103274755022,
+          "width": 0.014575660818261449,
+          "excludes_zero": true
+        },
+        "nested_hierarchical": {
+          "point_median": 0.06858072118302355,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.0656049794981509,
+          "ci_lo": 0.05657539806882516,
+          "ci_hi": 0.07503244403704801,
+          "width": 0.018457045968222847,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": 0.06858072118302355,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.06532211059703433,
+          "ci_lo": 0.04893144859391233,
+          "ci_hi": 0.08175540631166107,
+          "width": 0.03282395771774874,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 483000,
+            "n_slots_dropped_lt30": 0,
+            "share_slots_dropped": 0.0,
+            "n_unique_cells_lt30": 0,
+            "median_compounds_remaining_per_draw": 483.0,
+            "min_compounds_remaining_per_draw": 483,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 659,
+            "n_compounds": 483
+          }
+        }
+      },
+      "widths": {
+        "cell_line": 0.010176747172038404,
+        "compound": 0.014575660818261449,
+        "nested_hierarchical": 0.018457045968222847,
+        "two_way": 0.03282395771774874
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "nested_hierarchical": true,
+        "two_way": true
+      }
+    },
+    "primary_interval": "two_way",
+    "primary_justification": "The design is crossed (cell lines \u00d7 compounds), not nested; the two-way pigeonhole interval respects that dependence and is the appropriate primary CI."
+  },
+  "prompt1_checksums_ok": true,
+  "prompt1_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/partition.parquet",
+        "ok": true,
+        "sha256": "2c0cf8db014868b119b22c8d8d12f977f9368ff3104f2105328303f610198f0a"
+      },
+      {
+        "path": "data/processed/response_long.parquet",
+        "ok": true,
+        "sha256": "a42a67ef453925b8b7ddedb3fa17cd95fbbc992f42cb2f12a5236a49609af636"
+      },
+      {
+        "path": "data/processed/expression_development.parquet",
+        "ok": true,
+        "sha256": "ef4f6e718283d6ae71943f3b8bc9d9d741e56d9538a10c4b4d62088a28821932"
+      },
+      {
+        "path": "data/processed/cell_crosswalk.parquet",
+        "ok": true,
+        "sha256": "812e1ddf06e9be3edfaff52d3b0137947c9e4af784d325c751b031bda08d8850"
+      },
+      {
+        "path": "data/processed/compound_map.parquet",
+        "ok": true,
+        "sha256": "6d414ede57cb2b1f39b8cec3995e2e7910cb7d9ff7600c26626878e0e88ecea2"
+      },
+      {
+        "path": "data/processed/collapse_map.json",
+        "ok": true,
+        "sha256": "ce42091e8995d58436ca6479307023be35a86c8e9c4165901920f96e2e716bbf"
+      },
+      {
+        "path": "results/inclusion.json",
+        "ok": true,
+        "sha256": "ea357953a613bf966ed8ef8b45ef5558f8d4bcb7bfe202fa976a007d0d094cbb"
+      }
+    ],
+    "config_keys_ok": true
+  },
+  "ctrp_checksums_ok": true,
+  "ctrp_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/ctrp/partition.parquet",
+        "ok": true,
+        "sha256": "33076b656cc0ff808051662b826f012421f72d8b0cedbef84d2857ceb0f586ae"
+      },
+      {
+        "path": "data/processed/ctrp/response_long.parquet",
+        "ok": true,
+        "sha256": "cfe52d551dbbe201c7018d537eccf374633eaafa1f97691a7ff24fca4acfe4a8"
+      },
+      {
+        "path": "data/processed/ctrp/inclusion.json",
+        "ok": true,
+        "sha256": "655f140b2eaa4539f2b1ad40acfd3d987b113c6fc5961c6a1e8875cf382bda9a"
+      }
+    ]
+  },
+  "started_utc": "2026-08-19T21:18:54.063287+00:00",
+  "finished_utc": "2026-08-19T21:42:34.970981+00:00"
+}

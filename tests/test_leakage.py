@@ -13,6 +13,12 @@ from drugresp.config import load_config
 from drugresp.io_load import FROZEN_EVAL_CONFIRM, load_development_response, load_frozen_response
 
 
+def _skip_if_no_data() -> None:
+    """Fresh clone: the source data are not redistributed with the code."""
+    if not Path(load_config()["paths"]["raw"]).is_dir():
+        pytest.skip("Raw data not present; run `python -m drugresp run` first")
+
+
 def _part() -> pd.DataFrame:
     cfg = load_config()
     path = Path(cfg["paths"]["processed"]) / "partition.parquet"
@@ -23,6 +29,7 @@ def _part() -> pd.DataFrame:
 
 def test_no_patient_group_in_both_train_and_test():
     """§13.1 — no patient_group_id on both sides of any fold."""
+    _skip_if_no_data()
     part = _part()
     dev = part.loc[part["split"].eq("development")].copy()
     assert not dev.empty, "development split is empty"
@@ -40,6 +47,7 @@ def test_no_patient_group_in_both_train_and_test():
 
 def test_no_frozen_cell_in_development_objects():
     """§13.2 — no frozen cell line in any development fold / development object."""
+    _skip_if_no_data()
     part = _part()
     frozen_cells = set(part.loc[part["split"].eq("frozen"), "cell_id"].astype(str))
     dev_cells = set(part.loc[part["split"].eq("development"), "cell_id"].astype(str))
@@ -92,6 +100,7 @@ def _fold_dir() -> Path:
 
 def test_residualization_beta_differs_across_folds():
     """§13.3 — beta matrices differ across folds (per-fold refit, not one global fit)."""
+    _skip_if_no_data()
     from drugresp.features import list_fold_ids, load_fold_transform
 
     directory = _fold_dir()
@@ -113,6 +122,7 @@ def test_residualization_beta_differs_across_folds():
 
 def test_scaler_matches_training_fold_not_full_data():
     """§13.4 — scaler mean_/scale_ equal the training fold, not the full development set."""
+    _skip_if_no_data()
     from drugresp.features import (
         list_fold_ids,
         load_development_expression,
@@ -174,6 +184,7 @@ def test_scaler_matches_training_fold_not_full_data():
 
 def test_baseline_means_from_training_rows_alone():
     """§13.5 — per-drug and per-cell baseline means come from training rows only."""
+    _skip_if_no_data()
     from drugresp.io_load import load_development_pairs
 
     cfg = load_config()
@@ -207,6 +218,7 @@ def test_baseline_means_from_training_rows_alone():
 
 def test_gene_selection_index_differs_across_folds():
     """§13.6 — gene selection is refit per fold."""
+    _skip_if_no_data()
     from drugresp.features import list_fold_ids, load_fold_transform
 
     directory = _fold_dir()

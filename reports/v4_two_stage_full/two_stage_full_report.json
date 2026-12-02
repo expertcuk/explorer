@@ -1,0 +1,388 @@
+{
+  "run_id": "v4_two_stage_full",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v4_two_stage_full",
+  "seed": 42,
+  "n_drugs": 266,
+  "n_fits_ridge": 1330,
+  "n_fits_en": 1330,
+  "n_skip_ridge": 0,
+  "n_skip_en": 0,
+  "fold_transforms_unchanged": true,
+  "stage1_vs_v3_lineage_max_abs": {
+    "two_stage_ridge": 0.0,
+    "two_stage_en": 0.0
+  },
+  "read_not_refit": {
+    "lineage_only": "C:\\cellpanel\\results\\runs\\v3_lineage_baseline\\lineage_only_oof.parquet",
+    "ridge_expression": "C:\\cellpanel\\results\\runs\\v2_full\\ridge_oof.parquet",
+    "elastic_net": "C:\\cellpanel\\results\\runs\\v2_full\\enet_oof.parquet",
+    "b3": "C:\\cellpanel\\results\\runs\\v2_full\\oof_predictions.parquet"
+  },
+  "wall_seconds": {
+    "two_stage_ridge": 1879.667427,
+    "two_stage_en": 5263.45732,
+    "determinism_repeat5": 168.392215,
+    "bootstrap": 80.518589
+  },
+  "b3": {
+    "name": "b3",
+    "n": 266,
+    "median": 0.08875689136060425,
+    "q10": -0.20981122035235317,
+    "q25": -0.0699650308604772,
+    "q75": 0.25035522954360456,
+    "q90": 0.32844202717919246,
+    "mean": 0.07943951570390527,
+    "share_spearman_ge": {
+      "0.2": 0.33458646616541354,
+      "0.3": 0.17293233082706766
+    }
+  },
+  "lineage_only": {
+    "name": "lineage_only",
+    "n": 266,
+    "median": 0.26246068367743,
+    "q10": 0.08535121312049601,
+    "q25": 0.169608831177243,
+    "q75": 0.34894130856227495,
+    "q90": 0.4162079061804067,
+    "mean": 0.25707791462776386,
+    "share_spearman_ge": {
+      "0.2": 0.6766917293233082,
+      "0.3": 0.40601503759398494
+    }
+  },
+  "elastic_net": {
+    "name": "elastic_net",
+    "n": 266,
+    "median": 0.13275167795258208,
+    "q10": 0.0,
+    "q25": 0.012972758532742181,
+    "q75": 0.2897242569344625,
+    "q90": 0.42214172797823296,
+    "mean": 0.17031469053524728,
+    "share_spearman_ge": {
+      "0.2": 0.39473684210526316,
+      "0.3": 0.24060150375939848
+    }
+  },
+  "ridge_expression": {
+    "name": "ridge_expression",
+    "n": 266,
+    "median": 0.20663392858599108,
+    "q10": 0.062856931874057,
+    "q25": 0.12815028177563886,
+    "q75": 0.2950756213499951,
+    "q90": 0.3466563968003905,
+    "mean": 0.20760421404608648,
+    "share_spearman_ge": {
+      "0.2": 0.5225563909774437,
+      "0.3": 0.22180451127819548
+    }
+  },
+  "two_stage_en": {
+    "name": "two_stage_en",
+    "n": 266,
+    "median": 0.31966667066896703,
+    "q10": 0.12489835114728187,
+    "q25": 0.213790126715918,
+    "q75": 0.45511998807881954,
+    "q90": 0.5599329970958362,
+    "mean": 0.3273045399832716,
+    "share_spearman_ge": {
+      "0.2": 0.7669172932330827,
+      "0.3": 0.5639097744360902
+    }
+  },
+  "two_stage_ridge": {
+    "name": "two_stage_ridge",
+    "n": 266,
+    "median": 0.3505820088328579,
+    "q10": 0.15732913188100753,
+    "q25": 0.23417720081294827,
+    "q75": 0.458925202109407,
+    "q90": 0.5694849135525232,
+    "mean": 0.3486335176484507,
+    "share_spearman_ge": {
+      "0.2": 0.8157894736842105,
+      "0.3": 0.6127819548872181
+    }
+  },
+  "lift_two_stage_ridge_minus_lineage": {
+    "n_drugs": 266,
+    "min": -0.20476949351560272,
+    "q10": -0.00026182954642525735,
+    "q25": 0.03301538660638145,
+    "median": 0.0907862201347521,
+    "q75": 0.14676386315331597,
+    "q90": 0.19205831325801384,
+    "max": 0.338232167713601,
+    "n_positive": 239,
+    "n_negative": 27,
+    "n_tie": 0,
+    "bootstrap": {
+      "n_drugs": 266,
+      "share_ci_entirely_positive": 0.5827067669172933,
+      "share_ci_entirely_negative": 0.015037593984962405,
+      "share_ci_crosses_zero": 0.40225563909774437,
+      "median_ci_lo": 0.02581207257727912,
+      "median_ci_hi": 0.1611830275832009,
+      "median_lift_replicates_q025": 0.07992603263972356,
+      "median_lift_replicates_q975": 0.09728680695149225,
+      "median_of_median_replicates": 0.08940391852627949
+    }
+  },
+  "lift_two_stage_en_minus_lineage": {
+    "n_drugs": 266,
+    "min": -0.04956480416787501,
+    "q10": -0.0073035519502600565,
+    "q25": 0.0001899313708033784,
+    "median": 0.05841602964192648,
+    "q75": 0.12076197015488552,
+    "q90": 0.17750717994723514,
+    "max": 0.36531797545907896,
+    "n_positive": 199,
+    "n_negative": 34,
+    "n_tie": 33,
+    "bootstrap": {
+      "n_drugs": 266,
+      "share_ci_entirely_positive": 0.5037593984962406,
+      "share_ci_entirely_negative": 0.0,
+      "share_ci_crosses_zero": 0.49624060150375937,
+      "median_ci_lo": 0.00016610614614314792,
+      "median_ci_hi": 0.11292693344013496,
+      "median_lift_replicates_q025": 0.04622530638759572,
+      "median_lift_replicates_q975": 0.06129152811852685,
+      "median_of_median_replicates": 0.0536055601011138
+    }
+  },
+  "lift_two_stage_ridge_minus_two_stage_en": {
+    "n_drugs": 266,
+    "min": -0.17859864418442992,
+    "q10": -0.026427468538421234,
+    "q25": 0.004466497986902657,
+    "median": 0.020335721387475414,
+    "q75": 0.04389998937949541,
+    "q90": 0.06778706415747217,
+    "max": 0.2935863512797036,
+    "n_positive": 206,
+    "n_negative": 60,
+    "n_tie": 0,
+    "bootstrap": {
+      "n_drugs": 266,
+      "share_ci_entirely_positive": 0.2819548872180451,
+      "share_ci_entirely_negative": 0.04887218045112782,
+      "share_ci_crosses_zero": 0.6691729323308271,
+      "median_ci_lo": -0.015300914173699304,
+      "median_ci_hi": 0.06099599958665097,
+      "median_lift_replicates_q025": 0.017267848394367583,
+      "median_lift_replicates_q975": 0.024759040208241666,
+      "median_of_median_replicates": 0.020891112723395208
+    }
+  },
+  "two_stage_en_stage2_intercept_only": {
+    "n_fits": 1330,
+    "n_intercept_only": 378,
+    "intercept_only_fraction": 0.28421052631578947
+  },
+  "two_stage_ridge_stage2_alpha": {
+    "min": 0.01,
+    "q10": 1660.8827826277166,
+    "median": 3919.406774847221,
+    "q90": 51506.78076168122,
+    "max": 1000000000.0,
+    "n_at_grid_min": 1,
+    "n_at_grid_max": 68,
+    "mode_alpha": 2551.406520031288,
+    "mode_count": 212,
+    "mode_at_boundary": false,
+    "grid_min": 0.01,
+    "grid_max": 1000000000.0,
+    "n_finite": 1330,
+    "boundary_note": "mode is interior (2551.41, 212 of 1330 fits)"
+  },
+  "by_target_pathway_n_ge_10": [
+    {
+      "target_pathway": "Unclassified",
+      "n_drugs": 32,
+      "median_lineage": 0.31389642776260274,
+      "median_two_stage_ridge": 0.37857353324257437,
+      "median_two_stage_en": 0.36191827369511753,
+      "median_two_stage_ridge_minus_lineage": 0.1045642760551602,
+      "median_two_stage_en_minus_lineage": 0.08058088385889006,
+      "median_two_stage_ridge_minus_two_stage_en": 0.02363227164114043,
+      "n_ridge_gt_lineage": 30,
+      "n_en_gt_lineage": 25,
+      "n_ridge_gt_en": 25
+    },
+    {
+      "target_pathway": "PI3K/MTOR signaling",
+      "n_drugs": 27,
+      "median_lineage": 0.1542898610870294,
+      "median_two_stage_ridge": 0.2648195198359099,
+      "median_two_stage_en": 0.23615232949245782,
+      "median_two_stage_ridge_minus_lineage": 0.10630954677105685,
+      "median_two_stage_en_minus_lineage": 0.07153758569866461,
+      "median_two_stage_ridge_minus_two_stage_en": 0.03757721907590772,
+      "n_ridge_gt_lineage": 24,
+      "n_en_gt_lineage": 20,
+      "n_ridge_gt_en": 21
+    },
+    {
+      "target_pathway": "Other",
+      "n_drugs": 23,
+      "median_lineage": 0.21569499210942206,
+      "median_two_stage_ridge": 0.3188726282143724,
+      "median_two_stage_en": 0.3112158595751341,
+      "median_two_stage_ridge_minus_lineage": 0.1431006019546024,
+      "median_two_stage_en_minus_lineage": 0.07344865880640844,
+      "median_two_stage_ridge_minus_two_stage_en": 0.029045790012425354,
+      "n_ridge_gt_lineage": 19,
+      "n_en_gt_lineage": 14,
+      "n_ridge_gt_en": 18
+    },
+    {
+      "target_pathway": "DNA replication",
+      "n_drugs": 18,
+      "median_lineage": 0.3495018061627346,
+      "median_two_stage_ridge": 0.47458183560216194,
+      "median_two_stage_en": 0.4624260890278782,
+      "median_two_stage_ridge_minus_lineage": 0.12185962232258174,
+      "median_two_stage_en_minus_lineage": 0.11875092712167404,
+      "median_two_stage_ridge_minus_two_stage_en": -0.019173208685882945,
+      "n_ridge_gt_lineage": 18,
+      "n_en_gt_lineage": 17,
+      "n_ridge_gt_en": 7
+    },
+    {
+      "target_pathway": "Other, kinases",
+      "n_drugs": 18,
+      "median_lineage": 0.22938746010389816,
+      "median_two_stage_ridge": 0.3141701943062213,
+      "median_two_stage_en": 0.2832452215082637,
+      "median_two_stage_ridge_minus_lineage": 0.07886252953527384,
+      "median_two_stage_en_minus_lineage": 0.025173625774742338,
+      "median_two_stage_ridge_minus_two_stage_en": 0.021734022975630665,
+      "n_ridge_gt_lineage": 17,
+      "n_en_gt_lineage": 14,
+      "n_ridge_gt_en": 18
+    },
+    {
+      "target_pathway": "ERK MAPK signaling",
+      "n_drugs": 15,
+      "median_lineage": 0.3582044968697299,
+      "median_two_stage_ridge": 0.501534759411696,
+      "median_two_stage_en": 0.47948686715686106,
+      "median_two_stage_ridge_minus_lineage": 0.11363552660921611,
+      "median_two_stage_en_minus_lineage": 0.11249453374546853,
+      "median_two_stage_ridge_minus_two_stage_en": 0.015528715127035686,
+      "n_ridge_gt_lineage": 15,
+      "n_en_gt_lineage": 14,
+      "n_ridge_gt_en": 9
+    },
+    {
+      "target_pathway": "Apoptosis regulation",
+      "n_drugs": 13,
+      "median_lineage": 0.30962272095108734,
+      "median_two_stage_ridge": 0.35280346502640125,
+      "median_two_stage_en": 0.33283058532082727,
+      "median_two_stage_ridge_minus_lineage": 0.1326638621713645,
+      "median_two_stage_en_minus_lineage": 0.1429194377391011,
+      "median_two_stage_ridge_minus_two_stage_en": 0.018602946519603702,
+      "n_ridge_gt_lineage": 13,
+      "n_en_gt_lineage": 10,
+      "n_ridge_gt_en": 8
+    },
+    {
+      "target_pathway": "Cell cycle",
+      "n_drugs": 12,
+      "median_lineage": 0.3913395615302097,
+      "median_two_stage_ridge": 0.5337012008071285,
+      "median_two_stage_en": 0.5039071526475148,
+      "median_two_stage_ridge_minus_lineage": 0.13641959726647596,
+      "median_two_stage_en_minus_lineage": 0.09084768718115926,
+      "median_two_stage_ridge_minus_two_stage_en": 0.026216013632712726,
+      "n_ridge_gt_lineage": 12,
+      "n_en_gt_lineage": 11,
+      "n_ridge_gt_en": 11
+    },
+    {
+      "target_pathway": "Genome integrity",
+      "n_drugs": 12,
+      "median_lineage": 0.2561455630629443,
+      "median_two_stage_ridge": 0.33734984919841005,
+      "median_two_stage_en": 0.33617161268091966,
+      "median_two_stage_ridge_minus_lineage": 0.08025415816926437,
+      "median_two_stage_en_minus_lineage": 0.053018733888499814,
+      "median_two_stage_ridge_minus_two_stage_en": 0.019809148915677435,
+      "n_ridge_gt_lineage": 11,
+      "n_en_gt_lineage": 9,
+      "n_ridge_gt_en": 9
+    },
+    {
+      "target_pathway": "RTK signaling",
+      "n_drugs": 11,
+      "median_lineage": 0.1734870327813119,
+      "median_two_stage_ridge": 0.2286043734306955,
+      "median_two_stage_en": 0.20758827009156294,
+      "median_two_stage_ridge_minus_lineage": 0.008595087408631574,
+      "median_two_stage_en_minus_lineage": 0.016344766787982176,
+      "median_two_stage_ridge_minus_two_stage_en": 0.008610362956793807,
+      "n_ridge_gt_lineage": 7,
+      "n_en_gt_lineage": 7,
+      "n_ridge_gt_en": 7
+    },
+    {
+      "target_pathway": "Chromatin histone acetylation",
+      "n_drugs": 10,
+      "median_lineage": 0.2604705861606764,
+      "median_two_stage_ridge": 0.29100046966595194,
+      "median_two_stage_en": 0.2663568930455477,
+      "median_two_stage_ridge_minus_lineage": 0.05241158441693604,
+      "median_two_stage_en_minus_lineage": 0.00924357157864146,
+      "median_two_stage_ridge_minus_two_stage_en": 0.022922394195955265,
+      "n_ridge_gt_lineage": 8,
+      "n_en_gt_lineage": 6,
+      "n_ridge_gt_en": 9
+    },
+    {
+      "target_pathway": "Chromatin histone methylation",
+      "n_drugs": 10,
+      "median_lineage": 0.21394079498747087,
+      "median_two_stage_ridge": 0.26218136243903256,
+      "median_two_stage_en": 0.21149264887984462,
+      "median_two_stage_ridge_minus_lineage": 0.05483948546641916,
+      "median_two_stage_en_minus_lineage": 0.0030495543320761265,
+      "median_two_stage_ridge_minus_two_stage_en": 0.019437720388826116,
+      "n_ridge_gt_lineage": 8,
+      "n_en_gt_lineage": 6,
+      "n_ridge_gt_en": 8
+    }
+  ],
+  "n_bootstrap": 1000,
+  "bootstrap_seed": 42,
+  "bootstrap_note": "Per drug, cells resampled with replacement. All three lifts use the same cell draws (seed + drug_id). Spearman is Pearson on ranks precomputed per (drug, fold). median_lift_replicates.parquet holds the 1000 panel-level median lifts.",
+  "intra_run_repeat5": {
+    "drug_ids": [
+      1826,
+      1706,
+      1578,
+      1925,
+      1030
+    ],
+    "two_stage_ridge": {
+      "pred_col": "pred_2s_ridge",
+      "n_rows": 2597,
+      "max_abs_deviation": 0.0,
+      "atol": 1e-10,
+      "passed": true
+    },
+    "two_stage_en": {
+      "pred_col": "pred_2s_en",
+      "n_rows": 2597,
+      "max_abs_deviation": 0.0,
+      "atol": 1e-10,
+      "passed": true
+    }
+  }
+}

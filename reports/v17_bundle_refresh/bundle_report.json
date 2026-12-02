@@ -1,0 +1,81 @@
+{
+  "run_id": "v17_bundle_refresh",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v17_bundle_refresh",
+  "trained": false,
+  "started_utc": "2026-08-20T23:03:15.836360+00:00",
+  "prompt1_checksums_ok": true,
+  "prompt1_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/partition.parquet",
+        "ok": true,
+        "sha256": "2c0cf8db014868b119b22c8d8d12f977f9368ff3104f2105328303f610198f0a"
+      },
+      {
+        "path": "data/processed/response_long.parquet",
+        "ok": true,
+        "sha256": "a42a67ef453925b8b7ddedb3fa17cd95fbbc992f42cb2f12a5236a49609af636"
+      },
+      {
+        "path": "data/processed/expression_development.parquet",
+        "ok": true,
+        "sha256": "ef4f6e718283d6ae71943f3b8bc9d9d741e56d9538a10c4b4d62088a28821932"
+      },
+      {
+        "path": "data/processed/cell_crosswalk.parquet",
+        "ok": true,
+        "sha256": "812e1ddf06e9be3edfaff52d3b0137947c9e4af784d325c751b031bda08d8850"
+      },
+      {
+        "path": "data/processed/compound_map.parquet",
+        "ok": true,
+        "sha256": "6d414ede57cb2b1f39b8cec3995e2e7910cb7d9ff7600c26626878e0e88ecea2"
+      },
+      {
+        "path": "data/processed/collapse_map.json",
+        "ok": true,
+        "sha256": "ce42091e8995d58436ca6479307023be35a86c8e9c4165901920f96e2e716bbf"
+      },
+      {
+        "path": "results/inclusion.json",
+        "ok": true,
+        "sha256": "ea357953a613bf966ed8ef8b45ef5558f8d4bcb7bfe202fa976a007d0d094cbb"
+      }
+    ],
+    "config_keys_ok": true
+  },
+  "ctrp_checksums_ok": true,
+  "ctrp_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/ctrp/partition.parquet",
+        "ok": true,
+        "sha256": "33076b656cc0ff808051662b826f012421f72d8b0cedbef84d2857ceb0f586ae"
+      },
+      {
+        "path": "data/processed/ctrp/response_long.parquet",
+        "ok": true,
+        "sha256": "cfe52d551dbbe201c7018d537eccf374633eaafa1f97691a7ff24fca4acfe4a8"
+      },
+      {
+        "path": "data/processed/ctrp/inclusion.json",
+        "ok": true,
+        "sha256": "655f140b2eaa4539f2b1ad40acfd3d987b113c6fc5961c6a1e8875cf382bda9a"
+      }
+    ]
+  },
+  "thesis": "Residual gene expression adds predictive information beyond tissue lineage for some compounds, and little or none for others.",
+  "bundle_dir": "C:\\cellpanel\\results\\bundle",
+  "n_files": 534,
+  "size_bytes": 24622440,
+  "n_drugs": 266,
+  "n_scatter": 266,
+  "n_feature_files": 266,
+  "missing_cell_line_names": 0,
+  "default_sort": {
+    "field": "lift_ci_lower",
+    "order": "descending"
+  }
+}

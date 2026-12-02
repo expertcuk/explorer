@@ -1,0 +1,22 @@
+{
+  "title": "Penalty structure and drug-response predictability in GDSC2 and CTRPv2: code, run reports and Drug Explorer",
+  "upload_type": "software",
+  "description": "Code, per-run summary reports and the Drug Explorer web app for a study showing that whether gene expression appears to add predictive information beyond tissue lineage in cancer cell line drug-response models can depend on penalty structure. Includes the pre-registration of the CTRPv2 frozen-block test (commit 1b4aa1b). Source data (GDSC release 8.5, DepMap, CTRPv2) are downloaded by the pipeline from their public URLs and are not redistributed.",
+  "creators": [
+    {
+      "name": "Laziev, Mkrtich",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "drug response",
+    "pharmacogenomics",
+    "GDSC2",
+    "CTRPv2",
+    "penalised regression",
+    "ridge regression",
+    "cancer cell lines",
+    "pre-registration"
+  ]
+}

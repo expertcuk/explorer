@@ -1,0 +1,506 @@
+{
+  "run_id": "v8_frozen_final",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v8_frozen_final",
+  "trained_on": "full development set (no cross-validation folds)",
+  "evaluated_on": "frozen cell-line block",
+  "metric": "within-drug Spearman on the frozen block, one value per drug. Constant predictions score 0.0 and are retained. There are no folds, so this is a single correlation per drug, not a fold average.",
+  "started_utc": "2026-08-18T22:12:26.310099+00:00",
+  "seed": 42,
+  "n_bootstrap": 1000,
+  "min_frozen_cell_lines": 20,
+  "prompt1_checksums_ok": true,
+  "prompt1_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/partition.parquet",
+        "ok": true,
+        "sha256": "2c0cf8db014868b119b22c8d8d12f977f9368ff3104f2105328303f610198f0a"
+      },
+      {
+        "path": "data/processed/response_long.parquet",
+        "ok": true,
+        "sha256": "a42a67ef453925b8b7ddedb3fa17cd95fbbc992f42cb2f12a5236a49609af636"
+      },
+      {
+        "path": "data/processed/expression_development.parquet",
+        "ok": true,
+        "sha256": "ef4f6e718283d6ae71943f3b8bc9d9d741e56d9538a10c4b4d62088a28821932"
+      },
+      {
+        "path": "data/processed/cell_crosswalk.parquet",
+        "ok": true,
+        "sha256": "812e1ddf06e9be3edfaff52d3b0137947c9e4af784d325c751b031bda08d8850"
+      },
+      {
+        "path": "data/processed/compound_map.parquet",
+        "ok": true,
+        "sha256": "6d414ede57cb2b1f39b8cec3995e2e7910cb7d9ff7600c26626878e0e88ecea2"
+      },
+      {
+        "path": "data/processed/collapse_map.json",
+        "ok": true,
+        "sha256": "ce42091e8995d58436ca6479307023be35a86c8e9c4165901920f96e2e716bbf"
+      },
+      {
+        "path": "results/inclusion.json",
+        "ok": true,
+        "sha256": "ea357953a613bf966ed8ef8b45ef5558f8d4bcb7bfe202fa976a007d0d094cbb"
+      }
+    ],
+    "config_keys_ok": true
+  },
+  "fold_transforms_unchanged": true,
+  "fold_transforms_sha256": [
+    {
+      "path": "fold_0.npz",
+      "sha256": "899ae298c68e31cc27379f63f9b104a282cb2faed0df764a1f289be287c83571",
+      "size_bytes": 2116163
+    },
+    {
+      "path": "fold_1.npz",
+      "sha256": "92b5ea755a035dc9c5abe91e5d54bd958523b031d98cc3d42c532e5ea9ea11fd",
+      "size_bytes": 2115738
+    },
+    {
+      "path": "fold_2.npz",
+      "sha256": "d2024a82bfbd96d13e3cb857019e4e57aba0a4ab38623fb8614d9395469b26fa",
+      "size_bytes": 2116132
+    },
+    {
+      "path": "fold_3.npz",
+      "sha256": "6cf173a8628ba7e0739666da30a420564e977537fad2e37b086813f526bbbede",
+      "size_bytes": 2114505
+    },
+    {
+      "path": "fold_4.npz",
+      "sha256": "d186dbbd9aa129df78c52c802ca5634cb26e3b73e4d3073b1e57183244c34abf",
+      "size_bytes": 2110913
+    },
+    {
+      "path": "meta.json",
+      "sha256": "3a602c89af3c5263fb9ef5e08bd7285853212d80fd1b5dcde81da37ad9df8632",
+      "size_bytes": 1518
+    }
+  ],
+  "collapse_map": "data/processed/collapse_map.json",
+  "n_frozen_lineages_absent_from_development_map": 0,
+  "unmapped_lineage_levels": [],
+  "unmapped_note": "Raw lineages not present in collapse_map.json were mapped to Other. Lineages already in the map that collapse to Other are not counted here.",
+  "n_frozen_cell_lines": 105,
+  "n_frozen_cell_lines_in_partition": 105,
+  "n_frozen_cells_missing_expression": 0,
+  "n_drugs_included": 266,
+  "n_drugs_excluded_n_frozen_lt_20": 12,
+  "excluded_drugs": [
+    {
+      "drug_id": 1009,
+      "n_frozen_cell_lines": 13
+    },
+    {
+      "drug_id": 1031,
+      "n_frozen_cell_lines": 13
+    },
+    {
+      "drug_id": 1037,
+      "n_frozen_cell_lines": 13
+    },
+    {
+      "drug_id": 1096,
+      "n_frozen_cell_lines": 18
+    },
+    {
+      "drug_id": 1129,
+      "n_frozen_cell_lines": 18
+    },
+    {
+      "drug_id": 1170,
+      "n_frozen_cell_lines": 13
+    },
+    {
+      "drug_id": 1192,
+      "n_frozen_cell_lines": 18
+    },
+    {
+      "drug_id": 1194,
+      "n_frozen_cell_lines": 19
+    },
+    {
+      "drug_id": 1243,
+      "n_frozen_cell_lines": 13
+    },
+    {
+      "drug_id": 1502,
+      "n_frozen_cell_lines": 13
+    },
+    {
+      "drug_id": 2169,
+      "n_frozen_cell_lines": 18
+    },
+    {
+      "drug_id": 2175,
+      "n_frozen_cell_lines": 13
+    }
+  ],
+  "n_drugs_evaluated": 254,
+  "n_frozen_rows_evaluated": 24320,
+  "n_fit": 266,
+  "n_skip": 0,
+  "b0": {
+    "name": "b0",
+    "n": 254,
+    "median": 0.0,
+    "q10": 0.0,
+    "q25": 0.0,
+    "q75": 0.0,
+    "q90": 0.0,
+    "mean": 0.0,
+    "share_spearman_ge": {
+      "0.2": 0.0,
+      "0.3": 0.0
+    },
+    "metric": "single within-drug Spearman on the frozen block (not a fold average)"
+  },
+  "b1": {
+    "name": "b1",
+    "n": 254,
+    "median": 0.0,
+    "q10": 0.0,
+    "q25": 0.0,
+    "q75": 0.0,
+    "q90": 0.0,
+    "mean": 0.0,
+    "share_spearman_ge": {
+      "0.2": 0.0,
+      "0.3": 0.0
+    },
+    "metric": "single within-drug Spearman on the frozen block (not a fold average)"
+  },
+  "b3": {
+    "name": "b3",
+    "n": 254,
+    "median": 0.10254210825081325,
+    "q10": -0.15488009245488746,
+    "q25": -0.0388048891786887,
+    "q75": 0.2495979159220011,
+    "q90": 0.3461307886504072,
+    "mean": 0.09867987961629791,
+    "share_spearman_ge": {
+      "0.2": 0.3346456692913386,
+      "0.3": 0.16535433070866143
+    },
+    "metric": "single within-drug Spearman on the frozen block (not a fold average)"
+  },
+  "lineage_only": {
+    "name": "lineage_only",
+    "n": 254,
+    "median": 0.2812390581500993,
+    "q10": 0.07136673031024705,
+    "q25": 0.1713412464806907,
+    "q75": 0.37006265689430246,
+    "q90": 0.46692812637868925,
+    "mean": 0.2741849831111926,
+    "share_spearman_ge": {
+      "0.2": 0.6968503937007874,
+      "0.3": 0.4330708661417323
+    },
+    "metric": "single within-drug Spearman on the frozen block (not a fold average)"
+  },
+  "two_stage_ridge": {
+    "name": "two_stage_ridge",
+    "n": 254,
+    "median": 0.36996285627653125,
+    "q10": 0.15833842410929094,
+    "q25": 0.2409700736157047,
+    "q75": 0.4982124528563238,
+    "q90": 0.5719429603994707,
+    "mean": 0.36819729815219826,
+    "share_spearman_ge": {
+      "0.2": 0.8149606299212598,
+      "0.3": 0.6692913385826772
+    },
+    "metric": "single within-drug Spearman on the frozen block (not a fold average)"
+  },
+  "two_stage_en": {
+    "name": "two_stage_en",
+    "n": 254,
+    "median": 0.34271311213058786,
+    "q10": 0.11465428466256028,
+    "q25": 0.21007190230655876,
+    "q75": 0.4906281312284132,
+    "q90": 0.572197285975517,
+    "mean": 0.3483912555593216,
+    "share_spearman_ge": {
+      "0.2": 0.7716535433070866,
+      "0.3": 0.5866141732283464
+    },
+    "metric": "single within-drug Spearman on the frozen block (not a fold average)"
+  },
+  "b3_alpha": 1.0,
+  "b0_global_mean": 0.8754295373926829,
+  "lift_two_stage_ridge_minus_lineage": {
+    "n_drugs": 254,
+    "min": -0.22005471805922872,
+    "q10": -0.020424925271905658,
+    "q25": 0.02995384206932806,
+    "median": 0.09779480060866949,
+    "q75": 0.1580719120762943,
+    "q90": 0.2083429109400347,
+    "max": 0.47177965176664166,
+    "n_positive": 216,
+    "n_negative": 38,
+    "n_tie": 0,
+    "bootstrap": {
+      "n_replicates": 1000,
+      "median_of_replicates": 0.08830363610103645,
+      "ci_lo": 0.07406667773309537,
+      "ci_hi": 0.10453334510299446,
+      "share_ci_entirely_positive": 0.25196850393700787,
+      "share_ci_entirely_negative": 0.0,
+      "share_ci_crosses_zero": 0.7480314960629921
+    }
+  },
+  "lift_cell_mean_centred": {
+    "n_drugs": 254,
+    "min": -0.11540085374060227,
+    "q10": 0.007965919226367541,
+    "q25": 0.07254740824682805,
+    "median": 0.12672445278407374,
+    "q75": 0.19915408075416774,
+    "q90": 0.26115992713269764,
+    "max": 0.4006863323841741,
+    "n_positive": 232,
+    "n_negative": 22,
+    "n_tie": 0,
+    "bootstrap": {
+      "n_replicates": 1000,
+      "median_of_replicates": 0.13308087004406505,
+      "ci_lo": 0.11896872454315136,
+      "ci_hi": 0.14676366545161226,
+      "share_ci_entirely_positive": 0.4409448818897638,
+      "share_ci_entirely_negative": 0.0,
+      "share_ci_crosses_zero": 0.5590551181102362
+    },
+    "two_stage_ridge": {
+      "name": "two_stage_ridge_centred",
+      "n": 254,
+      "median": 0.4571329285828868,
+      "q10": 0.22693793116812652,
+      "q25": 0.3425313099686107,
+      "q75": 0.5259784610750209,
+      "q90": 0.6026394005342804,
+      "mean": 0.431941272009482,
+      "share_spearman_ge": {
+        "0.2": 0.9291338582677166,
+        "0.3": 0.7992125984251969
+      },
+      "metric": "single within-drug Spearman on the frozen block (not a fold average)"
+    },
+    "lineage_only": {
+      "name": "lineage_only_centred",
+      "n": 254,
+      "median": 0.288487111886782,
+      "q10": 0.12923761523382057,
+      "q25": 0.2124777740731409,
+      "q75": 0.3881160256210615,
+      "q90": 0.4709830530500515,
+      "mean": 0.29649200745397014,
+      "share_spearman_ge": {
+        "0.2": 0.7677165354330708,
+        "0.3": 0.4566929133858268
+      },
+      "metric": "single within-drug Spearman on the frozen block (not a fold average)"
+    },
+    "method": "For each frozen cell line, subtract its mean predicted value across evaluated frozen drugs and its mean observed AUC across those drugs, then recompute the single within-drug Spearman."
+  },
+  "pathway_stratified": [
+    {
+      "target_pathway": "Apoptosis regulation",
+      "n_drugs": 13,
+      "median_lineage_only": 0.27903988528657125,
+      "median_two_stage_ridge": 0.4605263157894737,
+      "median_two_stage_en": 0.4725436566379129,
+      "median_lift_2sridge_over_lineage": 0.1729469527711051,
+      "n_ridge_gt_lineage": 12
+    },
+    {
+      "target_pathway": "Cell cycle",
+      "n_drugs": 12,
+      "median_lineage_only": 0.3601523324143824,
+      "median_two_stage_ridge": 0.4572310758441156,
+      "median_two_stage_en": 0.46480406386066764,
+      "median_lift_2sridge_over_lineage": 0.13385459260467447,
+      "n_ridge_gt_lineage": 11
+    },
+    {
+      "target_pathway": "Chromatin histone acetylation",
+      "n_drugs": 10,
+      "median_lineage_only": 0.19304228546181254,
+      "median_two_stage_ridge": 0.2987559172614257,
+      "median_two_stage_en": 0.21085386458632813,
+      "median_lift_2sridge_over_lineage": 0.10585396953825305,
+      "n_ridge_gt_lineage": 10
+    },
+    {
+      "target_pathway": "Chromatin histone methylation",
+      "n_drugs": 10,
+      "median_lineage_only": 0.2734911096860726,
+      "median_two_stage_ridge": 0.3140163027790097,
+      "median_two_stage_en": 0.2734911096860726,
+      "median_lift_2sridge_over_lineage": 0.10741506651643193,
+      "n_ridge_gt_lineage": 9
+    },
+    {
+      "target_pathway": "DNA replication",
+      "n_drugs": 18,
+      "median_lineage_only": 0.36832436007383695,
+      "median_two_stage_ridge": 0.501043465981353,
+      "median_two_stage_en": 0.5423962819604209,
+      "median_lift_2sridge_over_lineage": 0.1064397771499466,
+      "n_ridge_gt_lineage": 14
+    },
+    {
+      "target_pathway": "ERK MAPK signaling",
+      "n_drugs": 15,
+      "median_lineage_only": 0.4658654770241633,
+      "median_two_stage_ridge": 0.5377151150736056,
+      "median_two_stage_en": 0.5071526284932578,
+      "median_lift_2sridge_over_lineage": 0.09821222237451274,
+      "n_ridge_gt_lineage": 14
+    },
+    {
+      "target_pathway": "Genome integrity",
+      "n_drugs": 12,
+      "median_lineage_only": 0.3341820542020664,
+      "median_two_stage_ridge": 0.39737298301595453,
+      "median_two_stage_en": 0.4410968345712142,
+      "median_lift_2sridge_over_lineage": 0.04879020385004035,
+      "n_ridge_gt_lineage": 7
+    },
+    {
+      "target_pathway": "Other",
+      "n_drugs": 21,
+      "median_lineage_only": 0.20628105223914364,
+      "median_two_stage_ridge": 0.28204025796365056,
+      "median_two_stage_en": 0.2834473324213406,
+      "median_lift_2sridge_over_lineage": 0.1218243338327987,
+      "n_ridge_gt_lineage": 16
+    },
+    {
+      "target_pathway": "Other, kinases",
+      "n_drugs": 17,
+      "median_lineage_only": 0.2985087974996244,
+      "median_two_stage_ridge": 0.3831931633206728,
+      "median_two_stage_en": 0.3692620727075421,
+      "median_lift_2sridge_over_lineage": 0.09664447262095732,
+      "n_ridge_gt_lineage": 15
+    },
+    {
+      "target_pathway": "PI3K/MTOR signaling",
+      "n_drugs": 25,
+      "median_lineage_only": 0.21315327859433736,
+      "median_two_stage_ridge": 0.3508274552360282,
+      "median_two_stage_en": 0.2897465184729605,
+      "median_lift_2sridge_over_lineage": 0.07124353821856211,
+      "n_ridge_gt_lineage": 21
+    },
+    {
+      "target_pathway": "RTK signaling",
+      "n_drugs": 10,
+      "median_lineage_only": 0.3076747372766174,
+      "median_two_stage_ridge": 0.34821647486054885,
+      "median_two_stage_en": 0.3323631809162709,
+      "median_lift_2sridge_over_lineage": 0.05486679287445487,
+      "n_ridge_gt_lineage": 7
+    },
+    {
+      "target_pathway": "Unclassified",
+      "n_drugs": 32,
+      "median_lineage_only": 0.2714853389734346,
+      "median_two_stage_ridge": 0.3363166953528399,
+      "median_two_stage_en": 0.31062063379568694,
+      "median_lift_2sridge_over_lineage": 0.10373697404035725,
+      "n_ridge_gt_lineage": 31
+    }
+  ],
+  "comparison_development_vs_frozen": {
+    "note": "Frozen numbers are a single within-drug Spearman on the holdout cells, not a fold average. Development columns are fold-averaged Spearman from v4_two_stage_full / v7_chemosensitivity.",
+    "n_development_drugs_v4": 266,
+    "n_frozen_drugs_evaluated": 254,
+    "arms": {
+      "b0": {
+        "development_cv_v4_median": 0.0,
+        "frozen_median": 0.0
+      },
+      "b1": {
+        "development_cv_v4_median": 0.0,
+        "frozen_median": 0.0
+      },
+      "b3": {
+        "development_cv_v4_median": 0.08875689136060425,
+        "development_cv_v4_q10": -0.20981122035235317,
+        "development_cv_v4_q90": 0.32844202717919246,
+        "frozen_median": 0.10254210825081325,
+        "frozen_q10": -0.15488009245488746,
+        "frozen_q90": 0.3461307886504072,
+        "frozen_centred_median": 0.017614685073192752
+      },
+      "lineage_only": {
+        "development_cv_v4_median": 0.26246068367743,
+        "development_cv_v4_q10": 0.08535121312049601,
+        "development_cv_v4_q90": 0.4162079061804067,
+        "frozen_median": 0.2812390581500993,
+        "frozen_q10": 0.07136673031024705,
+        "frozen_q90": 0.46692812637868925,
+        "frozen_centred_median": 0.288487111886782
+      },
+      "two_stage_ridge": {
+        "development_cv_v4_median": 0.3505820088328579,
+        "development_cv_v4_q10": 0.15732913188100753,
+        "development_cv_v4_q90": 0.5694849135525232,
+        "frozen_median": 0.36996285627653125,
+        "frozen_q10": 0.15833842410929094,
+        "frozen_q90": 0.5719429603994707,
+        "frozen_centred_median": 0.4571329285828868
+      },
+      "two_stage_en": {
+        "development_cv_v4_median": 0.31966667066896703,
+        "development_cv_v4_q10": 0.12489835114728187,
+        "development_cv_v4_q90": 0.5599329970958362,
+        "frozen_median": 0.34271311213058786,
+        "frozen_q10": 0.11465428466256028,
+        "frozen_q90": 0.572197285975517,
+        "frozen_centred_median": 0.4334302470135649
+      }
+    },
+    "lift_two_stage_ridge_minus_lineage": {
+      "development_cv_v4_median": 0.0907862201347521,
+      "development_cv_v4_ci": [
+        0.07992603263972356,
+        0.09728680695149225
+      ],
+      "development_cv_v4_n_positive": 239,
+      "development_cv_v4_n_negative": 27,
+      "development_centred_v7_median": 0.1364866648914096,
+      "development_centred_v7_ci": [
+        0.12399037498697885,
+        0.1383413422363184
+      ],
+      "frozen_median": 0.09779480060866949,
+      "frozen_centred_median": 0.12672445278407374,
+      "frozen_ci": [
+        0.07406667773309537,
+        0.10453334510299446
+      ],
+      "frozen_centred_ci": [
+        0.11896872454315136,
+        0.14676366545161226
+      ],
+      "frozen_n_positive": 216,
+      "frozen_n_negative": 38
+    }
+  },
+  "interpretation_stated_in_advance": "Frozen-block numbers are noisier (fewer cells per drug; a single correlation, not a fold average). The question is whether the lift holds in direction and rough magnitude, and whether its panel-median CI excludes zero.",
+  "generalization": "The lift stays positive and the panel-median CI excludes zero. The cross-validated result generalizes to the frozen block.",
+  "finished_utc": "2026-08-18T22:51:21.610301+00:00"
+}

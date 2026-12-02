@@ -1,0 +1,465 @@
+{
+  "run_id": "v13_verification",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v13_verification",
+  "no_training": true,
+  "prior_runs_modified": false,
+  "drug_explorer_touched": false,
+  "part_a_patient_group_multiplicity": {
+    "grouping_source": {
+      "relatedness_source_recorded": "cellosaurus",
+      "cellosaurus_parse_succeeded": true,
+      "fallback_used": false,
+      "fallback_path": "DepMap PatientID via assign_patient_groups else-branch",
+      "cellosaurus_global": {
+        "n_records": 168970,
+        "n_oi_components": 158696,
+        "n_problematic": 1391,
+        "n_depmap_xrefs": 1947
+      },
+      "assignment_rule": "If Cellosaurus parse succeeds: patient_group_id = PG_{OI_component_root} when the cell has a DepMap CVCL xref, else PG_SINGLETON_{cell_id}. OI connected components come from Cellosaurus OI ('originates from same individual') records; isolated CVCLs are 1-node components. If parse fails: DepMap PatientID (PG_PT_{id}) or PG_SINGLETON_{cell_id}."
+    },
+    "gdsc2": {
+      "full": {
+        "label": "gdsc2_full",
+        "n_cell_lines": 690,
+        "n_patient_groups": 690,
+        "group_size_counts": {
+          "1": 690
+        },
+        "n_groups_size_ge_2": 0,
+        "multi_line_groups": []
+      },
+      "development": {
+        "label": "gdsc2_development",
+        "n_cell_lines": 585,
+        "n_patient_groups": 585,
+        "group_size_counts": {
+          "1": 585
+        },
+        "n_groups_size_ge_2": 0,
+        "multi_line_groups": []
+      },
+      "frozen": {
+        "label": "gdsc2_frozen",
+        "n_cell_lines": 105,
+        "n_patient_groups": 105,
+        "group_size_counts": {
+          "1": 105
+        },
+        "n_groups_size_ge_2": 0,
+        "multi_line_groups": []
+      },
+      "straddle": {
+        "n_groups_in_both_splits": 0,
+        "group_ids": []
+      },
+      "origin": {
+        "n_groups_pg_cellosaurus_prefix": 690,
+        "n_groups_pg_singleton_prefix_no_depmap_xref": 0,
+        "n_groups_other_prefix": 0,
+        "n_pg_groups_whose_oi_component_has_ge_2_cvcl": 87,
+        "n_pg_groups_whose_oi_component_is_a_single_cvcl": 603,
+        "n_pg_groups_with_ge_2_panel_cell_lines": 0,
+        "n_panel_cells_with_cellosaurus_depmap_xref": 690,
+        "n_panel_cells_without_cellosaurus_depmap_xref": 0
+      }
+    },
+    "ctrpv2": {
+      "full": {
+        "label": "ctrpv2_full",
+        "n_cell_lines": 781,
+        "n_patient_groups": 775,
+        "group_size_counts": {
+          "1": 769,
+          "2": 6
+        },
+        "n_groups_size_ge_2": 6,
+        "multi_line_groups": [
+          {
+            "patient_group_id": "PG_CVCL_0040",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000304",
+              "ACH-001239"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_1074",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000017",
+              "ACH-000248"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_1219",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000897",
+              "ACH-000903"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_1425",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000006",
+              "ACH-001129"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_1846",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000022",
+              "ACH-000023"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_2075",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000550",
+              "ACH-000650"
+            ],
+            "splits": {
+              "development": 2
+            }
+          }
+        ]
+      },
+      "development": {
+        "label": "ctrpv2_development",
+        "n_cell_lines": 665,
+        "n_patient_groups": 659,
+        "group_size_counts": {
+          "1": 653,
+          "2": 6
+        },
+        "n_groups_size_ge_2": 6,
+        "multi_line_groups": [
+          {
+            "patient_group_id": "PG_CVCL_0040",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000304",
+              "ACH-001239"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_1074",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000017",
+              "ACH-000248"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_1219",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000897",
+              "ACH-000903"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_1425",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000006",
+              "ACH-001129"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_1846",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000022",
+              "ACH-000023"
+            ],
+            "splits": {
+              "development": 2
+            }
+          },
+          {
+            "patient_group_id": "PG_CVCL_2075",
+            "n_cell_lines": 2,
+            "cell_ids": [
+              "ACH-000550",
+              "ACH-000650"
+            ],
+            "splits": {
+              "development": 2
+            }
+          }
+        ]
+      },
+      "frozen": {
+        "label": "ctrpv2_frozen",
+        "n_cell_lines": 116,
+        "n_patient_groups": 116,
+        "group_size_counts": {
+          "1": 116
+        },
+        "n_groups_size_ge_2": 0,
+        "multi_line_groups": []
+      },
+      "straddle": {
+        "n_groups_in_both_splits": 0,
+        "group_ids": []
+      },
+      "origin": {
+        "n_groups_pg_cellosaurus_prefix": 775,
+        "n_groups_pg_singleton_prefix_no_depmap_xref": 0,
+        "n_groups_other_prefix": 0,
+        "n_pg_groups_whose_oi_component_has_ge_2_cvcl": 93,
+        "n_pg_groups_whose_oi_component_is_a_single_cvcl": 682,
+        "n_pg_groups_with_ge_2_panel_cell_lines": 6,
+        "n_panel_cells_with_cellosaurus_depmap_xref": 781,
+        "n_panel_cells_without_cellosaurus_depmap_xref": 0
+      }
+    }
+  },
+  "part_b_frozen_compound_reconciliation": {
+    "v8_rule": {
+      "constant": "MIN_FROZEN_CELLS = 20",
+      "code": "n_per_drug = frozen_resp.groupby('drug_id')['cell_id'].nunique()\nexcluded = sorted(int(d) for d in n_per_drug.index if int(n_per_drug.loc[d]) < MIN_FROZEN_CELLS)\nevaluated = [int(d) for d in included if int(d) not in set(excluded)]\neval_pred = pred.loc[pred['drug_id'].isin(evaluated)]\nscores = {name: per_drug_spearman(eval_pred, col) ...}",
+      "file": "src/drugresp/frozen_final.py",
+      "n_reported": 254,
+      "n_excluded_reported": 12,
+      "reported_median_lift": 0.09779480060866949,
+      "reported_median_lineage_only": 0.2812390581500993,
+      "reported_median_two_stage_ridge": 0.36996285627653125
+    },
+    "v11_v12_rule": {
+      "code": "v11/v12 load results/runs/v8_frozen_final/frozen_predictions.parquet and score every unique drug_id in that table. No n>=20 filter is applied. n_compounds_label = frozen['drug_id'].nunique().",
+      "files": [
+        "src/drugresp/robustness.py analysis_1_for_panel / analysis_2_for_panel on frozen",
+        "src/drugresp/resampling_audit.py _contrast_block on frozen"
+      ],
+      "v11_n_drugs": 266,
+      "v11_median_lift": 0.0969573092202306,
+      "v11_median_lineage_only": 0.28395131121722184,
+      "v11_median_two_stage_ridge": 0.36996285627653125,
+      "v12_n_drugs_from_same_predictions": 266,
+      "v12_point_median_lift": 0.0969573092202306
+    },
+    "n_drugs_in_v8_frozen_predictions": 266,
+    "n_drugs_in_v8_per_drug_metrics": 254,
+    "excluded_by_v8_n_lt_20": [
+      {
+        "drug_id": 1009,
+        "n_frozen_cell_lines": 13,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1031,
+        "n_frozen_cell_lines": 13,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1037,
+        "n_frozen_cell_lines": 13,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1096,
+        "n_frozen_cell_lines": 18,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1129,
+        "n_frozen_cell_lines": 18,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1170,
+        "n_frozen_cell_lines": 13,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1192,
+        "n_frozen_cell_lines": 18,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1194,
+        "n_frozen_cell_lines": 19,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1243,
+        "n_frozen_cell_lines": 13,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 1502,
+        "n_frozen_cell_lines": 13,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 2169,
+        "n_frozen_cell_lines": 18,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      },
+      {
+        "drug_id": 2175,
+        "n_frozen_cell_lines": 13,
+        "present_in_v8_frozen_predictions": true,
+        "present_in_v8_per_drug_metrics": false,
+        "present_in_v11_v12_input": true
+      }
+    ],
+    "n_excluded_present_in_v8_metrics": 0,
+    "recompute_from_v8_predictions": {
+      "all_266": {
+        "n_drugs": 266,
+        "median_two_stage_ridge": 0.36996285627653125,
+        "median_lineage_only": 0.28395131121722184,
+        "median_lift": 0.0969573092202306,
+        "n_positive": 221,
+        "n_negative": 45,
+        "n_tie": 0
+      },
+      "n_ge_20": {
+        "n_drugs": 254,
+        "median_two_stage_ridge": 0.36996285627653125,
+        "median_lineage_only": 0.2812390581500993,
+        "median_lift": 0.09779480060866949,
+        "n_positive": 216,
+        "n_negative": 38,
+        "n_tie": 0
+      }
+    },
+    "residual_after_rule": {
+      "n_ge_20_vs_v8_report": {
+        "median_lift_minus_v8_report": 0.0,
+        "median_lineage_minus_v8_report": 0.0,
+        "median_ridge_minus_v8_report": 0.0,
+        "n_drugs_minus_v8_evaluated": 0
+      },
+      "all_266_vs_v11_v12": {
+        "median_lift_minus_v11": 0.0,
+        "median_lineage_minus_v11": 0.0,
+        "median_ridge_minus_v11": 0.0,
+        "median_lift_minus_v12": 0.0,
+        "n_drugs_minus_v11": 0
+      },
+      "difference_fully_explained_by_inclusion_rule": true
+    }
+  },
+  "prompt1_checksums_ok": true,
+  "prompt1_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/partition.parquet",
+        "ok": true,
+        "sha256": "2c0cf8db014868b119b22c8d8d12f977f9368ff3104f2105328303f610198f0a"
+      },
+      {
+        "path": "data/processed/response_long.parquet",
+        "ok": true,
+        "sha256": "a42a67ef453925b8b7ddedb3fa17cd95fbbc992f42cb2f12a5236a49609af636"
+      },
+      {
+        "path": "data/processed/expression_development.parquet",
+        "ok": true,
+        "sha256": "ef4f6e718283d6ae71943f3b8bc9d9d741e56d9538a10c4b4d62088a28821932"
+      },
+      {
+        "path": "data/processed/cell_crosswalk.parquet",
+        "ok": true,
+        "sha256": "812e1ddf06e9be3edfaff52d3b0137947c9e4af784d325c751b031bda08d8850"
+      },
+      {
+        "path": "data/processed/compound_map.parquet",
+        "ok": true,
+        "sha256": "6d414ede57cb2b1f39b8cec3995e2e7910cb7d9ff7600c26626878e0e88ecea2"
+      },
+      {
+        "path": "data/processed/collapse_map.json",
+        "ok": true,
+        "sha256": "ce42091e8995d58436ca6479307023be35a86c8e9c4165901920f96e2e716bbf"
+      },
+      {
+        "path": "results/inclusion.json",
+        "ok": true,
+        "sha256": "ea357953a613bf966ed8ef8b45ef5558f8d4bcb7bfe202fa976a007d0d094cbb"
+      }
+    ],
+    "config_keys_ok": true
+  },
+  "ctrp_checksums_ok": true,
+  "ctrp_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/ctrp/partition.parquet",
+        "ok": true,
+        "sha256": "33076b656cc0ff808051662b826f012421f72d8b0cedbef84d2857ceb0f586ae"
+      },
+      {
+        "path": "data/processed/ctrp/response_long.parquet",
+        "ok": true,
+        "sha256": "cfe52d551dbbe201c7018d537eccf374633eaafa1f97691a7ff24fca4acfe4a8"
+      },
+      {
+        "path": "data/processed/ctrp/inclusion.json",
+        "ok": true,
+        "sha256": "655f140b2eaa4539f2b1ad40acfd3d987b113c6fc5961c6a1e8875cf382bda9a"
+      }
+    ]
+  },
+  "started_utc": "2026-08-19T22:06:18.787801+00:00",
+  "finished_utc": "2026-08-19T22:06:21.235059+00:00"
+}

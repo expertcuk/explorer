@@ -1,0 +1,1035 @@
+{
+  "run_id": "v11_robustness",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v11_robustness",
+  "no_training": true,
+  "frozen_block_refit": false,
+  "prior_runs_modified": false,
+  "drug_explorer_touched": false,
+  "seed": 42,
+  "n_bootstrap": 1000,
+  "n_permutations": 10000,
+  "n_correlation_bootstrap": 10000,
+  "spearman_method": "Pearson on midranks precomputed per (drug, fold). scipy.stats.spearmanr is not used inside any loop.",
+  "sources": {
+    "gdsc2_development": "results\\runs\\v10_joint_penalty\\oof_predictions.parquet",
+    "gdsc2_development_v4_checked": "results\\runs\\v4_two_stage_full\\oof_predictions.parquet",
+    "gdsc2_frozen": "results\\runs\\v8_frozen_final\\frozen_predictions.parquet",
+    "ctrpv2_development": "results\\runs\\v9_ctrp_replication\\oof_predictions.parquet",
+    "shared_compounds": "results\\runs\\v9_ctrp_replication\\shared_compound_lifts.json"
+  },
+  "v4_vs_v10_2s_ridge_max_abs": 0.0,
+  "analysis_1_compound_and_hierarchical_bootstrap": {
+    "gdsc2_development": {
+      "panel": "gdsc2_development",
+      "n_rows": 133716,
+      "n_cells": 585,
+      "n_drugs": 266,
+      "n_folds": 5,
+      "contrasts": {
+        "two_stage_ridge_minus_lineage": {
+          "n_compounds": 266,
+          "n_compounds_label": 266,
+          "point_median": 0.09078622013475213,
+          "n_positive": 239,
+          "n_negative": 27,
+          "n_tie": 0,
+          "cell_line": {
+            "point_median": 0.09078622013475213,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08940391852627949,
+            "ci_lo": 0.07992603263972356,
+            "ci_hi": 0.09728680695149225,
+            "width": 0.01736077431176869
+          },
+          "compound": {
+            "point_median": 0.09078622013475213,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09078622013475213,
+            "ci_lo": 0.07474767482459037,
+            "ci_hi": 0.1058550544040915,
+            "width": 0.031107379579501132
+          },
+          "hierarchical": {
+            "point_median": 0.09078622013475213,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08927766081514776,
+            "ci_lo": 0.07533492491139793,
+            "ci_hi": 0.10344037930578741,
+            "width": 0.02810545439438948
+          },
+          "claim": {
+            "cell_line": "median effect among these 266 compounds (interval is conditional on this compound panel)",
+            "compound": "typical effect across anticancer compounds (compounds resampled)",
+            "hierarchical": "typical effect across anticancer compounds (compounds resampled, then cells within each draw)"
+          },
+          "widths": {
+            "cell_line": 0.01736077431176869,
+            "compound": 0.031107379579501132,
+            "hierarchical": 0.02810545439438948
+          },
+          "display": "2S-Ridge \u2212 lineage-only",
+          "pred_a": "pred_2s_ridge",
+          "pred_b": "pred_lineage"
+        },
+        "joint_2p_minus_lineage": {
+          "n_compounds": 266,
+          "n_compounds_label": 266,
+          "point_median": 0.09180170036670429,
+          "n_positive": 238,
+          "n_negative": 28,
+          "n_tie": 0,
+          "cell_line": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09002937194727076,
+            "ci_lo": 0.08163218451875057,
+            "ci_hi": 0.09772566016317535,
+            "width": 0.016093475644424787
+          },
+          "compound": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09154330561628277,
+            "ci_lo": 0.07423751444899426,
+            "ci_hi": 0.1066750513590512,
+            "width": 0.032437536910056936
+          },
+          "hierarchical": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08993200876792869,
+            "ci_lo": 0.07538260927250674,
+            "ci_hi": 0.10466736573521193,
+            "width": 0.02928475646270519
+          },
+          "claim": {
+            "cell_line": "median effect among these 266 compounds (interval is conditional on this compound panel)",
+            "compound": "typical effect across anticancer compounds (compounds resampled)",
+            "hierarchical": "typical effect across anticancer compounds (compounds resampled, then cells within each draw)"
+          },
+          "widths": {
+            "cell_line": 0.016093475644424787,
+            "compound": 0.032437536910056936,
+            "hierarchical": 0.02928475646270519
+          },
+          "display": "Joint-2P \u2212 lineage-only",
+          "pred_a": "pred_joint_2p",
+          "pred_b": "pred_lineage"
+        },
+        "joint_unpen_minus_lineage": {
+          "n_compounds": 266,
+          "n_compounds_label": 266,
+          "point_median": 0.09163429344853787,
+          "n_positive": 243,
+          "n_negative": 23,
+          "n_tie": 0,
+          "cell_line": {
+            "point_median": 0.09163429344853787,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08695669792023136,
+            "ci_lo": 0.08018144180365168,
+            "ci_hi": 0.09395812517767765,
+            "width": 0.013776683374025975
+          },
+          "compound": {
+            "point_median": 0.09163429344853787,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09163429344853787,
+            "ci_lo": 0.07807229098078369,
+            "ci_hi": 0.09827843535773881,
+            "width": 0.020206144376955115
+          },
+          "hierarchical": {
+            "point_median": 0.09163429344853787,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08724376363398048,
+            "ci_lo": 0.0735463202114227,
+            "ci_hi": 0.10036520458199051,
+            "width": 0.026818884370567814
+          },
+          "claim": {
+            "cell_line": "median effect among these 266 compounds (interval is conditional on this compound panel)",
+            "compound": "typical effect across anticancer compounds (compounds resampled)",
+            "hierarchical": "typical effect across anticancer compounds (compounds resampled, then cells within each draw)"
+          },
+          "widths": {
+            "cell_line": 0.013776683374025975,
+            "compound": 0.020206144376955115,
+            "hierarchical": 0.026818884370567814
+          },
+          "display": "Joint-Unpen \u2212 lineage-only",
+          "pred_a": "pred_joint_unpen",
+          "pred_b": "pred_lineage"
+        }
+      }
+    },
+    "gdsc2_frozen": {
+      "panel": "gdsc2_frozen",
+      "n_rows": 24502,
+      "n_cells": 105,
+      "n_drugs": 266,
+      "n_folds": 1,
+      "contrasts": {
+        "two_stage_ridge_minus_lineage": {
+          "n_compounds": 266,
+          "n_compounds_label": 266,
+          "point_median": 0.0969573092202306,
+          "n_positive": 221,
+          "n_negative": 45,
+          "n_tie": 0,
+          "cell_line": {
+            "point_median": 0.0969573092202306,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08536735348373777,
+            "ci_lo": 0.07140444660334794,
+            "ci_hi": 0.10114877827780402,
+            "width": 0.029744331674456087
+          },
+          "compound": {
+            "point_median": 0.0969573092202306,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.0969573092202306,
+            "ci_lo": 0.07757639583301079,
+            "ci_hi": 0.11331768807212339,
+            "width": 0.0357412922391126
+          },
+          "hierarchical": {
+            "point_median": 0.0969573092202306,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08555007177373881,
+            "ci_lo": 0.06623290648884521,
+            "ci_hi": 0.10550835366812271,
+            "width": 0.0392754471792775
+          },
+          "claim": {
+            "cell_line": "median effect among these 266 compounds (interval is conditional on this compound panel)",
+            "compound": "typical effect across anticancer compounds (compounds resampled)",
+            "hierarchical": "typical effect across anticancer compounds (compounds resampled, then cells within each draw)"
+          },
+          "widths": {
+            "cell_line": 0.029744331674456087,
+            "compound": 0.0357412922391126,
+            "hierarchical": 0.0392754471792775
+          },
+          "display": "2S-Ridge \u2212 lineage-only",
+          "pred_a": "pred_2s_ridge",
+          "pred_b": "pred_lineage"
+        }
+      }
+    },
+    "ctrpv2_development": {
+      "panel": "ctrpv2_development",
+      "n_rows": 255678,
+      "n_cells": 665,
+      "n_drugs": 483,
+      "n_folds": 5,
+      "contrasts": {
+        "two_stage_ridge_minus_lineage": {
+          "n_compounds": 483,
+          "n_compounds_label": 483,
+          "point_median": 0.06858072118302355,
+          "n_positive": 406,
+          "n_negative": 77,
+          "n_tie": 0,
+          "cell_line": {
+            "point_median": 0.06858072118302355,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06535877136091219,
+            "ci_lo": 0.06034886825169785,
+            "ci_hi": 0.07052561542373625,
+            "width": 0.010176747172038404
+          },
+          "compound": {
+            "point_median": 0.06858072118302355,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.0686397295756129,
+            "ci_lo": 0.06015537192928877,
+            "ci_hi": 0.07473103274755022,
+            "width": 0.014575660818261449
+          },
+          "hierarchical": {
+            "point_median": 0.06858072118302355,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.0656049794981509,
+            "ci_lo": 0.05657539806882516,
+            "ci_hi": 0.07503244403704801,
+            "width": 0.018457045968222847
+          },
+          "claim": {
+            "cell_line": "median effect among these 483 compounds (interval is conditional on this compound panel)",
+            "compound": "typical effect across anticancer compounds (compounds resampled)",
+            "hierarchical": "typical effect across anticancer compounds (compounds resampled, then cells within each draw)"
+          },
+          "widths": {
+            "cell_line": 0.010176747172038404,
+            "compound": 0.014575660818261449,
+            "hierarchical": 0.018457045968222847
+          },
+          "display": "2S-Ridge \u2212 lineage-only",
+          "pred_a": "pred_2s_ridge",
+          "pred_b": "pred_lineage"
+        }
+      }
+    },
+    "joint_arms_unavailable_on_frozen_and_ctrp": true
+  },
+  "analysis_2_leave_one_drug_out_centring": {
+    "gdsc2_development": {
+      "panel": "gdsc2_development",
+      "n_rows": 133716,
+      "n_cells": 585,
+      "n_drugs": 266,
+      "method": {
+        "original": "Uncentred fold-averaged within-drug Spearman.",
+        "all_drug_centring": "v7 item 4: subtract each cell's mean over all compounds, including d, then recompute within-drug Spearman.",
+        "leave_one_drug_out_centring": "When scoring compound d, subtract each cell's mean predicted and mean observed value over all compounds except d."
+      },
+      "medians": {
+        "original": {
+          "two_stage_ridge": 0.3505820088328579,
+          "lineage_only": 0.26246068367743,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.09078622013475213
+        },
+        "all_drug_centring": {
+          "two_stage_ridge": 0.4628130034407113,
+          "lineage_only": 0.3283081306166782,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.1364866648914096
+        },
+        "leave_one_drug_out_centring": {
+          "two_stage_ridge": 0.4629130593607355,
+          "lineage_only": 0.32813754636176035,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.1369721517148815
+        }
+      },
+      "arms": {
+        "original": {
+          "two_stage_ridge": {
+            "n": 266,
+            "median": 0.3505820088328579,
+            "q10": 0.15732913188100753,
+            "q25": 0.23417720081294827,
+            "q75": 0.4589252021094069,
+            "q90": 0.5694849135525232,
+            "mean": 0.3486335176484507
+          },
+          "lineage_only": {
+            "n": 266,
+            "median": 0.26246068367743,
+            "q10": 0.08535121312049601,
+            "q25": 0.169608831177243,
+            "q75": 0.34894130856227495,
+            "q90": 0.4162079061804067,
+            "mean": 0.25707791462776386
+          },
+          "observed_auc": {
+            "n": 266,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of observed AUC against itself. Equals 1.0 whenever a fold has rank variation."
+          }
+        },
+        "all_drug_centring": {
+          "two_stage_ridge": {
+            "n": 266,
+            "median": 0.4628130034407113,
+            "q10": 0.2492167822777839,
+            "q25": 0.34796368302348013,
+            "q75": 0.5661987591228066,
+            "q90": 0.599652188498965,
+            "mean": 0.4445737675714213
+          },
+          "lineage_only": {
+            "n": 266,
+            "median": 0.3283081306166782,
+            "q10": 0.13631956497808745,
+            "q25": 0.23777741964974275,
+            "q75": 0.40869995237102874,
+            "q90": 0.45388023673436695,
+            "mean": 0.31758311070045964
+          },
+          "observed_auc": {
+            "n": 266,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of all-drug cell-mean-centred AUC against itself."
+          }
+        },
+        "leave_one_drug_out_centring": {
+          "two_stage_ridge": {
+            "n": 266,
+            "median": 0.4629130593607355,
+            "q10": 0.24891668268010772,
+            "q25": 0.34626822047465555,
+            "q75": 0.5661618261461907,
+            "q90": 0.6000159771170999,
+            "mean": 0.44458113798015175
+          },
+          "lineage_only": {
+            "n": 266,
+            "median": 0.32813754636176035,
+            "q10": 0.1363220051729141,
+            "q25": 0.23700891612978164,
+            "q75": 0.40910033416550773,
+            "q90": 0.4533243882338397,
+            "mean": 0.3176541274642075
+          },
+          "observed_auc": {
+            "n": 266,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of leave-one-drug-out cell-mean-centred AUC against itself."
+          }
+        }
+      },
+      "lift_two_stage_ridge_minus_lineage": {
+        "original": {
+          "n_drugs": 266,
+          "min": -0.2047694935156027,
+          "q10": -0.00026182954642520184,
+          "q25": 0.033015386606381425,
+          "median": 0.09078622013475213,
+          "q75": 0.14676386315331597,
+          "q90": 0.19205831325801384,
+          "max": 0.338232167713601,
+          "n_positive": 239,
+          "n_negative": 27,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08940391852627949,
+            "ci_lo": 0.07992603263972356,
+            "ci_hi": 0.09728680695149225,
+            "share_ci_entirely_positive": 0.5827067669172933,
+            "share_ci_entirely_negative": 0.015037593984962405
+          }
+        },
+        "all_drug_centring": {
+          "n_drugs": 266,
+          "min": -0.12810126066465757,
+          "q10": 0.03268105769658606,
+          "q25": 0.07376728295639079,
+          "median": 0.1364866648914096,
+          "q75": 0.176557432567506,
+          "q90": 0.2064322056198526,
+          "max": 0.3216315376283716,
+          "n_positive": 255,
+          "n_negative": 11,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.13142924264107667,
+            "ci_lo": 0.12399037498697885,
+            "ci_hi": 0.1383413422363184,
+            "share_ci_entirely_positive": 0.7781954887218046,
+            "share_ci_entirely_negative": 0.0
+          }
+        },
+        "leave_one_drug_out_centring": {
+          "n_drugs": 266,
+          "min": -0.1262434078377252,
+          "q10": 0.032814831629872906,
+          "q25": 0.07409813990798184,
+          "median": 0.1369721517148815,
+          "q75": 0.17618306617432916,
+          "q90": 0.20589399356941643,
+          "max": 0.3213705088627181,
+          "n_positive": 255,
+          "n_negative": 11,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.13143090796124818,
+            "ci_lo": 0.12387022217673233,
+            "ci_hi": 0.13807003432555998,
+            "share_ci_entirely_positive": 0.7781954887218046,
+            "share_ci_entirely_negative": 0.0
+          }
+        }
+      },
+      "loo_minus_all_drug": {
+        "median_spearman_two_stage_ridge": 0.00010005592002421126,
+        "median_spearman_lineage_only": -0.00017058425491783824,
+        "median_spearman_observed_auc": 0.0,
+        "median_lift": 0.00048548682347190897,
+        "median_per_drug_lift_difference_loo_minus_all": -3.4893152972004238e-06,
+        "median_per_drug_ridge_difference_loo_minus_all": 0.0,
+        "median_per_drug_lift_difference_loo_minus_orig": 0.017983140596116595,
+        "median_per_drug_ridge_difference_loo_minus_orig": 0.05375168573709699,
+        "max_abs_per_drug_lift_difference_loo_minus_all": 0.007087948019840029,
+        "n_drugs": 266,
+        "note": "Leave-one-drug-out minus all-drug centring. With ~266 compounds the coupling is a ~1/n effect; the difference is reported, not assumed negligible."
+      }
+    },
+    "gdsc2_frozen": {
+      "panel": "gdsc2_frozen",
+      "n_rows": 24502,
+      "n_cells": 105,
+      "n_drugs": 266,
+      "method": {
+        "original": "Uncentred fold-averaged within-drug Spearman.",
+        "all_drug_centring": "v7 item 4: subtract each cell's mean over all compounds, including d, then recompute within-drug Spearman.",
+        "leave_one_drug_out_centring": "When scoring compound d, subtract each cell's mean predicted and mean observed value over all compounds except d."
+      },
+      "medians": {
+        "original": {
+          "two_stage_ridge": 0.36996285627653125,
+          "lineage_only": 0.28395131121722184,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.0969573092202306
+        },
+        "all_drug_centring": {
+          "two_stage_ridge": 0.45593512444315587,
+          "lineage_only": 0.2859449865474193,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.12548762692534945
+        },
+        "leave_one_drug_out_centring": {
+          "two_stage_ridge": 0.4561628856469948,
+          "lineage_only": 0.2858438601720751,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.1260947000302318
+        }
+      },
+      "arms": {
+        "original": {
+          "two_stage_ridge": {
+            "n": 266,
+            "median": 0.36996285627653125,
+            "q10": 0.1384978229317852,
+            "q25": 0.2338791380601152,
+            "q75": 0.5000388762181215,
+            "q90": 0.5843337881951309,
+            "mean": 0.3638921098657116
+          },
+          "lineage_only": {
+            "n": 266,
+            "median": 0.28395131121722184,
+            "q10": 0.06900503097747121,
+            "q25": 0.1709401216885667,
+            "q75": 0.37763742710479153,
+            "q90": 0.502020923422813,
+            "mean": 0.27837394351095296
+          },
+          "observed_auc": {
+            "n": 266,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of observed AUC against itself. Equals 1.0 whenever a fold has rank variation."
+          }
+        },
+        "all_drug_centring": {
+          "two_stage_ridge": {
+            "n": 266,
+            "median": 0.45593512444315587,
+            "q10": 0.2097151450677011,
+            "q25": 0.3380001066894271,
+            "q75": 0.5263288447909285,
+            "q90": 0.6175507571100924,
+            "mean": 0.425958936847415
+          },
+          "lineage_only": {
+            "n": 266,
+            "median": 0.2859449865474193,
+            "q10": 0.11908987188558492,
+            "q25": 0.203032922191526,
+            "q75": 0.390521968887929,
+            "q90": 0.47841845607236133,
+            "mean": 0.2929470813456905
+          },
+          "observed_auc": {
+            "n": 266,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of all-drug cell-mean-centred AUC against itself."
+          }
+        },
+        "leave_one_drug_out_centring": {
+          "two_stage_ridge": {
+            "n": 266,
+            "median": 0.4561628856469948,
+            "q10": 0.21051658697930348,
+            "q25": 0.3395711085031473,
+            "q75": 0.5266306240204779,
+            "q90": 0.616779245129083,
+            "mean": 0.4260685823793402
+          },
+          "lineage_only": {
+            "n": 266,
+            "median": 0.2858438601720751,
+            "q10": 0.11957124150149093,
+            "q25": 0.20420519401180293,
+            "q75": 0.39050900477148465,
+            "q90": 0.4781954732695186,
+            "mean": 0.2932510018784394
+          },
+          "observed_auc": {
+            "n": 266,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of leave-one-drug-out cell-mean-centred AUC against itself."
+          }
+        }
+      },
+      "lift_two_stage_ridge_minus_lineage": {
+        "original": {
+          "n_drugs": 266,
+          "min": -0.8032653551716464,
+          "q10": -0.03210805784861692,
+          "q25": 0.025613114370965716,
+          "median": 0.0969573092202306,
+          "q75": 0.1580719120762943,
+          "q90": 0.21062137351514448,
+          "max": 0.47177965176664166,
+          "n_positive": 221,
+          "n_negative": 45,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08536735348373777,
+            "ci_lo": 0.07140444660334794,
+            "ci_hi": 0.10114877827780402,
+            "share_ci_entirely_positive": 0.24060150375939848,
+            "share_ci_entirely_negative": 0.007518796992481203
+          }
+        },
+        "all_drug_centring": {
+          "n_drugs": 266,
+          "min": -0.1620463156742522,
+          "q10": 0.007167537068181851,
+          "q25": 0.06772608381613485,
+          "median": 0.12548762692534945,
+          "q75": 0.20120886068754792,
+          "q90": 0.2638733616293945,
+          "max": 0.5146400403603288,
+          "n_positive": 240,
+          "n_negative": 26,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.13107806449365825,
+            "ci_lo": 0.11769069735789443,
+            "ci_hi": 0.14452495812135954,
+            "share_ci_entirely_positive": 0.4398496240601504,
+            "share_ci_entirely_negative": 0.0
+          }
+        },
+        "leave_one_drug_out_centring": {
+          "n_drugs": 266,
+          "min": -0.1620463156742522,
+          "q10": 0.00781687156869243,
+          "q25": 0.06781695746339073,
+          "median": 0.1260947000302318,
+          "q75": 0.20120886068754792,
+          "q90": 0.263875834006304,
+          "max": 0.5146400403603288,
+          "n_positive": 240,
+          "n_negative": 26,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.13082300996474738,
+            "ci_lo": 0.1172342383073113,
+            "ci_hi": 0.14460579253839098,
+            "share_ci_entirely_positive": 0.43609022556390975,
+            "share_ci_entirely_negative": 0.0
+          }
+        }
+      },
+      "loo_minus_all_drug": {
+        "median_spearman_two_stage_ridge": 0.00022776120383893872,
+        "median_spearman_lineage_only": -0.0001011263753442071,
+        "median_spearman_observed_auc": 0.0,
+        "median_lift": 0.0006070731048823386,
+        "median_per_drug_lift_difference_loo_minus_all": 0.0,
+        "median_per_drug_ridge_difference_loo_minus_all": 0.0,
+        "median_per_drug_lift_difference_loo_minus_orig": 0.02993607191242509,
+        "median_per_drug_ridge_difference_loo_minus_orig": 0.011829259616708138,
+        "max_abs_per_drug_lift_difference_loo_minus_all": 0.022008273915229193,
+        "n_drugs": 266,
+        "note": "Leave-one-drug-out minus all-drug centring. With ~266 compounds the coupling is a ~1/n effect; the difference is reported, not assumed negligible."
+      }
+    },
+    "ctrpv2_development": {
+      "panel": "ctrpv2_development",
+      "n_rows": 255678,
+      "n_cells": 665,
+      "n_drugs": 483,
+      "method": {
+        "original": "Uncentred fold-averaged within-drug Spearman.",
+        "all_drug_centring": "v7 item 4: subtract each cell's mean over all compounds, including d, then recompute within-drug Spearman.",
+        "leave_one_drug_out_centring": "When scoring compound d, subtract each cell's mean predicted and mean observed value over all compounds except d."
+      },
+      "medians": {
+        "original": {
+          "two_stage_ridge": 0.37971314299494874,
+          "lineage_only": 0.3086038477387907,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.06858072118302355
+        },
+        "all_drug_centring": {
+          "two_stage_ridge": 0.3849250671810033,
+          "lineage_only": 0.30911113133434576,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.07325382580637343
+        },
+        "leave_one_drug_out_centring": {
+          "two_stage_ridge": 0.38503059776533,
+          "lineage_only": 0.30851541872879273,
+          "observed_auc": 1.0,
+          "lift_two_stage_ridge_minus_lineage": 0.0736622609159347
+        }
+      },
+      "arms": {
+        "original": {
+          "two_stage_ridge": {
+            "n": 483,
+            "median": 0.37971314299494874,
+            "q10": 0.08456064598425474,
+            "q25": 0.2382158353158062,
+            "q75": 0.5004101692907901,
+            "q90": 0.5663921497458788,
+            "mean": 0.35452495388016375
+          },
+          "lineage_only": {
+            "n": 483,
+            "median": 0.3086038477387907,
+            "q10": 0.07081231221781317,
+            "q25": 0.19002935753002942,
+            "q75": 0.4019069542351912,
+            "q90": 0.4549305442196932,
+            "mean": 0.2863669447283792
+          },
+          "observed_auc": {
+            "n": 483,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of observed AUC against itself. Equals 1.0 whenever a fold has rank variation."
+          }
+        },
+        "all_drug_centring": {
+          "two_stage_ridge": {
+            "n": 483,
+            "median": 0.3849250671810033,
+            "q10": 0.21129999635340108,
+            "q25": 0.2884804056075645,
+            "q75": 0.4701611201812491,
+            "q90": 0.5314752281953737,
+            "mean": 0.37378929321085447
+          },
+          "lineage_only": {
+            "n": 483,
+            "median": 0.30911113133434576,
+            "q10": 0.13032790865414495,
+            "q25": 0.21305383855504448,
+            "q75": 0.38131224104898215,
+            "q90": 0.43752896714564815,
+            "mean": 0.29186308946515044
+          },
+          "observed_auc": {
+            "n": 483,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of all-drug cell-mean-centred AUC against itself."
+          }
+        },
+        "leave_one_drug_out_centring": {
+          "two_stage_ridge": {
+            "n": 483,
+            "median": 0.38503059776533,
+            "q10": 0.21123269569135392,
+            "q25": 0.28876520905842273,
+            "q75": 0.4697511598895274,
+            "q90": 0.5313480768750986,
+            "mean": 0.3738342596379187
+          },
+          "lineage_only": {
+            "n": 483,
+            "median": 0.30851541872879273,
+            "q10": 0.13022284431144268,
+            "q25": 0.2133859837966004,
+            "q75": 0.381117323263397,
+            "q90": 0.43749518420843825,
+            "mean": 0.2919266457040557
+          },
+          "observed_auc": {
+            "n": 483,
+            "median": 1.0,
+            "q10": 1.0,
+            "q25": 1.0,
+            "q75": 1.0,
+            "q90": 1.0,
+            "mean": 1.0,
+            "note": "Self-Spearman of leave-one-drug-out cell-mean-centred AUC against itself."
+          }
+        }
+      },
+      "lift_two_stage_ridge_minus_lineage": {
+        "original": {
+          "n_drugs": 483,
+          "min": -0.1161037334016213,
+          "q10": -0.011818682603755381,
+          "q25": 0.015851788528098376,
+          "median": 0.06858072118302355,
+          "q75": 0.11540254844229902,
+          "q90": 0.15489838682556947,
+          "max": 0.30422672801439843,
+          "n_positive": 406,
+          "n_negative": 77,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06535877136091219,
+            "ci_lo": 0.06034886825169785,
+            "ci_hi": 0.07052561542373625,
+            "share_ci_entirely_positive": 0.556935817805383,
+            "share_ci_entirely_negative": 0.014492753623188406
+          }
+        },
+        "all_drug_centring": {
+          "n_drugs": 483,
+          "min": -0.07766613231543307,
+          "q10": 0.010715610745847804,
+          "q25": 0.04052420196654359,
+          "median": 0.07325382580637343,
+          "q75": 0.12109672837691843,
+          "q90": 0.1606309816196867,
+          "max": 0.29598588746203686,
+          "n_positive": 457,
+          "n_negative": 26,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.07559847059912687,
+            "ci_lo": 0.07080547070652099,
+            "ci_hi": 0.08015598289216999,
+            "share_ci_entirely_positive": 0.6438923395445134,
+            "share_ci_entirely_negative": 0.004140786749482402
+          }
+        },
+        "leave_one_drug_out_centring": {
+          "n_drugs": 483,
+          "min": -0.07987687100530055,
+          "q10": 0.01055347748600501,
+          "q25": 0.040489117889407567,
+          "median": 0.0736622609159347,
+          "q75": 0.12103365175433602,
+          "q90": 0.1604042155372031,
+          "max": 0.29648609184773045,
+          "n_positive": 458,
+          "n_negative": 25,
+          "n_tie": 0,
+          "bootstrap": {
+            "method": "cell_line",
+            "n_replicates": 1000,
+            "median_of_replicates": 0.0755794745510904,
+            "ci_lo": 0.07072496410357529,
+            "ci_hi": 0.08005393128757705,
+            "share_ci_entirely_positive": 0.6418219461697723,
+            "share_ci_entirely_negative": 0.004140786749482402
+          }
+        }
+      },
+      "loo_minus_all_drug": {
+        "median_spearman_two_stage_ridge": 0.00010553058432671847,
+        "median_spearman_lineage_only": -0.0005957126055530226,
+        "median_spearman_observed_auc": 0.0,
+        "median_lift": 0.0004084351095612615,
+        "median_per_drug_lift_difference_loo_minus_all": -4.788108326686524e-06,
+        "median_per_drug_ridge_difference_loo_minus_all": 1.2472404009256088e-05,
+        "median_per_drug_lift_difference_loo_minus_orig": 0.007406827185586828,
+        "median_per_drug_ridge_difference_loo_minus_orig": -0.045195620403691794,
+        "max_abs_per_drug_lift_difference_loo_minus_all": 0.003940886699507373,
+        "n_drugs": 483,
+        "note": "Leave-one-drug-out minus all-drug centring. With ~266 compounds the coupling is a ~1/n effect; the difference is reported, not assumed negligible."
+      }
+    }
+  },
+  "analysis_3_shared_compound_lift_correlation": {
+    "n_shared": 72,
+    "lift_spearman_gdsc2_vs_ctrp": 0.38115604153170196,
+    "v9_reported_spearman": 0.38115604153170196,
+    "sign_table": {
+      "n": 72,
+      "gdsc_positive": 68,
+      "gdsc_negative": 4,
+      "ctrp_positive": 69,
+      "ctrp_negative": 3,
+      "on_axis": 0,
+      "quadrants": {
+        "gdsc_pos_ctrp_pos": 65,
+        "gdsc_pos_ctrp_neg": 3,
+        "gdsc_neg_ctrp_pos": 4,
+        "gdsc_neg_ctrp_neg": 0
+      },
+      "expected_both_positive_under_independence": 65.16666666666667,
+      "observed_both_positive": 65,
+      "independence_prediction_formula": "n_gdsc_pos * n_ctrp_pos / n",
+      "fisher_exact": {
+        "table": [
+          [
+            65,
+            3
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "odds_ratio": 0.0,
+        "p_two_sided": 1.0
+      },
+      "sign_concordance_explained_by_marginals": true,
+      "note": "The quadrant table carries no information beyond the two sign marginals. Independence predicts n_gdsc_pos \u00d7 n_ctrp_pos / n both-positive. A non-significant Fisher exact test on the 2\u00d72 means the observed concordance is fully explained by the marginals."
+    },
+    "permutation": {
+      "n_permutations": 10000,
+      "observed": 0.38115604153170196,
+      "null_mean": -0.0008380400354809425,
+      "null_sd": 0.11880038109466266,
+      "p_two_sided": 0.0010998900109989002,
+      "method": "Shuffle the CTRPv2 lift vector against the fixed GDSC2 lift vector. Spearman is Pearson on precomputed midranks. Two-sided p = (1 + #{|null| >= |obs|}) / (1 + n_perm)."
+    },
+    "compound_bootstrap": {
+      "n_draws": 10000,
+      "median_of_replicates": 0.3778726228945709,
+      "ci_lo": 0.1565522648712588,
+      "ci_hi": 0.5779278240554246,
+      "method": "Resample the 72 shared compounds with replacement; re-rank; Spearman."
+    },
+    "cell_mean_centred_lifts": {
+      "leave_one_drug_out": {
+        "n": 72,
+        "spearman": 0.19112468850448583
+      },
+      "all_drug": {
+        "n": 72,
+        "spearman": 0.19810274140353074
+      },
+      "note": "Spearman of the Analysis-2 centred 2S-Ridge\u2212lineage lifts on the same 72 shared compounds."
+    },
+    "cross_study_per_drug_spearman_on_these_72": {
+      "n": 72,
+      "median": 0.4093156214167669,
+      "q10": 0.11912891986659763,
+      "q25": 0.26190723545881384,
+      "q75": 0.54191744496704,
+      "q90": 0.610813927398845,
+      "mean": 0.38136623072986925,
+      "min_shared_cells": 53,
+      "median_shared_cells": 333.0,
+      "note": "Median across the 72 v9 shared compounds of the per-drug Spearman between GDSC2 and CTRPv2 observed AUC on cells present in both. Not the 67-compound v5_reproducibility reference set.",
+      "v5_rho_on_these_72_if_present": {
+        "n_matched": 72,
+        "median": 0.4229126721004154
+      }
+    }
+  },
+  "prompt1_checksums_ok": true,
+  "prompt1_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/partition.parquet",
+        "ok": true,
+        "sha256": "2c0cf8db014868b119b22c8d8d12f977f9368ff3104f2105328303f610198f0a"
+      },
+      {
+        "path": "data/processed/response_long.parquet",
+        "ok": true,
+        "sha256": "a42a67ef453925b8b7ddedb3fa17cd95fbbc992f42cb2f12a5236a49609af636"
+      },
+      {
+        "path": "data/processed/expression_development.parquet",
+        "ok": true,
+        "sha256": "ef4f6e718283d6ae71943f3b8bc9d9d741e56d9538a10c4b4d62088a28821932"
+      },
+      {
+        "path": "data/processed/cell_crosswalk.parquet",
+        "ok": true,
+        "sha256": "812e1ddf06e9be3edfaff52d3b0137947c9e4af784d325c751b031bda08d8850"
+      },
+      {
+        "path": "data/processed/compound_map.parquet",
+        "ok": true,
+        "sha256": "6d414ede57cb2b1f39b8cec3995e2e7910cb7d9ff7600c26626878e0e88ecea2"
+      },
+      {
+        "path": "data/processed/collapse_map.json",
+        "ok": true,
+        "sha256": "ce42091e8995d58436ca6479307023be35a86c8e9c4165901920f96e2e716bbf"
+      },
+      {
+        "path": "results/inclusion.json",
+        "ok": true,
+        "sha256": "ea357953a613bf966ed8ef8b45ef5558f8d4bcb7bfe202fa976a007d0d094cbb"
+      }
+    ],
+    "config_keys_ok": true
+  },
+  "ctrp_checksums_ok": true,
+  "ctrp_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/ctrp/partition.parquet",
+        "ok": true,
+        "sha256": "33076b656cc0ff808051662b826f012421f72d8b0cedbef84d2857ceb0f586ae"
+      },
+      {
+        "path": "data/processed/ctrp/response_long.parquet",
+        "ok": true,
+        "sha256": "cfe52d551dbbe201c7018d537eccf374633eaafa1f97691a7ff24fca4acfe4a8"
+      },
+      {
+        "path": "data/processed/ctrp/inclusion.json",
+        "ok": true,
+        "sha256": "655f140b2eaa4539f2b1ad40acfd3d987b113c6fc5961c6a1e8875cf382bda9a"
+      }
+    ]
+  },
+  "started_utc": "2026-08-19T14:10:48.219117+00:00",
+  "finished_utc": "2026-08-19T14:25:46.545333+00:00"
+}

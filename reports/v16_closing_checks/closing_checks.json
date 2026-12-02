@@ -1,0 +1,1990 @@
+{
+  "run_id": "v16_closing_checks",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v16_closing_checks",
+  "part_a_inner_cv_sibling_audit": {
+    "read_only": true,
+    "no_fitting": true,
+    "inner_cv": 3,
+    "ridge_cv_reconstruction": "sklearn.model_selection.check_cv(inner_cv) -> KFold(n_splits=3, shuffle=False); RidgeCV(cv=inner_cv) uses this splitter.",
+    "joint_cv_reconstruction": "KFold(n_splits=min(inner_cv, max(2, n//3)), shuffle=False). For every fitted (compound, fold) with n>=10 this equals 3-fold KFold shuffle=False.",
+    "row_order": "development_pairs filtered by fold.ne(outer) then drug_id then cell_id in fold-transform train_cell_ids; DataFrame order preserved.",
+    "n_splits_reduction": "min(inner_cv, max(2, n//3)); skipped if n < max(inner_cv+1, 10) or y has <2 unique values",
+    "n_compounds": 483,
+    "n_outer_folds": 5,
+    "n_fitted_compound_folds": 2415,
+    "n_skipped_compound_folds": 0,
+    "n_inner_splits_total": 7245,
+    "n_ridge_joint_split_mismatches": 0,
+    "per_pair": {
+      "PG_CVCL_0040": {
+        "members": [
+          "ACH-000304",
+          "ACH-001239"
+        ],
+        "n_both_present": 5052,
+        "n_separated": 3368,
+        "share_separated_given_both_present": 0.6666666666666666,
+        "n_compounds_with_both_in_some_train_fold": 421
+      },
+      "PG_CVCL_1074": {
+        "members": [
+          "ACH-000017",
+          "ACH-000248"
+        ],
+        "n_both_present": 3636,
+        "n_separated": 0,
+        "share_separated_given_both_present": 0.0,
+        "n_compounds_with_both_in_some_train_fold": 303
+      },
+      "PG_CVCL_1219": {
+        "members": [
+          "ACH-000897",
+          "ACH-000903"
+        ],
+        "n_both_present": 4704,
+        "n_separated": 0,
+        "share_separated_given_both_present": 0.0,
+        "n_compounds_with_both_in_some_train_fold": 392
+      },
+      "PG_CVCL_1425": {
+        "members": [
+          "ACH-000006",
+          "ACH-001129"
+        ],
+        "n_both_present": 3276,
+        "n_separated": 2184,
+        "share_separated_given_both_present": 0.6666666666666666,
+        "n_compounds_with_both_in_some_train_fold": 273
+      },
+      "PG_CVCL_1846": {
+        "members": [
+          "ACH-000022",
+          "ACH-000023"
+        ],
+        "n_both_present": 4776,
+        "n_separated": 0,
+        "share_separated_given_both_present": 0.0,
+        "n_compounds_with_both_in_some_train_fold": 398
+      },
+      "PG_CVCL_2075": {
+        "members": [
+          "ACH-000550",
+          "ACH-000650"
+        ],
+        "n_both_present": 4596,
+        "n_separated": 0,
+        "share_separated_given_both_present": 0.0,
+        "n_compounds_with_both_in_some_train_fold": 383
+      }
+    },
+    "n_separated_pair_instances": 5552,
+    "separated_pair_instances_as_fraction_of_all_inner_splits": 0.7663216011042098,
+    "n_inner_splits_with_at_least_one_separation": 4022,
+    "n_compounds_affected": 439,
+    "affected_drug_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      51,
+      53,
+      54,
+      55,
+      59,
+      65,
+      68,
+      69,
+      70,
+      71,
+      74,
+      76,
+      79,
+      82,
+      84,
+      87,
+      90,
+      92,
+      94,
+      95,
+      98,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      112,
+      114,
+      116,
+      118,
+      119,
+      123,
+      125,
+      126,
+      127,
+      128,
+      130,
+      131,
+      132,
+      133,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      155,
+      156,
+      157,
+      158,
+      160,
+      161,
+      162,
+      165,
+      167,
+      168,
+      169,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      212,
+      215,
+      217,
+      218,
+      219,
+      220,
+      222,
+      223,
+      224,
+      225,
+      226,
+      228,
+      229,
+      230,
+      231,
+      232,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      245,
+      246,
+      248,
+      249,
+      251,
+      252,
+      253,
+      254,
+      255,
+      257,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      307,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      325,
+      326,
+      327,
+      328,
+      330,
+      331,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      364,
+      365,
+      366,
+      367,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      418,
+      419,
+      420,
+      423,
+      424,
+      426,
+      427,
+      428,
+      429,
+      430,
+      432,
+      433,
+      434,
+      435,
+      437,
+      438,
+      440,
+      441,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      456,
+      457,
+      458,
+      460,
+      461,
+      462,
+      463,
+      464,
+      466,
+      467,
+      468,
+      470,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479,
+      480,
+      481,
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      491,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      519,
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529,
+      530,
+      531,
+      532,
+      533,
+      534,
+      535,
+      536,
+      537,
+      538,
+      539,
+      540,
+      541,
+      542,
+      543,
+      544
+    ],
+    "inert_wording_stands": false,
+    "wording": "Patient multiplicity is extremely sparse: ungrouped inner CV did separate sibling lines in a non-zero number of inner splits. Part B provides the GroupKFold sensitivity check."
+  },
+  "part_b_lineage_only_std": {
+    "scaler": "fold-level StandardScaler on lineage one-hots, identical to Shared-Std",
+    "gdsc2": {
+      "n_fits": 1330,
+      "n_fits_expected": 1330,
+      "wall_clock_seconds": 251.57525009999517,
+      "scaler": "StandardScaler(with_mean=True, with_std=True) on fold training lineage design, then per-drug subset \u2014 identical to Shared-Std",
+      "alpha_grid": "numpy.logspace(-2, 9, 60) via ridge_compare",
+      "inner_cv": 3,
+      "n_drugs": 266,
+      "n_rows": 133716,
+      "arms": {
+        "lineage_only": {
+          "name": "lineage_only",
+          "n": 266,
+          "median": 0.26246068367743,
+          "q10": 0.08535121312049601,
+          "q25": 0.169608831177243,
+          "q75": 0.34894130856227495,
+          "q90": 0.4162079061804067,
+          "mean": 0.25707791462776386,
+          "share_spearman_ge": {
+            "0.2": 0.6766917293233082,
+            "0.3": 0.40601503759398494
+          }
+        },
+        "lineage_only_std": {
+          "name": "lineage_only_std",
+          "n": 266,
+          "median": 0.26817194353872315,
+          "q10": 0.08826202782095557,
+          "q25": 0.1761696561192838,
+          "q75": 0.3471125119658801,
+          "q90": 0.42044238192433747,
+          "mean": 0.25823060705253975,
+          "share_spearman_ge": {
+            "0.2": 0.6691729323308271,
+            "0.3": 0.40225563909774437
+          }
+        },
+        "shared_std": {
+          "name": "shared_std",
+          "n": 266,
+          "median": 0.23757526585143776,
+          "q10": 0.08067836220172613,
+          "q25": 0.14511209813472145,
+          "q75": 0.3328227254396732,
+          "q90": 0.4097481603465998,
+          "mean": 0.23865388318929645,
+          "share_spearman_ge": {
+            "0.2": 0.6015037593984962,
+            "0.3": 0.34962406015037595
+          }
+        },
+        "joint_unpen": {
+          "name": "joint_unpen",
+          "n": 266,
+          "median": 0.34596971841280355,
+          "q10": 0.15749978086350547,
+          "q25": 0.23935202473597011,
+          "q75": 0.4665165697743469,
+          "q90": 0.5635664578985344,
+          "mean": 0.3486117285154802,
+          "share_spearman_ge": {
+            "0.2": 0.8195488721804511,
+            "0.3": 0.6165413533834586
+          }
+        },
+        "joint_2p": {
+          "name": "joint_2p",
+          "n": 266,
+          "median": 0.3517180369427576,
+          "q10": 0.1519418747686298,
+          "q25": 0.23547810683349957,
+          "q75": 0.46471960474030594,
+          "q90": 0.570321913230191,
+          "mean": 0.3492691741630973,
+          "share_spearman_ge": {
+            "0.2": 0.8157894736842105,
+            "0.3": 0.6165413533834586
+          }
+        }
+      },
+      "lifts": {
+        "lineage_only_std_minus_lineage_only": {
+          "n_drugs": 266,
+          "min": -0.058542212543330634,
+          "q10": -0.010854312894280349,
+          "q25": -0.005050635653197272,
+          "median": 0.0006834556313747436,
+          "q75": 0.0070824343117626,
+          "q90": 0.01445518061031302,
+          "max": 0.03980688052316511,
+          "n_positive": 149,
+          "n_negative": 115,
+          "n_tie": 2,
+          "intervals": {
+            "cell_line": {
+              "point_median": 0.0006834556313747436,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.0004445566975442958,
+              "ci_lo": -0.0002986001348534051,
+              "ci_hi": 0.001479793142538913,
+              "width": 0.0017783932773923182,
+              "excludes_zero": false
+            },
+            "compound": {
+              "point_median": 0.0006834556313747436,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.0007171227411688907,
+              "ci_lo": 1.50741148764226e-05,
+              "ci_hi": 0.0016442942923416072,
+              "width": 0.0016292201774651847,
+              "excludes_zero": true
+            },
+            "two_way": {
+              "point_median": 0.0006834556313747436,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.00039804602257628025,
+              "ci_lo": -0.0014204997742505421,
+              "ci_hi": 0.0027736814500233325,
+              "width": 0.004194181224273875,
+              "excludes_zero": false,
+              "n_finite_replicates": 1000,
+              "drop": {
+                "min_cell_lines": 30,
+                "n_compound_slots": 266000,
+                "n_slots_dropped_lt30": 0,
+                "share_slots_dropped": 0.0,
+                "n_unique_cells_lt30": 0,
+                "median_compounds_remaining_per_draw": 266.0,
+                "min_compounds_remaining_per_draw": 266,
+                "n_draws_with_no_remaining_compounds": 0,
+                "n_patient_groups": 585,
+                "n_compounds": 266
+              }
+            }
+          },
+          "primary": "two_way",
+          "widths": {
+            "cell_line": 0.0017783932773923182,
+            "compound": 0.0016292201774651847,
+            "two_way": 0.004194181224273875
+          },
+          "excludes_zero": {
+            "cell_line": false,
+            "compound": true,
+            "two_way": false
+          }
+        },
+        "shared_std_minus_lineage_only_std": {
+          "n_drugs": 266,
+          "min": -0.33671912874437476,
+          "q10": -0.1933420352461151,
+          "q25": -0.09365922359691366,
+          "median": -0.01392849110301339,
+          "q75": 0.05723617036222852,
+          "q90": 0.12770123834174138,
+          "max": 0.3518478466395114,
+          "n_positive": 118,
+          "n_negative": 148,
+          "n_tie": 0,
+          "intervals": {
+            "cell_line": {
+              "point_median": -0.01392849110301339,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.014432585758048913,
+              "ci_lo": -0.02719201520089391,
+              "ci_hi": -0.0016955373527938195,
+              "width": 0.02549647784810009,
+              "excludes_zero": true
+            },
+            "compound": {
+              "point_median": -0.01392849110301339,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.014292565029126125,
+              "ci_lo": -0.026465911828420147,
+              "ci_hi": 0.002727795252913745,
+              "width": 0.02919370708133389,
+              "excludes_zero": false
+            },
+            "two_way": {
+              "point_median": -0.01392849110301339,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.014640016272050166,
+              "ci_lo": -0.04561863571971727,
+              "ci_hi": 0.01899501031640764,
+              "width": 0.0646136460361249,
+              "excludes_zero": false,
+              "n_finite_replicates": 1000,
+              "drop": {
+                "min_cell_lines": 30,
+                "n_compound_slots": 266000,
+                "n_slots_dropped_lt30": 0,
+                "share_slots_dropped": 0.0,
+                "n_unique_cells_lt30": 0,
+                "median_compounds_remaining_per_draw": 266.0,
+                "min_compounds_remaining_per_draw": 266,
+                "n_draws_with_no_remaining_compounds": 0,
+                "n_patient_groups": 585,
+                "n_compounds": 266
+              }
+            }
+          },
+          "primary": "two_way",
+          "widths": {
+            "cell_line": 0.02549647784810009,
+            "compound": 0.02919370708133389,
+            "two_way": 0.0646136460361249
+          },
+          "excludes_zero": {
+            "cell_line": true,
+            "compound": false,
+            "two_way": false
+          }
+        },
+        "joint_unpen_minus_lineage_only_std": {
+          "n_drugs": 266,
+          "min": -0.10956051191293581,
+          "q10": 0.004064606827461431,
+          "q25": 0.030818086034003364,
+          "median": 0.08869650155182718,
+          "q75": 0.14184241825419375,
+          "q90": 0.18577517316424585,
+          "max": 0.30289166250058863,
+          "n_positive": 246,
+          "n_negative": 20,
+          "n_tie": 0,
+          "intervals": {
+            "cell_line": {
+              "point_median": 0.08869650155182718,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.08544974662054505,
+              "ci_lo": 0.0779573098768303,
+              "ci_hi": 0.09250333492709692,
+              "width": 0.014546025050266614,
+              "excludes_zero": true
+            },
+            "compound": {
+              "point_median": 0.08869650155182718,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.08869650155182718,
+              "ci_lo": 0.0721802032851485,
+              "ci_hi": 0.10014730326303949,
+              "width": 0.027967099977890986,
+              "excludes_zero": true
+            },
+            "two_way": {
+              "point_median": 0.08869650155182718,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.08503826386994068,
+              "ci_lo": 0.06770193562771332,
+              "ci_hi": 0.10552384685087103,
+              "width": 0.037821911223157714,
+              "excludes_zero": true,
+              "n_finite_replicates": 1000,
+              "drop": {
+                "min_cell_lines": 30,
+                "n_compound_slots": 266000,
+                "n_slots_dropped_lt30": 0,
+                "share_slots_dropped": 0.0,
+                "n_unique_cells_lt30": 0,
+                "median_compounds_remaining_per_draw": 266.0,
+                "min_compounds_remaining_per_draw": 266,
+                "n_draws_with_no_remaining_compounds": 0,
+                "n_patient_groups": 585,
+                "n_compounds": 266
+              }
+            }
+          },
+          "primary": "two_way",
+          "widths": {
+            "cell_line": 0.014546025050266614,
+            "compound": 0.027967099977890986,
+            "two_way": 0.037821911223157714
+          },
+          "excludes_zero": {
+            "cell_line": true,
+            "compound": true,
+            "two_way": true
+          }
+        },
+        "joint_2p_minus_lineage_only_std": {
+          "n_drugs": 266,
+          "min": -0.19502637624380986,
+          "q10": -0.0031014185185812837,
+          "q25": 0.029054317962919775,
+          "median": 0.08907697227864897,
+          "q75": 0.14758439817723001,
+          "q90": 0.19416945473035066,
+          "max": 0.3409993747715494,
+          "n_positive": 237,
+          "n_negative": 29,
+          "n_tie": 0,
+          "intervals": {
+            "cell_line": {
+              "point_median": 0.08907697227864897,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.08938512880802384,
+              "ci_lo": 0.0813921623238803,
+              "ci_hi": 0.09681612316653405,
+              "width": 0.015423960842653753,
+              "excludes_zero": true
+            },
+            "compound": {
+              "point_median": 0.08907697227864897,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.08907697227864897,
+              "ci_lo": 0.07513814939883687,
+              "ci_hi": 0.10761541250569073,
+              "width": 0.032477263106853865,
+              "excludes_zero": true
+            },
+            "two_way": {
+              "point_median": 0.08907697227864897,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.0895066114893509,
+              "ci_lo": 0.07023922427793454,
+              "ci_hi": 0.11157728312586936,
+              "width": 0.04133805884793482,
+              "excludes_zero": true,
+              "n_finite_replicates": 1000,
+              "drop": {
+                "min_cell_lines": 30,
+                "n_compound_slots": 266000,
+                "n_slots_dropped_lt30": 0,
+                "share_slots_dropped": 0.0,
+                "n_unique_cells_lt30": 0,
+                "median_compounds_remaining_per_draw": 266.0,
+                "min_compounds_remaining_per_draw": 266,
+                "n_draws_with_no_remaining_compounds": 0,
+                "n_patient_groups": 585,
+                "n_compounds": 266
+              }
+            }
+          },
+          "primary": "two_way",
+          "widths": {
+            "cell_line": 0.015423960842653753,
+            "compound": 0.032477263106853865,
+            "two_way": 0.04133805884793482
+          },
+          "excludes_zero": {
+            "cell_line": true,
+            "compound": true,
+            "two_way": true
+          }
+        }
+      },
+      "shared_penalty_still_below_identically_scaled_baseline": false
+    },
+    "ctrp": {
+      "n_fits": 2415,
+      "n_fits_expected": 2415,
+      "wall_clock_seconds": 468.91562300000805,
+      "scaler": "StandardScaler(with_mean=True, with_std=True) on fold training lineage design, then per-drug subset \u2014 identical to Shared-Std",
+      "alpha_grid": "numpy.logspace(-2, 9, 60) via ridge_compare",
+      "inner_cv": 3,
+      "n_drugs": 483,
+      "n_rows": 255678,
+      "arms": {
+        "lineage_only": {
+          "name": "lineage_only",
+          "n": 483,
+          "median": 0.30860384773879074,
+          "q10": 0.07081231221781316,
+          "q25": 0.19002935753002942,
+          "q75": 0.4019069542351911,
+          "q90": 0.45493054421969326,
+          "mean": 0.2863669447283792,
+          "share_spearman_ge": {
+            "0.2": 0.7329192546583851,
+            "0.3": 0.5175983436853002
+          }
+        },
+        "lineage_only_std": {
+          "name": "lineage_only_std",
+          "n": 483,
+          "median": 0.30870850619636336,
+          "q10": 0.07417445785889892,
+          "q25": 0.1901641965877242,
+          "q75": 0.4015518263061131,
+          "q90": 0.4550338965420906,
+          "mean": 0.2850858432560931,
+          "share_spearman_ge": {
+            "0.2": 0.7287784679089027,
+            "0.3": 0.5134575569358178
+          }
+        },
+        "shared_std": {
+          "name": "shared_std",
+          "n": 483,
+          "median": 0.22219812655743296,
+          "q10": 0.03422039898304783,
+          "q25": 0.1138154018985538,
+          "q75": 0.31124923412313826,
+          "q90": 0.38003234503570676,
+          "mean": 0.2135057727974059,
+          "share_spearman_ge": {
+            "0.2": 0.5548654244306418,
+            "0.3": 0.2836438923395445
+          }
+        },
+        "joint_unpen": {
+          "name": "joint_unpen",
+          "n": 483,
+          "median": 0.376664741924429,
+          "q10": 0.08838079577103725,
+          "q25": 0.23022419018025886,
+          "q75": 0.4964610197912508,
+          "q90": 0.5640734618498234,
+          "mean": 0.35445239855085253,
+          "share_spearman_ge": {
+            "0.2": 0.7971014492753623,
+            "0.3": 0.6438923395445134
+          }
+        },
+        "joint_2p": {
+          "name": "joint_2p",
+          "n": 483,
+          "median": 0.3798914856050397,
+          "q10": 0.09208231758538268,
+          "q25": 0.23609712131389402,
+          "q75": 0.4989912481025318,
+          "q90": 0.5681578784709316,
+          "mean": 0.35541976334020603,
+          "share_spearman_ge": {
+            "0.2": 0.7971014492753623,
+            "0.3": 0.660455486542443
+          }
+        }
+      },
+      "lifts": {
+        "lineage_only_std_minus_lineage_only": {
+          "n_drugs": 483,
+          "min": -0.07611756226159568,
+          "q10": -0.011849127758681868,
+          "q25": -0.005036826855991938,
+          "median": -0.0002621517911310378,
+          "q75": 0.003204205989319947,
+          "q90": 0.009165516527377585,
+          "max": 0.08812368957069516,
+          "n_positive": 229,
+          "n_negative": 252,
+          "n_tie": 2,
+          "intervals": {
+            "cell_line": {
+              "point_median": -0.0002621517911310378,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.00021296205503706922,
+              "ci_lo": -0.0006803982618285562,
+              "ci_hi": 0.00015580225991443622,
+              "width": 0.0008362005217429924,
+              "excludes_zero": false
+            },
+            "compound": {
+              "point_median": -0.0002621517911310378,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.0002621517911310378,
+              "ci_lo": -0.0009854131353030904,
+              "ci_hi": 0.00017021984893750286,
+              "width": 0.0011556329842405933,
+              "excludes_zero": false
+            },
+            "two_way": {
+              "point_median": -0.0002621517911310378,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.0002119154922135824,
+              "ci_lo": -0.001353793749754259,
+              "ci_hi": 0.00067597256523306,
+              "width": 0.002029766314987319,
+              "excludes_zero": false,
+              "n_finite_replicates": 1000,
+              "drop": {
+                "min_cell_lines": 30,
+                "n_compound_slots": 483000,
+                "n_slots_dropped_lt30": 0,
+                "share_slots_dropped": 0.0,
+                "n_unique_cells_lt30": 0,
+                "median_compounds_remaining_per_draw": 483.0,
+                "min_compounds_remaining_per_draw": 483,
+                "n_draws_with_no_remaining_compounds": 0,
+                "n_patient_groups": 659,
+                "n_compounds": 483
+              }
+            }
+          },
+          "primary": "two_way",
+          "widths": {
+            "cell_line": 0.0008362005217429924,
+            "compound": 0.0011556329842405933,
+            "two_way": 0.002029766314987319
+          },
+          "excludes_zero": {
+            "cell_line": false,
+            "compound": false,
+            "two_way": false
+          }
+        },
+        "shared_std_minus_lineage_only_std": {
+          "n_drugs": 483,
+          "min": -0.4768738021596942,
+          "q10": -0.211398609887362,
+          "q25": -0.1532416648102359,
+          "median": -0.07626470366672217,
+          "q75": -0.0016516870846920162,
+          "q90": 0.0860574923510898,
+          "max": 0.27215512879718334,
+          "n_positive": 119,
+          "n_negative": 364,
+          "n_tie": 0,
+          "intervals": {
+            "cell_line": {
+              "point_median": -0.07626470366672217,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.0752313264071451,
+              "ci_lo": -0.08398368409485178,
+              "ci_hi": -0.06574684169408229,
+              "width": 0.01823684240076949,
+              "excludes_zero": true
+            },
+            "compound": {
+              "point_median": -0.07626470366672217,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.07626470366672217,
+              "ci_lo": -0.08981402543390526,
+              "ci_hi": -0.06140090425059641,
+              "width": 0.028413121183308854,
+              "excludes_zero": true
+            },
+            "two_way": {
+              "point_median": -0.07626470366672217,
+              "n_replicates": 1000,
+              "median_of_replicates": -0.07634040051073536,
+              "ci_lo": -0.11013355681893924,
+              "ci_hi": -0.043676296163992025,
+              "width": 0.06645726065494723,
+              "excludes_zero": true,
+              "n_finite_replicates": 1000,
+              "drop": {
+                "min_cell_lines": 30,
+                "n_compound_slots": 483000,
+                "n_slots_dropped_lt30": 0,
+                "share_slots_dropped": 0.0,
+                "n_unique_cells_lt30": 0,
+                "median_compounds_remaining_per_draw": 483.0,
+                "min_compounds_remaining_per_draw": 483,
+                "n_draws_with_no_remaining_compounds": 0,
+                "n_patient_groups": 659,
+                "n_compounds": 483
+              }
+            }
+          },
+          "primary": "two_way",
+          "widths": {
+            "cell_line": 0.01823684240076949,
+            "compound": 0.028413121183308854,
+            "two_way": 0.06645726065494723
+          },
+          "excludes_zero": {
+            "cell_line": true,
+            "compound": true,
+            "two_way": true
+          }
+        },
+        "joint_unpen_minus_lineage_only_std": {
+          "n_drugs": 483,
+          "min": -0.05312160707944556,
+          "q10": -0.0018353577620316306,
+          "q25": 0.01847483458642423,
+          "median": 0.06329987832296013,
+          "q75": 0.1137490405557765,
+          "q90": 0.1517728200667049,
+          "max": 0.298263170456733,
+          "n_positive": 426,
+          "n_negative": 57,
+          "n_tie": 0,
+          "intervals": {
+            "cell_line": {
+              "point_median": 0.06329987832296013,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.06148196159880315,
+              "ci_lo": 0.057160689688077665,
+              "ci_hi": 0.06605379790983985,
+              "width": 0.008893108221762189,
+              "excludes_zero": true
+            },
+            "compound": {
+              "point_median": 0.06329987832296013,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.06333818693963666,
+              "ci_lo": 0.053834295305538515,
+              "ci_hi": 0.07207843960619459,
+              "width": 0.018244144300656073,
+              "excludes_zero": true
+            },
+            "two_way": {
+              "point_median": 0.06329987832296013,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.061724584642653665,
+              "ci_lo": 0.04713513899447344,
+              "ci_hi": 0.07705691010607649,
+              "width": 0.029921771111603046,
+              "excludes_zero": true,
+              "n_finite_replicates": 1000,
+              "drop": {
+                "min_cell_lines": 30,
+                "n_compound_slots": 483000,
+                "n_slots_dropped_lt30": 0,
+                "share_slots_dropped": 0.0,
+                "n_unique_cells_lt30": 0,
+                "median_compounds_remaining_per_draw": 483.0,
+                "min_compounds_remaining_per_draw": 483,
+                "n_draws_with_no_remaining_compounds": 0,
+                "n_patient_groups": 659,
+                "n_compounds": 483
+              }
+            }
+          },
+          "primary": "two_way",
+          "widths": {
+            "cell_line": 0.008893108221762189,
+            "compound": 0.018244144300656073,
+            "two_way": 0.029921771111603046
+          },
+          "excludes_zero": {
+            "cell_line": true,
+            "compound": true,
+            "two_way": true
+          }
+        },
+        "joint_2p_minus_lineage_only_std": {
+          "n_drugs": 483,
+          "min": -0.14579613819921544,
+          "q10": -0.009742884338174496,
+          "q25": 0.021045934742069464,
+          "median": 0.06944955146061538,
+          "q75": 0.11770170886980355,
+          "q90": 0.15609629691364027,
+          "max": 0.3032750013361878,
+          "n_positive": 412,
+          "n_negative": 71,
+          "n_tie": 0,
+          "intervals": {
+            "cell_line": {
+              "point_median": 0.06944955146061538,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.066981019374072,
+              "ci_lo": 0.06266434945729348,
+              "ci_hi": 0.07249826334324191,
+              "width": 0.00983391388594844,
+              "excludes_zero": true
+            },
+            "compound": {
+              "point_median": 0.06944955146061538,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.06944955146061538,
+              "ci_lo": 0.061451799090213956,
+              "ci_hi": 0.07784502610447155,
+              "width": 0.0163932270142576,
+              "excludes_zero": true
+            },
+            "two_way": {
+              "point_median": 0.06944955146061538,
+              "n_replicates": 1000,
+              "median_of_replicates": 0.06686748860270941,
+              "ci_lo": 0.0515566101217134,
+              "ci_hi": 0.08308361348138482,
+              "width": 0.03152700335967142,
+              "excludes_zero": true,
+              "n_finite_replicates": 1000,
+              "drop": {
+                "min_cell_lines": 30,
+                "n_compound_slots": 483000,
+                "n_slots_dropped_lt30": 0,
+                "share_slots_dropped": 0.0,
+                "n_unique_cells_lt30": 0,
+                "median_compounds_remaining_per_draw": 483.0,
+                "min_compounds_remaining_per_draw": 483,
+                "n_draws_with_no_remaining_compounds": 0,
+                "n_patient_groups": 659,
+                "n_compounds": 483
+              }
+            }
+          },
+          "primary": "two_way",
+          "widths": {
+            "cell_line": 0.00983391388594844,
+            "compound": 0.0163932270142576,
+            "two_way": 0.03152700335967142
+          },
+          "excludes_zero": {
+            "cell_line": true,
+            "compound": true,
+            "two_way": true
+          }
+        }
+      },
+      "shared_penalty_still_below_identically_scaled_baseline": true
+    },
+    "shared_penalty_still_below_when_both_scaled": {
+      "gdsc2": false,
+      "ctrp": true,
+      "both_screens": false
+    },
+    "grouped_inner_cv_sensitivity": {
+      "skipped": false,
+      "n_fits_lineage_std_grouped": 2415,
+      "n_fits_joint_unpen_grouped": 2415,
+      "wall_clock_seconds": {
+        "lineage_std_grouped": 477.94642829999793,
+        "joint_unpen_grouped": 789.5687447000528
+      },
+      "inner_cv": "GroupKFold on patient_group_id within each training fold; n_splits=min(3, max(2, n//3), n_groups)",
+      "arms": {
+        "lineage_only_std_grouped": {
+          "name": "lineage_only_std_grouped",
+          "n": 483,
+          "median": 0.30870850619636336,
+          "q10": 0.07451236638140858,
+          "q25": 0.1890301190454754,
+          "q75": 0.40165418547655457,
+          "q90": 0.4546637686929926,
+          "mean": 0.2850626468131595,
+          "share_spearman_ge": {
+            "0.2": 0.7287784679089027,
+            "0.3": 0.5134575569358178
+          }
+        },
+        "joint_unpen_grouped": {
+          "name": "joint_unpen_grouped",
+          "n": 483,
+          "median": 0.37597891760124746,
+          "q10": 0.0877874775757546,
+          "q25": 0.2357716992190843,
+          "q75": 0.4990530960390577,
+          "q90": 0.5659565642383735,
+          "mean": 0.3540519704300062,
+          "share_spearman_ge": {
+            "0.2": 0.7991718426501035,
+            "0.3": 0.650103519668737
+          }
+        }
+      },
+      "ungrouped_joint_unpen_minus_lineage": {
+        "n_drugs": 483,
+        "min": -0.09447809262155193,
+        "q10": -0.005992091996372338,
+        "q25": 0.01814656594205441,
+        "median": 0.062171274237539265,
+        "q75": 0.11289938076455333,
+        "q90": 0.1481963201972827,
+        "max": 0.2899709758744572,
+        "n_positive": 412,
+        "n_negative": 71,
+        "n_tie": 0,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.062171274237539265,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06138966494657737,
+            "ci_lo": 0.056754697567316006,
+            "ci_hi": 0.06613056010595744,
+            "width": 0.009375862538641436,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.062171274237539265,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.062171274237539265,
+            "ci_lo": 0.05325406544902165,
+            "ci_hi": 0.07159855243468974,
+            "width": 0.01834448698566809,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.062171274237539265,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06135704339147868,
+            "ci_lo": 0.047236068665423195,
+            "ci_hi": 0.07620301750085172,
+            "width": 0.028966948835428524,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 483000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 483.0,
+              "min_compounds_remaining_per_draw": 483,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 659,
+              "n_compounds": 483
+            }
+          }
+        },
+        "primary": "two_way",
+        "widths": {
+          "cell_line": 0.009375862538641436,
+          "compound": 0.01834448698566809,
+          "two_way": 0.028966948835428524
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "two_way": true
+        }
+      },
+      "grouped_joint_unpen_minus_lineage_std": {
+        "n_drugs": 483,
+        "min": -0.06445170314523796,
+        "q10": -0.0014580958991245944,
+        "q25": 0.018017106609178667,
+        "median": 0.06395339702745678,
+        "q75": 0.113311405931285,
+        "q90": 0.15169938692617485,
+        "max": 0.2996225679162445,
+        "n_positive": 427,
+        "n_negative": 56,
+        "n_tie": 0,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.06395339702745678,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06142696404760607,
+            "ci_lo": 0.05700035791048694,
+            "ci_hi": 0.0658454945745304,
+            "width": 0.008845136664043463,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.06395339702745678,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06395339702745678,
+            "ci_lo": 0.053652057066578385,
+            "ci_hi": 0.07156151621639328,
+            "width": 0.0179094591498149,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.06395339702745678,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.061481167117860114,
+            "ci_lo": 0.0473065022618422,
+            "ci_hi": 0.07620676614841042,
+            "width": 0.028900263886568217,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 483000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 483.0,
+              "min_compounds_remaining_per_draw": 483,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 659,
+              "n_compounds": 483
+            }
+          }
+        },
+        "primary": "two_way",
+        "widths": {
+          "cell_line": 0.008845136664043463,
+          "compound": 0.0179094591498149,
+          "two_way": 0.028900263886568217
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "two_way": true
+        }
+      },
+      "median_lift_change_grouped_minus_ungrouped": 0.0017821227899175174,
+      "material_change": false
+    },
+    "fold_transforms_unchanged": true
+  },
+  "part_c_penalty_grid_boundary": {
+    "gdsc2": {
+      "n_fits_total": 1330,
+      "n_boundary_original": 177,
+      "n_refit": 177,
+      "n_moved_to_interior": 11,
+      "n_still_at_boundary": 166,
+      "extended_grid": "numpy.logspace(-4, 12, 40) on both axes",
+      "wall_clock_seconds": 258.88882799999556,
+      "joint_2p_median_before": 0.3517180369427576,
+      "joint_2p_median_after": 0.3517180369427576,
+      "lift_over_lineage_before": {
+        "n_drugs": 266,
+        "min": -0.20302849900878997,
+        "q10": -0.002450432399315,
+        "q25": 0.02967147119569505,
+        "median": 0.09180170036670429,
+        "q75": 0.14860602275784676,
+        "q90": 0.1929794121423326,
+        "max": 0.3511827270659595,
+        "n_positive": 238,
+        "n_negative": 28,
+        "n_tie": 0,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09002937194727076,
+            "ci_lo": 0.08163218451875057,
+            "ci_hi": 0.09772566016317535,
+            "width": 0.016093475644424787,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09154330561628277,
+            "ci_lo": 0.07423751444899426,
+            "ci_hi": 0.1066750513590512,
+            "width": 0.032437536910056936,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08972973133583642,
+            "ci_lo": 0.06934437447557106,
+            "ci_hi": 0.11179776810094909,
+            "width": 0.04245339362537803,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 266000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 266.0,
+              "min_compounds_remaining_per_draw": 266,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 585,
+              "n_compounds": 266
+            }
+          }
+        },
+        "primary": "two_way",
+        "widths": {
+          "cell_line": 0.016093475644424787,
+          "compound": 0.032437536910056936,
+          "two_way": 0.04245339362537803
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "two_way": true
+        }
+      },
+      "lift_over_lineage_after": {
+        "n_drugs": 266,
+        "min": -0.20633737317024542,
+        "q10": 0.00031583214073759025,
+        "q25": 0.030111448000972207,
+        "median": 0.09180170036670429,
+        "q75": 0.14722879391637667,
+        "q90": 0.1929794121423326,
+        "max": 0.3477891857413837,
+        "n_positive": 240,
+        "n_negative": 26,
+        "n_tie": 0,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09011041676681615,
+            "ci_lo": 0.08163062051490835,
+            "ci_hi": 0.09769520053241318,
+            "width": 0.016064580017504826,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.09154330561628277,
+            "ci_lo": 0.07290594725917883,
+            "ci_hi": 0.106378611004995,
+            "width": 0.03347266374581617,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.09180170036670429,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.08968611398995782,
+            "ci_lo": 0.06900400132057817,
+            "ci_hi": 0.11179346294763377,
+            "width": 0.0427894616270556,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 266000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 266.0,
+              "min_compounds_remaining_per_draw": 266,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 585,
+              "n_compounds": 266
+            }
+          }
+        },
+        "primary": "two_way",
+        "widths": {
+          "cell_line": 0.016064580017504826,
+          "compound": 0.03347266374581617,
+          "two_way": 0.0427894616270556
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "two_way": true
+        }
+      },
+      "lift_median_change": 0.0,
+      "lambda_ratio_before": {
+        "min": 1.0000000000000001e-11,
+        "q10": 188.73918221350957,
+        "median": 1082.636733874054,
+        "q90": 85316.78524172801,
+        "max": 1268961003.1679223
+      },
+      "lambda_ratio_after": {
+        "min": 7.443803013251688e-14,
+        "q10": 188.73918221350957,
+        "median": 1082.636733874054,
+        "q90": 85316.78524172796,
+        "max": 789652286849.9733
+      },
+      "lambda_before": {
+        "n_fits": 1330,
+        "lam_D": {
+          "min": 0.01,
+          "q10": 0.32903445623126676,
+          "median": 4.520353656360241,
+          "q90": 62.10169418915616,
+          "max": 1000000000.0,
+          "n_at_grid_min": 59,
+          "n_at_grid_max": 53
+        },
+        "lam_X": {
+          "min": 0.01,
+          "q10": 2043.3597178569396,
+          "median": 4893.900918477489,
+          "q90": 67233.57536499335,
+          "max": 1000000000.0,
+          "n_at_grid_min": 1,
+          "n_at_grid_max": 76
+        },
+        "lam_X_over_lam_D": {
+          "min": 1.0000000000000001e-11,
+          "q10": 188.73918221350957,
+          "median": 1082.636733874054,
+          "q90": 85316.78524172801,
+          "max": 1268961003.1679223
+        },
+        "boundary_counts": {
+          "lam_D_at_min": 59,
+          "lam_D_at_max": 53,
+          "lam_X_at_min": 1,
+          "lam_X_at_max": 76,
+          "either_at_boundary": 177
+        }
+      },
+      "lambda_after": {
+        "n_fits": 1330,
+        "lam_D": {
+          "min": 0.0001,
+          "q10": 0.32903445623126676,
+          "median": 4.520353656360241,
+          "q90": 62.10169418915616,
+          "max": 1000000000000.0,
+          "n_at_grid_min": 54,
+          "n_at_grid_max": 51
+        },
+        "lam_X": {
+          "min": 0.00025719138090593444,
+          "q10": 2043.3597178569396,
+          "median": 4893.900918477489,
+          "q90": 67233.57536499335,
+          "max": 1000000000000.0,
+          "n_at_grid_min": 0,
+          "n_at_grid_max": 72
+        },
+        "lam_X_over_lam_D": {
+          "min": 7.443803013251688e-14,
+          "q10": 188.73918221350957,
+          "median": 1082.636733874054,
+          "q90": 85316.78524172796,
+          "max": 789652286849.9733
+        },
+        "boundary_counts": {
+          "lam_D_at_min": 54,
+          "lam_D_at_max": 51,
+          "lam_X_at_min": 0,
+          "lam_X_at_max": 72,
+          "either_at_boundary": 166
+        }
+      },
+      "arm_order_before": [
+        "joint_2p",
+        "two_stage_ridge",
+        "joint_unpen",
+        "two_stage_en",
+        "lineage_only",
+        "shared_std",
+        "expression_ridge"
+      ],
+      "arm_order_after": [
+        "joint_2p",
+        "two_stage_ridge",
+        "joint_unpen",
+        "two_stage_en",
+        "lineage_only",
+        "shared_std",
+        "expression_ridge"
+      ],
+      "acceptance": {
+        "arm_ordering_unchanged": true,
+        "lift_moves_by_less_than_0_01": true,
+        "penalty_ratio_same_order_of_magnitude": true,
+        "all_hold": true
+      },
+      "median_spearman_change": 0.0,
+      "median_spearman_abs_change": 0.0
+    },
+    "ctrp": {
+      "n_fits_total": 2415,
+      "n_boundary_original": 386,
+      "n_refit": 386,
+      "n_moved_to_interior": 7,
+      "n_still_at_boundary": 379,
+      "extended_grid": "numpy.logspace(-4, 12, 40) on both axes",
+      "wall_clock_seconds": 564.4655029000132,
+      "joint_2p_median_before": 0.3798914856050397,
+      "joint_2p_median_after": 0.3798914856050397,
+      "lift_over_lineage_before": {
+        "n_drugs": 483,
+        "min": -0.1192940241763511,
+        "q10": -0.010062928500382593,
+        "q25": 0.01794610909905442,
+        "median": 0.06833115495278369,
+        "q75": 0.11599888334789443,
+        "q90": 0.15618093691745283,
+        "max": 0.30074238997907266,
+        "n_positive": 408,
+        "n_negative": 75,
+        "n_tie": 0,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.06833115495278369,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.066009311559764,
+            "ci_lo": 0.06113945815010985,
+            "ci_hi": 0.07111329031184613,
+            "width": 0.009973832161736279,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.06833115495278369,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06833115495278369,
+            "ci_lo": 0.06060483635534697,
+            "ci_hi": 0.07717200263057428,
+            "width": 0.016567166275227307,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.06833115495278369,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06580711225589489,
+            "ci_lo": 0.04964274722504105,
+            "ci_hi": 0.0820257902019092,
+            "width": 0.03238304297686815,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 483000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 483.0,
+              "min_compounds_remaining_per_draw": 483,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 659,
+              "n_compounds": 483
+            }
+          }
+        },
+        "primary": "two_way",
+        "widths": {
+          "cell_line": 0.009973832161736279,
+          "compound": 0.016567166275227307,
+          "two_way": 0.03238304297686815
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "two_way": true
+        }
+      },
+      "lift_over_lineage_after": {
+        "n_drugs": 483,
+        "min": -0.12315111531458386,
+        "q10": -0.01134626141426069,
+        "q25": 0.017778681297766205,
+        "median": 0.06833115495278369,
+        "q75": 0.11599888334789443,
+        "q90": 0.15541177675144827,
+        "max": 0.30074238997907266,
+        "n_positive": 405,
+        "n_negative": 78,
+        "n_tie": 0,
+        "intervals": {
+          "cell_line": {
+            "point_median": 0.06833115495278369,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06602347202537129,
+            "ci_lo": 0.06101499423696924,
+            "ci_hi": 0.0710542577015303,
+            "width": 0.010039263464561063,
+            "excludes_zero": true
+          },
+          "compound": {
+            "point_median": 0.06833115495278369,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06833115495278369,
+            "ci_lo": 0.060175061031960464,
+            "ci_hi": 0.07717200263057428,
+            "width": 0.016996941598613813,
+            "excludes_zero": true
+          },
+          "two_way": {
+            "point_median": 0.06833115495278369,
+            "n_replicates": 1000,
+            "median_of_replicates": 0.06566833096168789,
+            "ci_lo": 0.04964274722504105,
+            "ci_hi": 0.08209219246559417,
+            "width": 0.03244944524055312,
+            "excludes_zero": true,
+            "n_finite_replicates": 1000,
+            "drop": {
+              "min_cell_lines": 30,
+              "n_compound_slots": 483000,
+              "n_slots_dropped_lt30": 0,
+              "share_slots_dropped": 0.0,
+              "n_unique_cells_lt30": 0,
+              "median_compounds_remaining_per_draw": 483.0,
+              "min_compounds_remaining_per_draw": 483,
+              "n_draws_with_no_remaining_compounds": 0,
+              "n_patient_groups": 659,
+              "n_compounds": 483
+            }
+          }
+        },
+        "primary": "two_way",
+        "widths": {
+          "cell_line": 0.010039263464561063,
+          "compound": 0.016996941598613813,
+          "two_way": 0.03244944524055312
+        },
+        "excludes_zero": {
+          "cell_line": true,
+          "compound": true,
+          "two_way": true
+        }
+      },
+      "lift_median_change": 0.0,
+      "lambda_ratio_before": {
+        "min": 2.592943797404667e-08,
+        "q10": 452.03536563602404,
+        "median": 2592.9437974046646,
+        "q90": 489390.09184774884,
+        "max": 100000000000.0
+      },
+      "lambda_ratio_after": {
+        "min": 2.1544346900318823e-11,
+        "q10": 452.03536563602404,
+        "median": 2592.9437974046646,
+        "q90": 24244620.170823257,
+        "max": 1e+16
+      },
+      "lambda_before": {
+        "n_fits": 2415,
+        "lam_D": {
+          "min": 0.01,
+          "q10": 0.7880462815669912,
+          "median": 4.520353656360241,
+          "q90": 62.10169418915616,
+          "max": 1000000000.0,
+          "n_at_grid_min": 66,
+          "n_at_grid_max": 116
+        },
+        "lam_X": {
+          "min": 25.92943797404667,
+          "q10": 2043.3597178569396,
+          "median": 4893.900918477489,
+          "q90": 5298316.906283702,
+          "max": 1000000000.0,
+          "n_at_grid_min": 0,
+          "n_at_grid_max": 241
+        },
+        "lam_X_over_lam_D": {
+          "min": 2.592943797404667e-08,
+          "q10": 452.03536563602404,
+          "median": 2592.9437974046646,
+          "q90": 489390.09184774884,
+          "max": 100000000000.0
+        },
+        "boundary_counts": {
+          "lam_D_at_min": 66,
+          "lam_D_at_max": 116,
+          "lam_X_at_min": 0,
+          "lam_X_at_max": 241,
+          "either_at_boundary": 386
+        }
+      },
+      "lambda_after": {
+        "n_fits": 2415,
+        "lam_D": {
+          "min": 0.0001,
+          "q10": 0.7880462815669912,
+          "median": 4.520353656360241,
+          "q90": 55.41020330009492,
+          "max": 1000000000000.0,
+          "n_at_grid_min": 63,
+          "n_at_grid_max": 113
+        },
+        "lam_X": {
+          "min": 21.54434690031882,
+          "q10": 2043.3597178569396,
+          "median": 4893.900918477489,
+          "q90": 4641588.833612773,
+          "max": 1000000000000.0,
+          "n_at_grid_min": 0,
+          "n_at_grid_max": 240
+        },
+        "lam_X_over_lam_D": {
+          "min": 2.1544346900318823e-11,
+          "q10": 452.03536563602404,
+          "median": 2592.9437974046646,
+          "q90": 24244620.170823257,
+          "max": 1e+16
+        },
+        "boundary_counts": {
+          "lam_D_at_min": 63,
+          "lam_D_at_max": 113,
+          "lam_X_at_min": 0,
+          "lam_X_at_max": 240,
+          "either_at_boundary": 379
+        }
+      },
+      "arm_order_before": [
+        "joint_2p",
+        "two_stage_ridge",
+        "joint_unpen",
+        "two_stage_en",
+        "lineage_only",
+        "shared_std",
+        "expression_ridge"
+      ],
+      "arm_order_after": [
+        "joint_2p",
+        "two_stage_ridge",
+        "joint_unpen",
+        "two_stage_en",
+        "lineage_only",
+        "shared_std",
+        "expression_ridge"
+      ],
+      "acceptance": {
+        "arm_ordering_unchanged": true,
+        "lift_moves_by_less_than_0_01": true,
+        "penalty_ratio_same_order_of_magnitude": true,
+        "all_hold": true
+      },
+      "median_spearman_change": 0.0,
+      "median_spearman_abs_change": 0.0
+    },
+    "fold_transforms_unchanged": true
+  },
+  "prompt1_checksums_ok": true,
+  "prompt1_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/partition.parquet",
+        "ok": true,
+        "sha256": "2c0cf8db014868b119b22c8d8d12f977f9368ff3104f2105328303f610198f0a"
+      },
+      {
+        "path": "data/processed/response_long.parquet",
+        "ok": true,
+        "sha256": "a42a67ef453925b8b7ddedb3fa17cd95fbbc992f42cb2f12a5236a49609af636"
+      },
+      {
+        "path": "data/processed/expression_development.parquet",
+        "ok": true,
+        "sha256": "ef4f6e718283d6ae71943f3b8bc9d9d741e56d9538a10c4b4d62088a28821932"
+      },
+      {
+        "path": "data/processed/cell_crosswalk.parquet",
+        "ok": true,
+        "sha256": "812e1ddf06e9be3edfaff52d3b0137947c9e4af784d325c751b031bda08d8850"
+      },
+      {
+        "path": "data/processed/compound_map.parquet",
+        "ok": true,
+        "sha256": "6d414ede57cb2b1f39b8cec3995e2e7910cb7d9ff7600c26626878e0e88ecea2"
+      },
+      {
+        "path": "data/processed/collapse_map.json",
+        "ok": true,
+        "sha256": "ce42091e8995d58436ca6479307023be35a86c8e9c4165901920f96e2e716bbf"
+      },
+      {
+        "path": "results/inclusion.json",
+        "ok": true,
+        "sha256": "ea357953a613bf966ed8ef8b45ef5558f8d4bcb7bfe202fa976a007d0d094cbb"
+      }
+    ],
+    "config_keys_ok": true
+  },
+  "ctrp_checksums_ok": true,
+  "ctrp_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/ctrp/partition.parquet",
+        "ok": true,
+        "sha256": "33076b656cc0ff808051662b826f012421f72d8b0cedbef84d2857ceb0f586ae"
+      },
+      {
+        "path": "data/processed/ctrp/response_long.parquet",
+        "ok": true,
+        "sha256": "cfe52d551dbbe201c7018d537eccf374633eaafa1f97691a7ff24fca4acfe4a8"
+      },
+      {
+        "path": "data/processed/ctrp/inclusion.json",
+        "ok": true,
+        "sha256": "655f140b2eaa4539f2b1ad40acfd3d987b113c6fc5961c6a1e8875cf382bda9a"
+      }
+    ]
+  },
+  "gdsc2_fold_transforms_unchanged": true,
+  "ctrp_fold_transforms_unchanged": true,
+  "seed": 42,
+  "n_bootstrap": 1000,
+  "fast_rank_bootstrap": true,
+  "started_utc": "2026-08-20T13:01:47.945167+00:00",
+  "finished_utc": "2026-08-20T15:02:30.090874+00:00"
+}

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+type: software
+title: "Penalty structure and drug-response predictability in GDSC2 and CTRPv2: code, run reports and Drug Explorer"
+authors:
+  - family-names: Laziev
+    given-names: Mkrtich
+    affiliation: Independent Researcher
+license: MIT
+repository-code: "https://github.com/expertcuk/explorer"
+url: "https://explorer.tsuriai.co.uk"
+version: 0.1.0
+date-released: 2026-12-03
+keywords:
+  - drug response
+  - pharmacogenomics
+  - GDSC2
+  - CTRPv2
+  - penalised regression
+  - ridge regression
+  - cancer cell lines
+  - pre-registration

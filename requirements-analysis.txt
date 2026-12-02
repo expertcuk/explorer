@@ -1,0 +1,18 @@
+# Exact versions used to produce the results reported in the paper
+# (Python 3.14, Windows x64). Install with:
+#   pip install -r requirements-analysis.txt
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.0
+scikit-learn==1.9.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+pyarrow==25.0.1
+PyYAML==6.0.3
+openpyxl==3.1.5
+rdata==1.1.0
+xarray==2026.7.0
+tqdm==4.70.0
+fastapi==0.141.1
+uvicorn==0.52.3
+pytest==9.1.1
