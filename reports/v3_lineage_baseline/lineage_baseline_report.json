@@ -1,0 +1,243 @@
+{
+  "run_id": "v3_lineage_baseline",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v3_lineage_baseline",
+  "started_utc": "2026-08-17T01:44:41.315812+00:00",
+  "finished_utc": "2026-08-17T01:49:50.918724+00:00",
+  "wall_seconds": {
+    "lineage_only_fit": 309.602912,
+    "bootstrap": 7728.621944
+  },
+  "n_drugs": 266,
+  "n_fits": 1330,
+  "fold_transforms_unchanged": true,
+  "read_not_refit": {
+    "elastic_net": "C:\\cellpanel\\results\\runs\\v2_full\\enet_oof.parquet",
+    "ridge_expression": "C:\\cellpanel\\results\\runs\\v2_full\\ridge_oof.parquet",
+    "b3": "C:\\cellpanel\\results\\runs\\v2_full\\oof_predictions.parquet"
+  },
+  "lineage_only": {
+    "name": "lineage_only",
+    "n": 266,
+    "median": 0.26246068367743,
+    "q10": 0.08535121312049601,
+    "q25": 0.169608831177243,
+    "q75": 0.34894130856227495,
+    "q90": 0.4162079061804067,
+    "mean": 0.25707791462776386,
+    "share_spearman_ge": {
+      "0.2": 0.6766917293233082,
+      "0.3": 0.40601503759398494
+    }
+  },
+  "elastic_net": {
+    "name": "elastic_net",
+    "n": 266,
+    "median": 0.13275167795258208,
+    "q10": 0.0,
+    "q25": 0.012972758532742181,
+    "q75": 0.2897242569344625,
+    "q90": 0.42214172797823296,
+    "mean": 0.17031469053524728,
+    "share_spearman_ge": {
+      "0.2": 0.39473684210526316,
+      "0.3": 0.24060150375939848
+    }
+  },
+  "ridge_expression": {
+    "name": "ridge_expression",
+    "n": 266,
+    "median": 0.20663392858599108,
+    "q10": 0.062856931874057,
+    "q25": 0.12815028177563886,
+    "q75": 0.2950756213499951,
+    "q90": 0.3466563968003905,
+    "mean": 0.20760421404608648,
+    "share_spearman_ge": {
+      "0.2": 0.5225563909774437,
+      "0.3": 0.22180451127819548
+    }
+  },
+  "b3": {
+    "name": "b3",
+    "n": 266,
+    "median": 0.08875689136060425,
+    "q10": -0.20981122035235317,
+    "q25": -0.0699650308604772,
+    "q75": 0.25035522954360456,
+    "q90": 0.32844202717919246,
+    "mean": 0.07943951570390527,
+    "share_spearman_ge": {
+      "0.2": 0.33458646616541354,
+      "0.3": 0.17293233082706766
+    }
+  },
+  "lift_ridge_minus_lineage": {
+    "n_drugs": 266,
+    "min": -0.37506087101879243,
+    "q10": -0.21521784332298088,
+    "q25": -0.1339643595947367,
+    "median": -0.0492895484055586,
+    "q75": 0.03207221602187838,
+    "q90": 0.11346856968478308,
+    "max": 0.37853852968413093,
+    "n_positive": 94,
+    "n_negative": 172,
+    "n_tie": 0,
+    "bootstrap": {
+      "n_drugs": 266,
+      "share_ci_entirely_positive": 0.07894736842105263,
+      "share_ci_entirely_negative": 0.2631578947368421,
+      "share_ci_crosses_zero": 0.6578947368421053,
+      "median_ci_lo": -0.17306087165920658,
+      "median_ci_hi": 0.0769466219464483
+    }
+  },
+  "lift_enet_minus_lineage": {
+    "n_drugs": 266,
+    "min": -0.42579977719159423,
+    "q10": -0.2723681861622312,
+    "q25": -0.18317886997530247,
+    "median": -0.09077037438826939,
+    "q75": 0.004625349763461371,
+    "q90": 0.10850548100009405,
+    "max": 0.3878330166397873,
+    "n_positive": 70,
+    "n_negative": 196,
+    "n_tie": 0,
+    "bootstrap": {
+      "n_drugs": 266,
+      "share_ci_entirely_positive": 0.09022556390977443,
+      "share_ci_entirely_negative": 0.42857142857142855,
+      "share_ci_crosses_zero": 0.48120300751879697,
+      "median_ci_lo": -0.19122888127615056,
+      "median_ci_hi": 0.015527410370969951
+    }
+  },
+  "lineage_versus_b3": {
+    "n_drugs": 266,
+    "min": -0.11974909005067062,
+    "q10": 0.00912499725803223,
+    "q25": 0.047156929244623974,
+    "median": 0.11011461753732298,
+    "q75": 0.28570286249667004,
+    "q90": 0.451906273558916,
+    "max": 0.9618357575827475,
+    "n_positive": 248,
+    "n_negative": 18,
+    "n_tie": 0,
+    "note": "Positive means the per-drug lineage-only ridge beats global B3 (drug+lineage additive) under the corrected metric."
+  },
+  "by_target_pathway_n_ge_10": [
+    {
+      "target_pathway": "Unclassified",
+      "n_drugs": 32,
+      "median_lineage": 0.31389642776260274,
+      "median_enet": 0.1986617358272864,
+      "median_ridge": 0.2254611757315903,
+      "median_ridge_minus_lineage": -0.06516948354528333,
+      "median_enet_minus_lineage": -0.06512880582625452
+    },
+    {
+      "target_pathway": "PI3K/MTOR signaling",
+      "n_drugs": 27,
+      "median_lineage": 0.1542898610870294,
+      "median_enet": 0.08827279791102652,
+      "median_ridge": 0.21546806185526246,
+      "median_ridge_minus_lineage": 0.07335448470727204,
+      "median_enet_minus_lineage": -0.03095733092293003
+    },
+    {
+      "target_pathway": "Other",
+      "n_drugs": 23,
+      "median_lineage": 0.21569499210942206,
+      "median_enet": 0.06668548842461886,
+      "median_ridge": 0.1974498681395233,
+      "median_ridge_minus_lineage": -0.02251046592388889,
+      "median_enet_minus_lineage": -0.041767473979738984
+    },
+    {
+      "target_pathway": "DNA replication",
+      "n_drugs": 18,
+      "median_lineage": 0.3495018061627346,
+      "median_enet": 0.35097332278720134,
+      "median_ridge": 0.27993880740810556,
+      "median_ridge_minus_lineage": -0.07140988306398134,
+      "median_enet_minus_lineage": 0.002323948680496707
+    },
+    {
+      "target_pathway": "Other, kinases",
+      "n_drugs": 18,
+      "median_lineage": 0.22938746010389816,
+      "median_enet": 0.08751528938603637,
+      "median_ridge": 0.19533284233742432,
+      "median_ridge_minus_lineage": -0.005936587933085713,
+      "median_enet_minus_lineage": -0.08999615192809984
+    },
+    {
+      "target_pathway": "ERK MAPK signaling",
+      "n_drugs": 15,
+      "median_lineage": 0.3582044968697299,
+      "median_enet": 0.19059242112827682,
+      "median_ridge": 0.3132546341628293,
+      "median_ridge_minus_lineage": -0.07656846403223189,
+      "median_enet_minus_lineage": -0.14560025955736827
+    },
+    {
+      "target_pathway": "Apoptosis regulation",
+      "n_drugs": 13,
+      "median_lineage": 0.30962272095108734,
+      "median_enet": 0.24703574803646342,
+      "median_ridge": 0.2791652450763419,
+      "median_ridge_minus_lineage": 0.0021384792564659583,
+      "median_enet_minus_lineage": -0.0017274292521657353
+    },
+    {
+      "target_pathway": "Cell cycle",
+      "n_drugs": 12,
+      "median_lineage": 0.3913395615302097,
+      "median_enet": 0.3633250618393271,
+      "median_ridge": 0.2726886370644618,
+      "median_ridge_minus_lineage": -0.10565156651279722,
+      "median_enet_minus_lineage": -0.07377437739754372
+    },
+    {
+      "target_pathway": "Genome integrity",
+      "n_drugs": 12,
+      "median_lineage": 0.2561455630629443,
+      "median_enet": 0.11842923380398879,
+      "median_ridge": 0.2077193524505453,
+      "median_ridge_minus_lineage": -0.027023581794075754,
+      "median_enet_minus_lineage": -0.0763353118666714
+    },
+    {
+      "target_pathway": "RTK signaling",
+      "n_drugs": 11,
+      "median_lineage": 0.1734870327813119,
+      "median_enet": 0.03530434782608695,
+      "median_ridge": 0.11978920857965017,
+      "median_ridge_minus_lineage": -0.0565864171077735,
+      "median_enet_minus_lineage": -0.13080583960984918
+    },
+    {
+      "target_pathway": "Chromatin histone acetylation",
+      "n_drugs": 10,
+      "median_lineage": 0.2604705861606764,
+      "median_enet": 0.03880187402854213,
+      "median_ridge": 0.1796908939909907,
+      "median_ridge_minus_lineage": -0.078134012643886,
+      "median_enet_minus_lineage": -0.16719857652671705
+    },
+    {
+      "target_pathway": "Chromatin histone methylation",
+      "n_drugs": 10,
+      "median_lineage": 0.21394079498747087,
+      "median_enet": 0.04531979352885202,
+      "median_ridge": 0.10577146815147871,
+      "median_ridge_minus_lineage": -0.12527251549152518,
+      "median_enet_minus_lineage": -0.16875289678239994
+    }
+  ],
+  "n_bootstrap": 1000,
+  "bootstrap_seed": 42,
+  "bootstrap_note": "Per drug, cell lines resampled with replacement. Both arms scored on that shared resample, then differenced. EN and ridge lifts use the same cell draws (seed + drug_id)."
+}

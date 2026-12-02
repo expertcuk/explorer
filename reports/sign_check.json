@@ -1,0 +1,20 @@
+{
+  "drug_names_matched": [
+    "Dabrafenib",
+    "PLX-4720"
+  ],
+  "n_vemurafenib_rows": 1363,
+  "n_cell_lines": 687,
+  "n_braf_mutant": 56,
+  "n_braf_wt": 631,
+  "mean_auc_braf_mutant": 0.7576118482142856,
+  "mean_auc_braf_wt": 0.9537640039619651,
+  "delta_mean_auc_mut_minus_wt": -0.19615215574767952,
+  "ttest_stat": -7.816828442991732,
+  "ttest_pvalue_less": 8.118765471551045e-11,
+  "mannwhitney_stat": 2379.0,
+  "mannwhitney_pvalue_less": 3.259753490969644e-27,
+  "alpha": 0.05,
+  "passed": true,
+  "assertion": "Among cell lines screened against vemurafenib, BRAF-mutant lines have significantly LOWER mean AUC than BRAF wild-type lines."
+}

@@ -1,0 +1,661 @@
+{
+  "n": 72,
+  "spearman": 0.38115604153170196,
+  "quadrants": {
+    "gdsc_pos_ctrp_pos": 65,
+    "gdsc_pos_ctrp_neg": 3,
+    "gdsc_neg_ctrp_neg": 0,
+    "gdsc_neg_ctrp_pos": 4,
+    "on_axis": 0
+  },
+  "points": [
+    {
+      "gdsc_drug_id": 1007,
+      "gdsc_name": "Docetaxel",
+      "ctrp_drugid": "Docetaxel",
+      "ctrp_name": "docetaxel",
+      "inchikey": "ZDZOTLJHXYCWBA-VCVYQWHSSA-N",
+      "lift_gdsc2": 0.18499978924200622,
+      "lift_ctrp": 0.08434799964083112
+    },
+    {
+      "gdsc_drug_id": 1008,
+      "gdsc_name": "Methotrexate",
+      "ctrp_drugid": "Methotrexate",
+      "ctrp_name": "methotrexate",
+      "inchikey": "FBOZXECLQNJBKD-ZDUSSCGKSA-N",
+      "lift_gdsc2": 0.10540056203712614,
+      "lift_ctrp": 0.105846731890813
+    },
+    {
+      "gdsc_drug_id": 1009,
+      "gdsc_name": "Tretinoin",
+      "ctrp_drugid": "Tretinoin",
+      "ctrp_name": "tretinoin",
+      "inchikey": "SHGAZHPCJJPHSC-YCNIQYBTSA-N",
+      "lift_gdsc2": -0.0015602012187364983,
+      "lift_ctrp": 0.007402824676642772
+    },
+    {
+      "gdsc_drug_id": 1010,
+      "gdsc_name": "Gefitinib",
+      "ctrp_drugid": "Gefitinib",
+      "ctrp_name": "gefitinib",
+      "inchikey": "XGALLCVXEZPNRQ-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.08563836467397512,
+      "lift_ctrp": 0.16880866824142599
+    },
+    {
+      "gdsc_drug_id": 1011,
+      "gdsc_name": "Navitoclax",
+      "ctrp_drugid": "Navitoclax",
+      "ctrp_name": "navitoclax",
+      "inchikey": "JLYAXFNOILIKPP-KXQOOQHDSA-N",
+      "lift_gdsc2": 0.15252997920136502,
+      "lift_ctrp": 0.07037708305809404
+    },
+    {
+      "gdsc_drug_id": 1012,
+      "gdsc_name": "Vorinostat",
+      "ctrp_drugid": "Vorinostat",
+      "ctrp_name": "vorinostat",
+      "inchikey": "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.15338861066996046,
+      "lift_ctrp": 0.1152053107524117
+    },
+    {
+      "gdsc_drug_id": 1013,
+      "gdsc_name": "Nilotinib",
+      "ctrp_drugid": "Nilotinib",
+      "ctrp_name": "nilotinib",
+      "inchikey": "HHZIURLSWUIHRB-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.032671704800556145,
+      "lift_ctrp": 0.00792715456535062
+    },
+    {
+      "gdsc_drug_id": 1016,
+      "gdsc_name": "Temsirolimus",
+      "ctrp_drugid": "Temsirolimus",
+      "ctrp_name": "temsirolimus",
+      "inchikey": "CBPNZQVSJQDFBE-FUXHJELOSA-N",
+      "lift_gdsc2": 0.0823129468132589,
+      "lift_ctrp": 0.07033206613477577
+    },
+    {
+      "gdsc_drug_id": 1017,
+      "gdsc_name": "Olaparib",
+      "ctrp_drugid": "Olaparib",
+      "ctrp_name": "olaparib",
+      "inchikey": "FDLYAMZZIXQODN-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.05315564402929418,
+      "lift_ctrp": 0.035317532143494756
+    },
+    {
+      "gdsc_drug_id": 1019,
+      "gdsc_name": "Bosutinib",
+      "ctrp_drugid": "Bosutinib",
+      "ctrp_name": "bosutinib",
+      "inchikey": "UBPYILGKFZZVDX-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.059881770997499306,
+      "lift_ctrp": 0.06450631671884233
+    },
+    {
+      "gdsc_drug_id": 1021,
+      "gdsc_name": "Axitinib",
+      "ctrp_drugid": "Axitinib",
+      "ctrp_name": "axitinib",
+      "inchikey": "RITAVMQDGBJQJZ-FMIVXFBMSA-N",
+      "lift_gdsc2": 0.10757941727778286,
+      "lift_ctrp": 0.15462824566475553
+    },
+    {
+      "gdsc_drug_id": 1022,
+      "gdsc_name": "AZD7762",
+      "ctrp_drugid": "AZD7762",
+      "ctrp_name": "AZD7762",
+      "inchikey": "IAYGCINLNONXHY-LBPRGKRZSA-N",
+      "lift_gdsc2": 0.048265012756116,
+      "lift_ctrp": 0.07816752281681122
+    },
+    {
+      "gdsc_drug_id": 1026,
+      "gdsc_name": "Tanespimycin",
+      "ctrp_drugid": "Tanespimycin",
+      "ctrp_name": "tanespimycin",
+      "inchikey": "AYUNIORJHRXIBJ-TXHRRWQRSA-N",
+      "lift_gdsc2": 0.19548981786068925,
+      "lift_ctrp": 0.1606989938185588
+    },
+    {
+      "gdsc_drug_id": 1030,
+      "gdsc_name": "KU-55933",
+      "ctrp_drugid": "KU-55933",
+      "ctrp_name": "KU-55933",
+      "inchikey": "XRKYMMUGXMWDAO-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.11851032812806979,
+      "lift_ctrp": 0.005053821983190321
+    },
+    {
+      "gdsc_drug_id": 1032,
+      "gdsc_name": "Afatinib",
+      "ctrp_drugid": "Afatinib",
+      "ctrp_name": "afatinib",
+      "inchikey": "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+      "lift_gdsc2": 0.13580913755429747,
+      "lift_ctrp": 0.13927958140134072
+    },
+    {
+      "gdsc_drug_id": 1034,
+      "gdsc_name": "Staurosporine",
+      "ctrp_drugid": "Staurosporine",
+      "ctrp_name": "staurosporine",
+      "inchikey": "HKSZLNNOFSGOKW-FYTWVXJKSA-N",
+      "lift_gdsc2": 0.19367930807189637,
+      "lift_ctrp": 0.08293362847504657
+    },
+    {
+      "gdsc_drug_id": 1036,
+      "gdsc_name": "PLX-4720",
+      "ctrp_drugid": "PLX4720",
+      "ctrp_name": "PLX-4720",
+      "inchikey": "YZDJQTHVDDOVHR-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.021964969444351695,
+      "lift_ctrp": 0.1208230277556867
+    },
+    {
+      "gdsc_drug_id": 1042,
+      "gdsc_name": "Doramapimod",
+      "ctrp_drugid": "Doramapimod",
+      "ctrp_name": "BIRB-796",
+      "inchikey": "MVCOAUNKQVWQHZ-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.02120463007830592,
+      "lift_ctrp": -0.0011947247554925378
+    },
+    {
+      "gdsc_drug_id": 1051,
+      "gdsc_name": "Alisertib",
+      "ctrp_drugid": "Alisertib",
+      "ctrp_name": "alisertib",
+      "inchikey": "ZLHFILGSQDJULK-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.06068885984728123,
+      "lift_ctrp": 0.08109601317157467
+    },
+    {
+      "gdsc_drug_id": 1057,
+      "gdsc_name": "Dactolisib",
+      "ctrp_drugid": "Dactolisib",
+      "ctrp_name": "NVP-BEZ235",
+      "inchikey": "JOGKUKXHTYWRGZ-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.18122183991716756,
+      "lift_ctrp": 0.03773148198899923
+    },
+    {
+      "gdsc_drug_id": 1058,
+      "gdsc_name": "Pictilisib",
+      "ctrp_drugid": "Pictilisib",
+      "ctrp_name": "GDC-0941",
+      "inchikey": "LHNIIDJUOCFXAP-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.13044496214503784,
+      "lift_ctrp": 0.09508132139074937
+    },
+    {
+      "gdsc_drug_id": 1059,
+      "gdsc_name": "AZD8055",
+      "ctrp_drugid": "AZD8055",
+      "ctrp_name": "AZD8055",
+      "inchikey": "KVLFRAWTRWDEDF-IRXDYDNUSA-N",
+      "lift_gdsc2": 0.18671171420600996,
+      "lift_ctrp": 0.05197161163104025
+    },
+    {
+      "gdsc_drug_id": 1062,
+      "gdsc_name": "Selumetinib",
+      "ctrp_drugid": "Selumetinib",
+      "ctrp_name": "selumetinib",
+      "inchikey": "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.10084909274250192,
+      "lift_ctrp": 0.2037596966995604
+    },
+    {
+      "gdsc_drug_id": 1073,
+      "gdsc_name": "5-Fluorouracil",
+      "ctrp_drugid": "5-Fluorouracil",
+      "ctrp_name": "fluorouracil",
+      "inchikey": "GHASVSINZRGABV-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.1431006019546024,
+      "lift_ctrp": 0.08697006362665766
+    },
+    {
+      "gdsc_drug_id": 1079,
+      "gdsc_name": "Dasatinib",
+      "ctrp_drugid": "Dasatinib",
+      "ctrp_name": "dasatinib",
+      "inchikey": "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.24152625915289644,
+      "lift_ctrp": 0.2921804712753991
+    },
+    {
+      "gdsc_drug_id": 1080,
+      "gdsc_name": "Paclitaxel",
+      "ctrp_drugid": "Paclitaxel",
+      "ctrp_name": "paclitaxel",
+      "inchikey": "RCINICONZNJXQF-MZXODVADSA-N",
+      "lift_gdsc2": 0.062087869703240955,
+      "lift_ctrp": 0.13880435848580236
+    },
+    {
+      "gdsc_drug_id": 1084,
+      "gdsc_name": "Rapamycin",
+      "ctrp_drugid": "Sirolimus",
+      "ctrp_name": "sirolimus",
+      "inchikey": "QFJCIRLUMZQUOT-HPLJOQBZSA-N",
+      "lift_gdsc2": 0.07449744393869806,
+      "lift_ctrp": 0.008474682259843047
+    },
+    {
+      "gdsc_drug_id": 1085,
+      "gdsc_name": "Sorafenib",
+      "ctrp_drugid": "Sorafenib",
+      "ctrp_name": "sorafenib",
+      "inchikey": "MLDQJTXFUGDVEO-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.21665315171318955,
+      "lift_ctrp": 0.07226366675728602
+    },
+    {
+      "gdsc_drug_id": 1086,
+      "gdsc_name": "BI-2536",
+      "ctrp_drugid": "BI-2536",
+      "ctrp_name": "BI-2536",
+      "inchikey": "XQVVPGYIWAGRNI-JOCHJYFZSA-N",
+      "lift_gdsc2": 0.2214893189478228,
+      "lift_ctrp": 0.14796024693050341
+    },
+    {
+      "gdsc_drug_id": 1131,
+      "gdsc_name": "PRIMA-1MET",
+      "ctrp_drugid": "PRIMA-1-Met",
+      "ctrp_name": "PRIMA-1-Met",
+      "inchikey": "BGBNULCRKBVAKL-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.02820774139173504,
+      "lift_ctrp": 0.008831624727290932
+    },
+    {
+      "gdsc_drug_id": 1133,
+      "gdsc_name": "Serdemetan",
+      "ctrp_drugid": "Serdemetan",
+      "ctrp_name": "serdemetan",
+      "inchikey": "CEGSUKYESLWKJP-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.018092813706907712,
+      "lift_ctrp": 0.06423358822501674
+    },
+    {
+      "gdsc_drug_id": 1149,
+      "gdsc_name": "TW 37",
+      "ctrp_drugid": "TW 37",
+      "ctrp_name": "TW-37",
+      "inchikey": "PQAPVTKIEGUPRN-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.10254095995239776,
+      "lift_ctrp": 0.08659949307655146
+    },
+    {
+      "gdsc_drug_id": 1179,
+      "gdsc_name": "MK-1775",
+      "ctrp_drugid": "Adavosertib",
+      "ctrp_name": "MK-1775",
+      "inchikey": "BKWJAKQVGHWELA-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.13281648022829162,
+      "lift_ctrp": 0.04443347389699115
+    },
+    {
+      "gdsc_drug_id": 1180,
+      "gdsc_name": "Dinaciclib",
+      "ctrp_drugid": "Dinaciclib",
+      "ctrp_name": "dinaciclib",
+      "inchikey": "PIMQWRZWLQKKBJ-SFHVURJKSA-N",
+      "lift_gdsc2": 0.18764433004749775,
+      "lift_ctrp": 0.2547845317555789
+    },
+    {
+      "gdsc_drug_id": 1191,
+      "gdsc_name": "Bortezomib",
+      "ctrp_drugid": "Bortezomib",
+      "ctrp_name": "bortezomib",
+      "inchikey": "GXJABQQUPOEUTA-RDJZCZTQSA-N",
+      "lift_gdsc2": -0.006904296910258789,
+      "lift_ctrp": 0.05256462693817465
+    },
+    {
+      "gdsc_drug_id": 1239,
+      "gdsc_name": "YK-4-279",
+      "ctrp_drugid": "YK 4-279",
+      "ctrp_name": "YK 4-279",
+      "inchikey": "HLXSCTYHLQHQDJ-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.16890713621372366,
+      "lift_ctrp": 0.10094680908298836
+    },
+    {
+      "gdsc_drug_id": 1243,
+      "gdsc_name": "Piperlongumine",
+      "ctrp_drugid": "Piperlongumine",
+      "ctrp_name": "piperlongumine",
+      "inchikey": "VABYUUZNAVQNPG-BQYQJAHWSA-N",
+      "lift_gdsc2": 0.024488901501451943,
+      "lift_ctrp": 0.10388851848558389
+    },
+    {
+      "gdsc_drug_id": 1248,
+      "gdsc_name": "Daporinad",
+      "ctrp_drugid": "Daporinad",
+      "ctrp_name": "daporinad",
+      "inchikey": "KPBNHDGDUADAGP-VAWYXSNFSA-N",
+      "lift_gdsc2": 0.14316206350879151,
+      "lift_ctrp": 0.16192493426720095
+    },
+    {
+      "gdsc_drug_id": 1372,
+      "gdsc_name": "Trametinib",
+      "ctrp_drugid": "Trametinib",
+      "ctrp_name": "trametinib",
+      "inchikey": "LIRYPHYGHXZJBZ-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.16802928308357595,
+      "lift_ctrp": 0.16831181794409933
+    },
+    {
+      "gdsc_drug_id": 1373,
+      "gdsc_name": "Dabrafenib",
+      "ctrp_drugid": "Dabrafenib",
+      "ctrp_name": "dabrafenib",
+      "inchikey": "BFSMGDJOXZAERB-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.05245795910802997,
+      "lift_ctrp": 0.11061002301075518
+    },
+    {
+      "gdsc_drug_id": 1494,
+      "gdsc_name": "SN-38",
+      "ctrp_drugid": "SN-38",
+      "ctrp_name": "SN-38",
+      "inchikey": "FJHBVJOVLFPMQE-QFIPXVFZSA-N",
+      "lift_gdsc2": 0.05538348553727557,
+      "lift_ctrp": 0.2392270781207802
+    },
+    {
+      "gdsc_drug_id": 1507,
+      "gdsc_name": "Ruxolitinib",
+      "ctrp_drugid": "Ruxolitinib",
+      "ctrp_name": "ruxolitinib",
+      "inchikey": "HFNKQEVNSGCOJV-OAHLLOKOSA-N",
+      "lift_gdsc2": 0.1428648959784703,
+      "lift_ctrp": 0.006696644747355096
+    },
+    {
+      "gdsc_drug_id": 1510,
+      "gdsc_name": "Linsitinib",
+      "ctrp_drugid": "Linsitinib",
+      "ctrp_name": "linsitinib",
+      "inchikey": "PKCDDUHJAFVJJB-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.07125821338401783,
+      "lift_ctrp": 0.09317203928117451
+    },
+    {
+      "gdsc_drug_id": 1558,
+      "gdsc_name": "Lapatinib",
+      "ctrp_drugid": "Lapatinib",
+      "ctrp_name": "lapatinib",
+      "inchikey": "BCFGMOOMADDAQU-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.09245834456287666,
+      "lift_ctrp": 0.14902477978242784
+    },
+    {
+      "gdsc_drug_id": 1560,
+      "gdsc_name": "Alpelisib",
+      "ctrp_drugid": "Alpelisib",
+      "ctrp_name": "BYL-719",
+      "inchikey": "STUWGJZDJHPWGZ-LBPRGKRZSA-N",
+      "lift_gdsc2": 0.053447907303187076,
+      "lift_ctrp": 0.03818522784520029
+    },
+    {
+      "gdsc_drug_id": 1593,
+      "gdsc_name": "Entinostat",
+      "ctrp_drugid": "Entinostat",
+      "ctrp_name": "entinostat",
+      "inchikey": "INVTYAOGFAGBOE-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.11291014167334446,
+      "lift_ctrp": 0.09569169992405091
+    },
+    {
+      "gdsc_drug_id": 1594,
+      "gdsc_name": "OSI-027",
+      "ctrp_drugid": "Osi-027",
+      "ctrp_name": "OSI-027",
+      "inchikey": "JROFGZPOBKIAEW-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.026195259270094362,
+      "lift_ctrp": 0.023077488482993236
+    },
+    {
+      "gdsc_drug_id": 1621,
+      "gdsc_name": "PCI-34051",
+      "ctrp_drugid": "BRD-K88742110",
+      "ctrp_name": "BRD-K88742110",
+      "inchikey": "AJRGHIGYPXNABY-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.02814493087105141,
+      "lift_ctrp": -0.008097175399276485
+    },
+    {
+      "gdsc_drug_id": 1624,
+      "gdsc_name": "I-BET-762",
+      "ctrp_drugid": "Molibresib",
+      "ctrp_name": "GSK525762A",
+      "inchikey": "AAAQFGUYHFJNHI-SFHVURJKSA-N",
+      "lift_gdsc2": 0.007483644898497621,
+      "lift_ctrp": 0.08267260152073219
+    },
+    {
+      "gdsc_drug_id": 1736,
+      "gdsc_name": "Selumetinib",
+      "ctrp_drugid": "Selumetinib",
+      "ctrp_name": "selumetinib",
+      "inchikey": "CYOHGALHFOKKQC-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.11363552660921611,
+      "lift_ctrp": 0.2037596966995604
+    },
+    {
+      "gdsc_drug_id": 1786,
+      "gdsc_name": "AZD4547",
+      "ctrp_drugid": "Azd4547",
+      "ctrp_name": "AZD4547",
+      "inchikey": "VRQMAABPASPXMW-HDICACEKSA-N",
+      "lift_gdsc2": -0.028231917563546663,
+      "lift_ctrp": 0.11214121073096855
+    },
+    {
+      "gdsc_drug_id": 1799,
+      "gdsc_name": "Ibrutinib",
+      "ctrp_drugid": "Ibrutinib",
+      "ctrp_name": "ibrutinib",
+      "inchikey": "XYFPWWZEPKGCCK-GOSISDBHSA-N",
+      "lift_gdsc2": 0.14257495520563596,
+      "lift_ctrp": 0.06115277355096854
+    },
+    {
+      "gdsc_drug_id": 1809,
+      "gdsc_name": "Teniposide",
+      "ctrp_drugid": "Teniposide",
+      "ctrp_name": "teniposide",
+      "inchikey": "NRUKOCRGYNPUPR-QBPJDGROSA-N",
+      "lift_gdsc2": 0.155753174688823,
+      "lift_ctrp": 0.08856693881766226
+    },
+    {
+      "gdsc_drug_id": 1815,
+      "gdsc_name": "Dacarbazine",
+      "ctrp_drugid": "DTIC-Dome",
+      "ctrp_name": "dacarbazine",
+      "inchikey": "FDKXTQMXEQVLRF-ZHACJKMWSA-N",
+      "lift_gdsc2": 0.00588361643238744,
+      "lift_ctrp": 0.006252383512521553
+    },
+    {
+      "gdsc_drug_id": 1816,
+      "gdsc_name": "Fulvestrant",
+      "ctrp_drugid": "Fulvestrant",
+      "ctrp_name": "fulvestrant",
+      "inchikey": "VWUXBMIQPBEWFH-WCCTWKNTSA-N",
+      "lift_gdsc2": 0.12436041713241014,
+      "lift_ctrp": 0.026922858010058975
+    },
+    {
+      "gdsc_drug_id": 1819,
+      "gdsc_name": "Docetaxel",
+      "ctrp_drugid": "Docetaxel",
+      "ctrp_name": "docetaxel",
+      "inchikey": "ZDZOTLJHXYCWBA-VCVYQWHSSA-N",
+      "lift_gdsc2": 0.1638619397745144,
+      "lift_ctrp": 0.08434799964083112
+    },
+    {
+      "gdsc_drug_id": 1862,
+      "gdsc_name": "MG-132",
+      "ctrp_drugid": "Z-Leu-leu-leu-al",
+      "ctrp_name": "MG-132",
+      "inchikey": "TZYWCYJVHRLUCT-VABKMULXSA-N",
+      "lift_gdsc2": 0.09026589529549134,
+      "lift_ctrp": 0.10365415576217085
+    },
+    {
+      "gdsc_drug_id": 1909,
+      "gdsc_name": "Venetoclax",
+      "ctrp_drugid": "Venetoclax",
+      "ctrp_name": "ABT-199",
+      "inchikey": "LQBVNQSMGBZMKD-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.0016232185078926542,
+      "lift_ctrp": 0.030920300574868997
+    },
+    {
+      "gdsc_drug_id": 1910,
+      "gdsc_name": "ABT737",
+      "ctrp_drugid": "Abt-737",
+      "ctrp_name": "ABT-737",
+      "inchikey": "HPLNQCPCUACXLM-PGUFJCEWSA-N",
+      "lift_gdsc2": 0.1326638621713645,
+      "lift_ctrp": 0.06465026478443703
+    },
+    {
+      "gdsc_drug_id": 1922,
+      "gdsc_name": "Cediranib",
+      "ctrp_drugid": "Cediranib",
+      "ctrp_name": "cediranib",
+      "inchikey": "XXJWYDDUDKYVKI-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.0009027176104981077,
+      "lift_ctrp": 0.1369666572234684
+    },
+    {
+      "gdsc_drug_id": 1930,
+      "gdsc_name": "Telomerase Inhibitor IX",
+      "ctrp_drugid": "Telomerase Inhibitor IX",
+      "ctrp_name": "MST-312",
+      "inchikey": "MIQUEZGHEJGPJB-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.264576739216311,
+      "lift_ctrp": 0.09352232448296166
+    },
+    {
+      "gdsc_drug_id": 1932,
+      "gdsc_name": "NVP-ADW742",
+      "ctrp_drugid": "NVP-ADW742",
+      "ctrp_name": "NVP-ADW742",
+      "inchikey": "LSFLAQVDISHMNB-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.0455423355413922,
+      "lift_ctrp": 0.03307837018229487
+    },
+    {
+      "gdsc_drug_id": 1941,
+      "gdsc_name": "Sepantronium bromide",
+      "ctrp_drugid": "Sepantronium bromide",
+      "ctrp_name": "YM-155",
+      "inchikey": "QBIYUDDJPRGKNJ-UHFFFAOYSA-M",
+      "lift_gdsc2": 0.18954006413788238,
+      "lift_ctrp": 0.16072208287192635
+    },
+    {
+      "gdsc_drug_id": 1996,
+      "gdsc_name": "MIM1",
+      "ctrp_drugid": "BRD-K35604418",
+      "ctrp_name": "BRD-K35604418",
+      "inchikey": "RGGFUBMUOVFZEF-CQPAABLISA-N",
+      "lift_gdsc2": 0.028307253002304356,
+      "lift_ctrp": 0.056636424921802375
+    },
+    {
+      "gdsc_drug_id": 2038,
+      "gdsc_name": "UNC0638",
+      "ctrp_drugid": "UNC0638",
+      "ctrp_name": "UNC0638",
+      "inchikey": "QOECJCJVIMVJGX-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.0054606634453730485,
+      "lift_ctrp": 0.03841219289225761
+    },
+    {
+      "gdsc_drug_id": 2039,
+      "gdsc_name": "AGK2",
+      "ctrp_drugid": "AGK-2",
+      "ctrp_name": "AGK-2",
+      "inchikey": "SVENPFFEMUOOGK-SDNWHVSQSA-N",
+      "lift_gdsc2": -0.011130734311191853,
+      "lift_ctrp": 0.002984010792805969
+    },
+    {
+      "gdsc_drug_id": 2040,
+      "gdsc_name": "Foretinib",
+      "ctrp_drugid": "Foretinib",
+      "ctrp_name": "foretinib",
+      "inchikey": "CXQHYVUVSFXTMY-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.022737720478732126,
+      "lift_ctrp": 0.016629458169280076
+    },
+    {
+      "gdsc_drug_id": 2043,
+      "gdsc_name": "BIBR-1532",
+      "ctrp_drugid": "BIBR-1532",
+      "ctrp_name": "BIBR-1532",
+      "inchikey": "PGFQXGLPJUCTOI-WYMLVPIESA-N",
+      "lift_gdsc2": 0.02141774236663238,
+      "lift_ctrp": 0.020450110478319683
+    },
+    {
+      "gdsc_drug_id": 2156,
+      "gdsc_name": "5-azacytidine",
+      "ctrp_drugid": "Azacitidine",
+      "ctrp_name": "azacitidine",
+      "inchikey": "NMUSYJAQQFHJEW-KVTDHHQDSA-N",
+      "lift_gdsc2": 0.18494767090935083,
+      "lift_ctrp": -0.021121339955229856
+    },
+    {
+      "gdsc_drug_id": 2169,
+      "gdsc_name": "AZD6482",
+      "ctrp_drugid": "AZD6482",
+      "ctrp_name": "AZD6482",
+      "inchikey": "IRTDIKMSKMREGO-OAHLLOKOSA-N",
+      "lift_gdsc2": 0.04595380025673565,
+      "lift_ctrp": 0.20521445750771536
+    },
+    {
+      "gdsc_drug_id": 2171,
+      "gdsc_name": "BMS-754807",
+      "ctrp_drugid": "Bms-754807",
+      "ctrp_name": "BMS-754807",
+      "inchikey": "LQVXSNNAFNGRAH-QHCPKHFHSA-N",
+      "lift_gdsc2": 0.01568198069116955,
+      "lift_ctrp": 0.013480420294691708
+    },
+    {
+      "gdsc_drug_id": 2175,
+      "gdsc_name": "CHIR-99021",
+      "ctrp_drugid": "Chir-99021",
+      "ctrp_name": "CHIR-99021",
+      "inchikey": "AQGNHMOJWBZFQQ-UHFFFAOYSA-N",
+      "lift_gdsc2": 0.08469604334957759,
+      "lift_ctrp": 0.08208490244002964
+    }
+  ]
+}

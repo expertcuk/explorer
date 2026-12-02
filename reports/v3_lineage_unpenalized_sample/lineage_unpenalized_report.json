@@ -1,0 +1,118 @@
+{
+  "run_id": "v3_lineage_unpenalized_sample",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v3_lineage_unpenalized_sample",
+  "started_utc": "2026-08-18T00:10:36.813760+00:00",
+  "finished_utc": "2026-08-18T00:14:40.342992+00:00",
+  "wall_seconds": {
+    "two_stage_fit": 243.529232,
+    "bootstrap": 6.390678
+  },
+  "seed": 42,
+  "n_drugs": 30,
+  "n_fits": 150,
+  "n_skip": 0,
+  "drug_ids": [
+    1026,
+    1030,
+    1032,
+    1047,
+    1069,
+    1073,
+    1529,
+    1578,
+    1580,
+    1613,
+    1615,
+    1632,
+    1634,
+    1706,
+    1738,
+    1810,
+    1826,
+    1828,
+    1839,
+    1844,
+    1845,
+    1855,
+    1912,
+    1918,
+    1925,
+    1936,
+    1941,
+    2107,
+    2109,
+    2362
+  ],
+  "fold_transforms_unchanged": true,
+  "read_not_refit": {
+    "lineage_only": "C:\\cellpanel\\results\\runs\\v3_lineage_baseline\\lineage_only_oof.parquet",
+    "ridge_expression": "C:\\cellpanel\\results\\runs\\v2_full\\ridge_oof.parquet"
+  },
+  "stage1_vs_v3_lineage_max_abs": 0.0,
+  "lineage_only": {
+    "name": "lineage_only",
+    "n": 30,
+    "median": 0.23934309255171826,
+    "q10": 0.08139330652046334,
+    "q25": 0.16383665780314793,
+    "q75": 0.3233541890081782,
+    "q90": 0.3582370490888961,
+    "mean": 0.23196546797029977,
+    "share_spearman_ge": {
+      "0.2": 0.6,
+      "0.3": 0.3
+    }
+  },
+  "ridge_expression": {
+    "name": "ridge_expression",
+    "n": 30,
+    "median": 0.19412803299615783,
+    "q10": 0.0776613037630608,
+    "q25": 0.1045207126839952,
+    "q75": 0.2513716029841348,
+    "q90": 0.37402114300017353,
+    "mean": 0.19401344604853502,
+    "share_spearman_ge": {
+      "0.2": 0.5,
+      "0.3": 0.13333333333333333
+    }
+  },
+  "two_stage": {
+    "name": "two_stage",
+    "n": 30,
+    "median": 0.32041299936943557,
+    "q10": 0.15595414495512389,
+    "q25": 0.2513416746125016,
+    "q75": 0.40868317755853256,
+    "q90": 0.4690122512632514,
+    "mean": 0.32713316952397525,
+    "share_spearman_ge": {
+      "0.2": 0.8,
+      "0.3": 0.5666666666666667
+    }
+  },
+  "lift_two_stage_minus_lineage": {
+    "n_drugs": 30,
+    "min": -0.027126587220342946,
+    "q10": -0.004259641317642048,
+    "q25": 0.02279561580065116,
+    "median": 0.09655347891764739,
+    "q75": 0.14127773585452616,
+    "q90": 0.19651850030058995,
+    "max": 0.271957367887945,
+    "n_positive": 26,
+    "n_negative": 4,
+    "n_tie": 0,
+    "bootstrap": {
+      "n_drugs": 30,
+      "share_ci_entirely_positive": 0.6666666666666666,
+      "share_ci_entirely_negative": 0.03333333333333333,
+      "share_ci_crosses_zero": 0.3,
+      "median_ci_lo": 0.03480023136208324,
+      "median_ci_hi": 0.15625421563220204
+    }
+  },
+  "n_bootstrap": 1000,
+  "bootstrap_seed": 42,
+  "bootstrap_note": "Per drug, cells resampled with replacement. Fold-averaged Spearman via Pearson on ranks precomputed per (drug, fold). Same cell draws for both arms (seed + drug_id)."
+}

@@ -1,0 +1,125 @@
+{
+  "run_id": "v5_reproducibility",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v5_reproducibility",
+  "seed": 42,
+  "n_bootstrap": 1000,
+  "n_shared_min": 50,
+  "rho_min": 0.1,
+  "reference_ci_width_max": 0.4,
+  "acquisition": {
+    "path": "C:\\cellpanel\\data\\raw\\PSet_CTRPv2.rds",
+    "sha256": "95c74304c08912f69d5e35e2863c1fe248cd0cbd21ade282a5e4e45200ee442e",
+    "bytes": 40707609,
+    "status": "ok",
+    "source": "PharmacoGx CTRPv2 PSet (Zenodo 7826870); original Broad CTD^2 release"
+  },
+  "naming_note": "reproducibility_adjusted_reference = sqrt(rho). This is not a ceiling. sqrt(rho) rests on a Pearson attenuation argument assuming equal reliability and independent errors across studies. Shared systematic bias inflates rho, genuine protocol differences deflate it, and they do not cancel.",
+  "inchikey": {
+    "gdsc": {
+      "n_input": 295,
+      "n_from_column": 0,
+      "n_from_smiles": 0,
+      "n_from_pubchem_name": 239,
+      "n_unresolved": 56
+    },
+    "ctrp": {
+      "n_input": 544,
+      "n_from_column": 217,
+      "n_from_smiles": 274,
+      "n_from_pubchem_name": 0,
+      "n_unresolved": 53
+    },
+    "n_excluded_unresolved": 109,
+    "n_compounds_in_both": 79
+  },
+  "cells": {
+    "n_ctrp_cells": 887,
+    "n_ctrp_cells_mapped_to_depmap": 845
+  },
+  "sign_convention": {
+    "drug_names_matched": [
+      "Dabrafenib",
+      "PLX4720",
+      "Vemurafenib"
+    ],
+    "n_vemurafenib_rows": 1947,
+    "n_cell_lines": 818,
+    "n_braf_mutant": 69,
+    "n_braf_wt": 749,
+    "mean_auc_braf_mutant": 12.47143623188406,
+    "mean_auc_braf_wt": 14.66780774365821,
+    "delta_mean_auc_mut_minus_wt": -2.196371511774151,
+    "ttest_stat": -9.255433648548962,
+    "ttest_pvalue_less": 4.1214191122334395e-14,
+    "mannwhitney_stat": 6943.5,
+    "mannwhitney_pvalue_less": 4.0845471140724376e-24,
+    "alpha": 0.05,
+    "passed": true,
+    "assertion": "Among cell lines screened against vemurafenib, BRAF-mutant lines have significantly LOWER mean AUC than BRAF wild-type lines.",
+    "ctrp_compounds_matched": [
+      "crizotinib:PLX-4032 (2:1 mol/mol)",
+      "dabrafenib",
+      "erlotinib:PLX-4032 (2:1 mol/mol)",
+      "navitoclax:PLX-4032 (1:1 mol/mol)",
+      "PLX-4720",
+      "salermide:PLX-4032 (12:1 mol/mol)",
+      "selumetinib:PLX-4032 (8:1 mol/mol)",
+      "PLX-4032"
+    ],
+    "ctrp_metric": "aac_published",
+    "aligned_by_sign_flip": false,
+    "auc_sign_flipped": false
+  },
+  "exclusions": {
+    "n_in_both": 79,
+    "n_excluded_inchikey_unresolved": 109,
+    "n_excluded_n_shared_lt_50": 1,
+    "n_excluded_rho_le_0.1": 9,
+    "n_excluded_ci_width_gt_0.4": 2,
+    "n_reference_available": 67
+  },
+  "raw_rho": {
+    "n": 78,
+    "median": 0.39940851820212725,
+    "q10": 0.08105220625135047,
+    "q25": 0.1975093944155904,
+    "q75": 0.5382585766321075,
+    "q90": 0.6305989986119638,
+    "mean": 0.3678925992202294,
+    "min": -0.1078819190351669,
+    "max": 0.7566828856217495
+  },
+  "reference": {
+    "n": 67,
+    "median": 0.6558398333842449,
+    "q10": 0.41975222310261867,
+    "q25": 0.5573482694117016,
+    "q75": 0.7383259424578619,
+    "q90": 0.801425758422477,
+    "mean": 0.6351905010223531,
+    "min": 0.31642895008505395,
+    "max": 0.8698752126723404
+  },
+  "adjusted_score": {
+    "n": 66,
+    "median": 0.6328607160938445,
+    "q10": 0.39014532444284733,
+    "q25": 0.5128069731112087,
+    "q75": 0.7147845929971004,
+    "q90": 0.7999202089951356,
+    "mean": 0.6156302406597282,
+    "min": 0.06807938275390299,
+    "max": 1.212699276614685
+  },
+  "gdsc2_within_study_replicates": {
+    "raw_n_rows": 242036,
+    "raw_n_cosmic_drug_with_gt1": 0,
+    "raw_n_cellname_drug_with_gt1": 0,
+    "cleaned_n_cell_drug_with_gt1": 0,
+    "within_study_replicate_correlation": null,
+    "note": "GDSC2 published fitted table has one curve per (cell, drug). No within-study technical replicates are available, so a within-study replicate correlation cannot be computed."
+  },
+  "prompt1_checksums_ok": true,
+  "started_utc": "2026-08-18T11:59:12.237343+00:00",
+  "finished_utc": "2026-08-18T12:09:42.513386+00:00"
+}

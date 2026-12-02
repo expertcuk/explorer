@@ -1,0 +1,855 @@
+{
+  "run_id": "v14_ctrp_penalty",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v14_ctrp_penalty",
+  "trained_on": "CTRP development folds; 483 included compounds",
+  "elastic_net_fitted": false,
+  "elastic_net_note": "Shared elastic net was not fit. It does not bear on the penalty-structure contrast and costs roughly as much as the four new arms combined.",
+  "efficiency": {
+    "single_pass_over_folds": true,
+    "shared_residualised_expression_and_lineage_design": true,
+    "joint_2p_svd_woodbury_schur": true,
+    "grid_refit_at_each_point": false
+  },
+  "seed": 42,
+  "n_bootstrap": 1000,
+  "n_drugs": 483,
+  "n_rows": 255678,
+  "n_fits_expected": 2415,
+  "n_fits": {
+    "expr_ridge": 2415,
+    "shared_std": 2415,
+    "joint_2p": 2415,
+    "joint_unpen": 2415
+  },
+  "wall_clock_seconds": {
+    "expr_ridge": 3300.2134834000026,
+    "shared_std": 3387.546518399962,
+    "joint_2p": 3735.7717948000063,
+    "joint_unpen": 849.0214021000138
+  },
+  "ctrp_fold_transforms_unchanged": true,
+  "prompt1_checksums_ok": true,
+  "prompt1_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/partition.parquet",
+        "ok": true,
+        "sha256": "2c0cf8db014868b119b22c8d8d12f977f9368ff3104f2105328303f610198f0a"
+      },
+      {
+        "path": "data/processed/response_long.parquet",
+        "ok": true,
+        "sha256": "a42a67ef453925b8b7ddedb3fa17cd95fbbc992f42cb2f12a5236a49609af636"
+      },
+      {
+        "path": "data/processed/expression_development.parquet",
+        "ok": true,
+        "sha256": "ef4f6e718283d6ae71943f3b8bc9d9d741e56d9538a10c4b4d62088a28821932"
+      },
+      {
+        "path": "data/processed/cell_crosswalk.parquet",
+        "ok": true,
+        "sha256": "812e1ddf06e9be3edfaff52d3b0137947c9e4af784d325c751b031bda08d8850"
+      },
+      {
+        "path": "data/processed/compound_map.parquet",
+        "ok": true,
+        "sha256": "6d414ede57cb2b1f39b8cec3995e2e7910cb7d9ff7600c26626878e0e88ecea2"
+      },
+      {
+        "path": "data/processed/collapse_map.json",
+        "ok": true,
+        "sha256": "ce42091e8995d58436ca6479307023be35a86c8e9c4165901920f96e2e716bbf"
+      },
+      {
+        "path": "results/inclusion.json",
+        "ok": true,
+        "sha256": "ea357953a613bf966ed8ef8b45ef5558f8d4bcb7bfe202fa976a007d0d094cbb"
+      }
+    ],
+    "config_keys_ok": true
+  },
+  "ctrp_checksums_ok": true,
+  "ctrp_checksums": {
+    "all_ok": true,
+    "files": [
+      {
+        "path": "data/processed/ctrp/partition.parquet",
+        "ok": true,
+        "sha256": "33076b656cc0ff808051662b826f012421f72d8b0cedbef84d2857ceb0f586ae"
+      },
+      {
+        "path": "data/processed/ctrp/response_long.parquet",
+        "ok": true,
+        "sha256": "cfe52d551dbbe201c7018d537eccf374633eaafa1f97691a7ff24fca4acfe4a8"
+      },
+      {
+        "path": "data/processed/ctrp/inclusion.json",
+        "ok": true,
+        "sha256": "655f140b2eaa4539f2b1ad40acfd3d987b113c6fc5961c6a1e8875cf382bda9a"
+      }
+    ]
+  },
+  "arms": {
+    "b0": {
+      "name": "b0",
+      "n": 483,
+      "median": 0.0,
+      "q10": 0.0,
+      "q25": 0.0,
+      "q75": 0.0,
+      "q90": 0.0,
+      "mean": 0.0,
+      "share_spearman_ge": {
+        "0.2": 0.0,
+        "0.3": 0.0
+      }
+    },
+    "b1": {
+      "name": "b1",
+      "n": 483,
+      "median": 0.0,
+      "q10": 0.0,
+      "q25": 0.0,
+      "q75": 0.0,
+      "q90": 0.0,
+      "mean": 0.0,
+      "share_spearman_ge": {
+        "0.2": 0.0,
+        "0.3": 0.0
+      }
+    },
+    "b3": {
+      "name": "b3",
+      "n": 483,
+      "median": 0.2588380170975929,
+      "q10": 0.008564635180953737,
+      "q25": 0.12951130447104664,
+      "q75": 0.36501625900346923,
+      "q90": 0.44459233072968046,
+      "mean": 0.24065057865142933,
+      "share_spearman_ge": {
+        "0.2": 0.639751552795031,
+        "0.3": 0.40165631469979296
+      }
+    },
+    "lineage_only": {
+      "name": "lineage_only",
+      "n": 483,
+      "median": 0.30860384773879074,
+      "q10": 0.07081231221781316,
+      "q25": 0.19002935753002942,
+      "q75": 0.4019069542351911,
+      "q90": 0.45493054421969326,
+      "mean": 0.2863669447283792,
+      "share_spearman_ge": {
+        "0.2": 0.7329192546583851,
+        "0.3": 0.5175983436853002
+      }
+    },
+    "two_stage_ridge": {
+      "name": "two_stage_ridge",
+      "n": 483,
+      "median": 0.3797131429949486,
+      "q10": 0.08456064598425474,
+      "q25": 0.23821583531580615,
+      "q75": 0.5004101692907901,
+      "q90": 0.5663921497458788,
+      "mean": 0.35452495388016375,
+      "share_spearman_ge": {
+        "0.2": 0.7950310559006211,
+        "0.3": 0.6583850931677019
+      }
+    },
+    "two_stage_en": {
+      "name": "two_stage_en",
+      "n": 483,
+      "median": 0.37035396157163136,
+      "q10": 0.0790778454901478,
+      "q25": 0.22750979140556934,
+      "q75": 0.499935969108141,
+      "q90": 0.5670437038029913,
+      "mean": 0.35205363352366603,
+      "share_spearman_ge": {
+        "0.2": 0.7929606625258799,
+        "0.3": 0.6521739130434783
+      }
+    },
+    "expression_ridge": {
+      "name": "expression_ridge",
+      "n": 483,
+      "median": 0.18987892749051952,
+      "q10": 0.02738850870578683,
+      "q25": 0.10010973439268396,
+      "q75": 0.2644192248453296,
+      "q90": 0.31389507350516427,
+      "mean": 0.17992042820335413,
+      "share_spearman_ge": {
+        "0.2": 0.46790890269151136,
+        "0.3": 0.14492753623188406
+      }
+    },
+    "shared_std": {
+      "name": "shared_std",
+      "n": 483,
+      "median": 0.22219812655743296,
+      "q10": 0.03422039898304783,
+      "q25": 0.1138154018985538,
+      "q75": 0.31124923412313826,
+      "q90": 0.38003234503570676,
+      "mean": 0.2135057727974059,
+      "share_spearman_ge": {
+        "0.2": 0.5548654244306418,
+        "0.3": 0.2836438923395445
+      }
+    },
+    "joint_2p": {
+      "name": "joint_2p",
+      "n": 483,
+      "median": 0.3798914856050397,
+      "q10": 0.09208231758538268,
+      "q25": 0.23609712131389402,
+      "q75": 0.4989912481025318,
+      "q90": 0.5681578784709316,
+      "mean": 0.35541976334020603,
+      "share_spearman_ge": {
+        "0.2": 0.7971014492753623,
+        "0.3": 0.660455486542443
+      }
+    },
+    "joint_unpen": {
+      "name": "joint_unpen",
+      "n": 483,
+      "median": 0.376664741924429,
+      "q10": 0.08838079577103725,
+      "q25": 0.23022419018025886,
+      "q75": 0.4964610197912508,
+      "q90": 0.5640734618498234,
+      "mean": 0.35445239855085253,
+      "share_spearman_ge": {
+        "0.2": 0.7971014492753623,
+        "0.3": 0.6438923395445134
+      }
+    }
+  },
+  "lift_over_lineage_only": {
+    "expression_ridge": {
+      "n_drugs": 483,
+      "min": -0.537350871396669,
+      "q10": -0.26026915442190585,
+      "q25": -0.19524358649787066,
+      "median": -0.11244020958909531,
+      "q75": -0.024877256051790114,
+      "q90": 0.059583864640026664,
+      "max": 0.25710176565702125,
+      "n_positive": 88,
+      "n_negative": 395,
+      "n_tie": 0,
+      "intervals": {
+        "cell_line": {
+          "point_median": -0.11244020958909531,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.11289564747110967,
+          "ci_lo": -0.12167337803713076,
+          "ci_hi": -0.10326045567707187,
+          "width": 0.018412922360058884,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": -0.11244020958909531,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.11244020958909531,
+          "ci_lo": -0.1271958236285447,
+          "ci_hi": -0.09754652045237427,
+          "width": 0.029649303176170427,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": -0.11244020958909531,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.11419412238486097,
+          "ci_lo": -0.15250711706657613,
+          "ci_hi": -0.0790806736669493,
+          "width": 0.07342644339962683,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 483000,
+            "n_slots_dropped_lt30": 0,
+            "share_slots_dropped": 0.0,
+            "n_unique_cells_lt30": 0,
+            "median_compounds_remaining_per_draw": 483.0,
+            "min_compounds_remaining_per_draw": 483,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 659,
+            "n_compounds": 483
+          }
+        }
+      },
+      "primary": "two_way",
+      "widths": {
+        "cell_line": 0.018412922360058884,
+        "compound": 0.029649303176170427,
+        "two_way": 0.07342644339962683
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "two_way": true
+      }
+    },
+    "shared_std": {
+      "n_drugs": 483,
+      "min": -0.5332590615373912,
+      "q10": -0.2114686893949939,
+      "q25": -0.15250486049552886,
+      "median": -0.07659048053923867,
+      "q75": -0.0024064769366518414,
+      "q90": 0.07602487555460838,
+      "max": 0.2602127945321291,
+      "n_positive": 119,
+      "n_negative": 364,
+      "n_tie": 0,
+      "intervals": {
+        "cell_line": {
+          "point_median": -0.07659048053923867,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.0760560019120984,
+          "ci_lo": -0.08503447012769724,
+          "ci_hi": -0.06692021831390721,
+          "width": 0.018114251813790033,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": -0.07659048053923867,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.07659048053923867,
+          "ci_lo": -0.08922952499439546,
+          "ci_hi": -0.06353262944879723,
+          "width": 0.02569689554559823,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": -0.07659048053923867,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.07750489007891996,
+          "ci_lo": -0.11111124192664303,
+          "ci_hi": -0.04369501157692487,
+          "width": 0.06741623034971816,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 483000,
+            "n_slots_dropped_lt30": 0,
+            "share_slots_dropped": 0.0,
+            "n_unique_cells_lt30": 0,
+            "median_compounds_remaining_per_draw": 483.0,
+            "min_compounds_remaining_per_draw": 483,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 659,
+            "n_compounds": 483
+          }
+        }
+      },
+      "primary": "two_way",
+      "widths": {
+        "cell_line": 0.018114251813790033,
+        "compound": 0.02569689554559823,
+        "two_way": 0.06741623034971816
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "two_way": true
+      }
+    },
+    "joint_2p": {
+      "n_drugs": 483,
+      "min": -0.1192940241763511,
+      "q10": -0.010062928500382593,
+      "q25": 0.01794610909905442,
+      "median": 0.06833115495278369,
+      "q75": 0.11599888334789443,
+      "q90": 0.15618093691745283,
+      "max": 0.30074238997907266,
+      "n_positive": 408,
+      "n_negative": 75,
+      "n_tie": 0,
+      "intervals": {
+        "cell_line": {
+          "point_median": 0.06833115495278369,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.066009311559764,
+          "ci_lo": 0.06113945815010985,
+          "ci_hi": 0.07111329031184613,
+          "width": 0.009973832161736279,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": 0.06833115495278369,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.06833115495278369,
+          "ci_lo": 0.06060483635534697,
+          "ci_hi": 0.07717200263057428,
+          "width": 0.016567166275227307,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": 0.06833115495278369,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.06580711225589489,
+          "ci_lo": 0.04964274722504105,
+          "ci_hi": 0.0820257902019092,
+          "width": 0.03238304297686815,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 483000,
+            "n_slots_dropped_lt30": 0,
+            "share_slots_dropped": 0.0,
+            "n_unique_cells_lt30": 0,
+            "median_compounds_remaining_per_draw": 483.0,
+            "min_compounds_remaining_per_draw": 483,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 659,
+            "n_compounds": 483
+          }
+        }
+      },
+      "primary": "two_way",
+      "widths": {
+        "cell_line": 0.009973832161736279,
+        "compound": 0.016567166275227307,
+        "two_way": 0.03238304297686815
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "two_way": true
+      }
+    },
+    "joint_unpen": {
+      "n_drugs": 483,
+      "min": -0.09447809262155193,
+      "q10": -0.005992091996372338,
+      "q25": 0.01814656594205441,
+      "median": 0.062171274237539265,
+      "q75": 0.11289938076455333,
+      "q90": 0.1481963201972827,
+      "max": 0.2899709758744572,
+      "n_positive": 412,
+      "n_negative": 71,
+      "n_tie": 0,
+      "intervals": {
+        "cell_line": {
+          "point_median": 0.062171274237539265,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.06138966494657737,
+          "ci_lo": 0.056754697567316006,
+          "ci_hi": 0.06613056010595744,
+          "width": 0.009375862538641436,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": 0.062171274237539265,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.062171274237539265,
+          "ci_lo": 0.05325406544902165,
+          "ci_hi": 0.07159855243468974,
+          "width": 0.01834448698566809,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": 0.062171274237539265,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.06135704339147868,
+          "ci_lo": 0.047236068665423195,
+          "ci_hi": 0.07620301750085172,
+          "width": 0.028966948835428524,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 483000,
+            "n_slots_dropped_lt30": 0,
+            "share_slots_dropped": 0.0,
+            "n_unique_cells_lt30": 0,
+            "median_compounds_remaining_per_draw": 483.0,
+            "min_compounds_remaining_per_draw": 483,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 659,
+            "n_compounds": 483
+          }
+        }
+      },
+      "primary": "two_way",
+      "widths": {
+        "cell_line": 0.009375862538641436,
+        "compound": 0.01834448698566809,
+        "two_way": 0.028966948835428524
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "two_way": true
+      }
+    },
+    "two_stage_ridge": {
+      "n_drugs": 483,
+      "min": -0.1161037334016213,
+      "q10": -0.011818682603755381,
+      "q25": 0.015851788528098376,
+      "median": 0.06858072118302355,
+      "q75": 0.11540254844229902,
+      "q90": 0.15489838682556947,
+      "max": 0.30422672801439843,
+      "n_positive": 406,
+      "n_negative": 77,
+      "n_tie": 0,
+      "intervals": {
+        "cell_line": {
+          "point_median": 0.06858072118302355,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.06535877136091219,
+          "ci_lo": 0.06034886825169785,
+          "ci_hi": 0.07052561542373625,
+          "width": 0.010176747172038404,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": 0.06858072118302355,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.0686397295756129,
+          "ci_lo": 0.06015537192928877,
+          "ci_hi": 0.07473103274755022,
+          "width": 0.014575660818261449,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": 0.06858072118302355,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.06532211059703433,
+          "ci_lo": 0.04893144859391233,
+          "ci_hi": 0.08175540631166107,
+          "width": 0.03282395771774874,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 483000,
+            "n_slots_dropped_lt30": 0,
+            "share_slots_dropped": 0.0,
+            "n_unique_cells_lt30": 0,
+            "median_compounds_remaining_per_draw": 483.0,
+            "min_compounds_remaining_per_draw": 483,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 659,
+            "n_compounds": 483
+          }
+        }
+      },
+      "primary": "two_way",
+      "widths": {
+        "cell_line": 0.010176747172038404,
+        "compound": 0.014575660818261449,
+        "two_way": 0.03282395771774874
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "two_way": true
+      }
+    },
+    "two_stage_en": {
+      "n_drugs": 483,
+      "min": -0.1428814986204234,
+      "q10": -0.009699060710836743,
+      "q25": 0.006474907274398147,
+      "median": 0.06047141114458529,
+      "q75": 0.11258861790974332,
+      "q90": 0.16000134175308398,
+      "max": 0.2929382768283557,
+      "n_positive": 381,
+      "n_negative": 75,
+      "n_tie": 27,
+      "intervals": {
+        "cell_line": {
+          "point_median": 0.06047141114458529,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.057886011595138454,
+          "ci_lo": 0.05311372680741212,
+          "ci_hi": 0.06271969479645323,
+          "width": 0.009605967989041106,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": 0.06047141114458529,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.060619464078298935,
+          "ci_lo": 0.052241411081220324,
+          "ci_hi": 0.06916077074118471,
+          "width": 0.016919359659964384,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": 0.06047141114458529,
+          "n_replicates": 1000,
+          "median_of_replicates": 0.057538613585990814,
+          "ci_lo": 0.0419607327213443,
+          "ci_hi": 0.07391656220630084,
+          "width": 0.031955829484956545,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 483000,
+            "n_slots_dropped_lt30": 0,
+            "share_slots_dropped": 0.0,
+            "n_unique_cells_lt30": 0,
+            "median_compounds_remaining_per_draw": 483.0,
+            "min_compounds_remaining_per_draw": 483,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 659,
+            "n_compounds": 483
+          }
+        }
+      },
+      "primary": "two_way",
+      "widths": {
+        "cell_line": 0.009605967989041106,
+        "compound": 0.016919359659964384,
+        "two_way": 0.031955829484956545
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "two_way": true
+      }
+    },
+    "b3": {
+      "n_drugs": 483,
+      "min": -0.5387869483911806,
+      "q10": -0.1552959980954357,
+      "q25": -0.06444893337544866,
+      "median": -0.024522116445088227,
+      "q75": 0.0037003172682507496,
+      "q90": 0.03247895370957945,
+      "max": 0.22251149321851843,
+      "n_positive": 143,
+      "n_negative": 340,
+      "n_tie": 0,
+      "intervals": {
+        "cell_line": {
+          "point_median": -0.024522116445088227,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.026120527685870837,
+          "ci_lo": -0.03078642696647674,
+          "ci_hi": -0.021302514886753797,
+          "width": 0.009483912079722944,
+          "excludes_zero": true
+        },
+        "compound": {
+          "point_median": -0.024522116445088227,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.024522116445088227,
+          "ci_lo": -0.031093347972047325,
+          "ci_hi": -0.019518887745660976,
+          "width": 0.011574460226386349,
+          "excludes_zero": true
+        },
+        "two_way": {
+          "point_median": -0.024522116445088227,
+          "n_replicates": 1000,
+          "median_of_replicates": -0.026280660258819408,
+          "ci_lo": -0.04123463447274634,
+          "ci_hi": -0.011545515536125851,
+          "width": 0.02968911893662049,
+          "excludes_zero": true,
+          "n_finite_replicates": 1000,
+          "drop": {
+            "min_cell_lines": 30,
+            "n_compound_slots": 483000,
+            "n_slots_dropped_lt30": 0,
+            "share_slots_dropped": 0.0,
+            "n_unique_cells_lt30": 0,
+            "median_compounds_remaining_per_draw": 483.0,
+            "min_compounds_remaining_per_draw": 483,
+            "n_draws_with_no_remaining_compounds": 0,
+            "n_patient_groups": 659,
+            "n_compounds": 483
+          }
+        }
+      },
+      "primary": "two_way",
+      "widths": {
+        "cell_line": 0.009483912079722944,
+        "compound": 0.011574460226386349,
+        "two_way": 0.02968911893662049
+      },
+      "excludes_zero": {
+        "cell_line": true,
+        "compound": true,
+        "two_way": true
+      }
+    }
+  },
+  "lift_joint_2p_minus_two_stage_ridge": {
+    "n_drugs": 483,
+    "min": -0.04018588267573006,
+    "q10": -0.004993884837149831,
+    "q25": -0.0022192743394677528,
+    "median": 0.0005204240087988837,
+    "q75": 0.003504101716150662,
+    "q90": 0.007642187496900045,
+    "max": 0.040844492446926506,
+    "n_positive": 273,
+    "n_negative": 210,
+    "n_tie": 0,
+    "intervals": {
+      "cell_line": {
+        "point_median": 0.0005204240087988837,
+        "n_replicates": 1000,
+        "median_of_replicates": 0.00059176451488821,
+        "ci_lo": 0.00011474258939706346,
+        "ci_hi": 0.0010995992543199413,
+        "width": 0.000984856664922878,
+        "excludes_zero": true
+      },
+      "compound": {
+        "point_median": 0.0005204240087988837,
+        "n_replicates": 1000,
+        "median_of_replicates": 0.0005204240087988837,
+        "ci_lo": 0.00010827270258030285,
+        "ci_hi": 0.0009831872954498555,
+        "width": 0.0008749145928695527,
+        "excludes_zero": true
+      },
+      "two_way": {
+        "point_median": 0.0005204240087988837,
+        "n_replicates": 1000,
+        "median_of_replicates": 0.0006425749407669434,
+        "ci_lo": -0.0003456795880012728,
+        "ci_hi": 0.0016901417731017576,
+        "width": 0.0020358213611030304,
+        "excludes_zero": false,
+        "n_finite_replicates": 1000,
+        "drop": {
+          "min_cell_lines": 30,
+          "n_compound_slots": 483000,
+          "n_slots_dropped_lt30": 0,
+          "share_slots_dropped": 0.0,
+          "n_unique_cells_lt30": 0,
+          "median_compounds_remaining_per_draw": 483.0,
+          "min_compounds_remaining_per_draw": 483,
+          "n_draws_with_no_remaining_compounds": 0,
+          "n_patient_groups": 659,
+          "n_compounds": 483
+        }
+      }
+    },
+    "primary": "two_way",
+    "widths": {
+      "cell_line": 0.000984856664922878,
+      "compound": 0.0008749145928695527,
+      "two_way": 0.0020358213611030304
+    },
+    "excludes_zero": {
+      "cell_line": true,
+      "compound": true,
+      "two_way": false
+    }
+  },
+  "joint_2p_lambda": {
+    "n_fits": 2415,
+    "lam_D": {
+      "min": 0.01,
+      "q10": 0.7880462815669912,
+      "median": 4.520353656360241,
+      "q90": 62.10169418915616,
+      "max": 1000000000.0,
+      "n_at_grid_min": 66,
+      "n_at_grid_max": 116
+    },
+    "lam_X": {
+      "min": 25.92943797404667,
+      "q10": 2043.3597178569396,
+      "median": 4893.900918477489,
+      "q90": 5298316.906283702,
+      "max": 1000000000.0,
+      "n_at_grid_min": 0,
+      "n_at_grid_max": 241
+    },
+    "lam_X_over_lam_D": {
+      "min": 2.592943797404667e-08,
+      "q10": 452.03536563602404,
+      "median": 2592.9437974046646,
+      "q90": 489390.09184774884,
+      "max": 100000000000.0
+    },
+    "boundary_counts": {
+      "lam_D_at_min": 66,
+      "lam_D_at_max": 116,
+      "lam_X_at_min": 0,
+      "lam_X_at_max": 241,
+      "either_at_boundary": 386
+    }
+  },
+  "arm_ordering_side_by_side": {
+    "gdsc2_development": {
+      "lineage_only": 0.26246068367743,
+      "two_stage_ridge": 0.3505820088328579,
+      "two_stage_en": 0.31966667066896703,
+      "expression_ridge": 0.20663392858599108,
+      "joint_2p": 0.3517180369427576,
+      "joint_unpen": 0.34596971841280355,
+      "shared_std": 0.23757526585143776,
+      "elastic_net": 0.13275167795258208
+    },
+    "ctrp_development": {
+      "b0": 0.0,
+      "b1": 0.0,
+      "b3": 0.2588380170975929,
+      "lineage_only": 0.30860384773879074,
+      "two_stage_ridge": 0.3797131429949486,
+      "two_stage_en": 0.37035396157163136,
+      "expression_ridge": 0.18987892749051952,
+      "shared_std": 0.22219812655743296,
+      "joint_2p": 0.3798914856050397,
+      "joint_unpen": 0.376664741924429
+    },
+    "gdsc2_order": [
+      "joint_2p",
+      "two_stage_ridge",
+      "joint_unpen",
+      "two_stage_en",
+      "lineage_only",
+      "shared_std",
+      "expression_ridge",
+      "elastic_net"
+    ],
+    "ctrp_order": [
+      "joint_2p",
+      "two_stage_ridge",
+      "joint_unpen",
+      "two_stage_en",
+      "lineage_only",
+      "b3",
+      "shared_std",
+      "expression_ridge",
+      "b0",
+      "b1"
+    ]
+  },
+  "prior_arms_read_not_refit": {
+    "lineage_only": "results\\runs\\v9_ctrp_replication\\oof_predictions.parquet",
+    "two_stage_ridge": "results\\runs\\v9_ctrp_replication\\oof_predictions.parquet",
+    "two_stage_en": "results\\runs\\v9_ctrp_replication\\oof_predictions.parquet",
+    "b3": "results\\runs\\v9_ctrp_replication\\oof_predictions.parquet"
+  },
+  "started_utc": "2026-08-19T22:52:40.788204+00:00",
+  "finished_utc": "2026-08-20T02:56:16.367341+00:00"
+}

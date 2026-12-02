@@ -1,0 +1,106 @@
+{
+  "run_id": "v5_sanity",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v5_sanity",
+  "trained": false,
+  "oof_source": "C:\\cellpanel\\results\\runs\\v4_two_stage_full\\oof_predictions.parquet",
+  "started_utc": "2026-08-18T12:16:33.906330+00:00",
+  "prompt1_checksums_ok": true,
+  "checks": {
+    "two_stage_ridge": {
+      "vemurafenib": {
+        "n_focal": 30,
+        "n_rest": 549,
+        "median_focal": 0.8068688267119858,
+        "median_rest": 0.9504733149564332,
+        "delta_median_focal_minus_rest": -0.14360448824444738,
+        "mannwhitney_u": 15.0,
+        "mannwhitney_pvalue_less": 1.593797075236215e-20,
+        "rank_biserial": 0.9981785063752276,
+        "rank_biserial_note": "Positive rank-biserial means the focal group has lower predicted AUC (the pre-specified direction). r = 1 - 2U/(n1 n2).",
+        "direction_holds": true,
+        "test": "vemurafenib_melanoma",
+        "drug_id": 1036,
+        "drug_name": "PLX-4720",
+        "focal_group": "melanoma (Oncotree primary disease or subtype)",
+        "rest_group": "non-melanoma",
+        "asserted_direction": "melanoma lines have lower predicted AUC",
+        "note": "GDSC2 does not screen vemurafenib by name. This check uses PLX-4720 (drug_id 1036), the GDSC2 BRAF V600E inhibitor analog already used for the \u00a74.1 sign-convention assertion."
+      },
+      "lapatinib": {
+        "n_focal": 117,
+        "n_rest": 465,
+        "median_focal": 0.866799069604772,
+        "median_rest": 0.9122726161463021,
+        "delta_median_focal_minus_rest": -0.04547354654153002,
+        "mannwhitney_u": 14624.0,
+        "mannwhitney_pvalue_less": 5.106688430825963e-15,
+        "rank_biserial": 0.46240235272493335,
+        "rank_biserial_note": "Positive rank-biserial means the focal group has lower predicted AUC (the pre-specified direction). r = 1 - 2U/(n1 n2).",
+        "direction_holds": true,
+        "test": "lapatinib_erbb2_top_quintile",
+        "drug_id": 1558,
+        "drug_name": "Lapatinib",
+        "focal_group": "top ERBB2 expression quintile",
+        "rest_group": "lower four ERBB2 quintiles",
+        "erbb2_column": "ERBB2 (2064)",
+        "erbb2_q80": 5.731997394561768,
+        "asserted_direction": "top ERBB2 quintile has lower predicted AUC"
+      }
+    },
+    "lineage_only": {
+      "vemurafenib": {
+        "n_focal": 30,
+        "n_rest": 549,
+        "median_focal": 0.801450672810998,
+        "median_rest": 0.9513243731828693,
+        "delta_median_focal_minus_rest": -0.1498737003718713,
+        "mannwhitney_u": 15.5,
+        "mannwhitney_pvalue_less": 1.571744910738334e-20,
+        "rank_biserial": 0.9981177899210686,
+        "rank_biserial_note": "Positive rank-biserial means the focal group has lower predicted AUC (the pre-specified direction). r = 1 - 2U/(n1 n2).",
+        "direction_holds": true,
+        "test": "vemurafenib_melanoma",
+        "drug_id": 1036,
+        "drug_name": "PLX-4720",
+        "focal_group": "melanoma (Oncotree primary disease or subtype)",
+        "rest_group": "non-melanoma",
+        "asserted_direction": "melanoma lines have lower predicted AUC",
+        "note": "GDSC2 does not screen vemurafenib by name. This check uses PLX-4720 (drug_id 1036), the GDSC2 BRAF V600E inhibitor analog already used for the \u00a74.1 sign-convention assertion."
+      },
+      "lapatinib": {
+        "n_focal": 117,
+        "n_rest": 465,
+        "median_focal": 0.872599593222725,
+        "median_rest": 0.9072519574998111,
+        "delta_median_focal_minus_rest": -0.03465236427708618,
+        "mannwhitney_u": 18160.5,
+        "mannwhitney_pvalue_less": 1.3291869308779552e-08,
+        "rank_biserial": 0.33239591949269365,
+        "rank_biserial_note": "Positive rank-biserial means the focal group has lower predicted AUC (the pre-specified direction). r = 1 - 2U/(n1 n2).",
+        "direction_holds": true,
+        "test": "lapatinib_erbb2_top_quintile",
+        "drug_id": 1558,
+        "drug_name": "Lapatinib",
+        "focal_group": "top ERBB2 expression quintile",
+        "rest_group": "lower four ERBB2 quintiles",
+        "erbb2_column": "ERBB2 (2064)",
+        "erbb2_q80": 5.731997394561768,
+        "asserted_direction": "top ERBB2 quintile has lower predicted AUC"
+      }
+    },
+    "vemurafenib_arm_comparison": {
+      "note": "If lineage-only passes vemurafenib as strongly as 2S-Ridge, that is expected: melanoma lineage carries that signal.",
+      "two_stage_ridge_rank_biserial": 0.9981785063752276,
+      "lineage_only_rank_biserial": 0.9981177899210686,
+      "two_stage_ridge_pvalue": 1.593797075236215e-20,
+      "lineage_only_pvalue": 1.571744910738334e-20,
+      "lineage_only_effect_at_least_as_large": false
+    },
+    "deferred": {
+      "braf_mutant_vs_wt": "Phase 2 \u2014 needs mutation data, not available in v1",
+      "egfr_mutant_vs_wt": "Phase 2 \u2014 needs mutation data, not available in v1",
+      "tp53_nutlin3": "Phase 2 \u2014 needs mutation data, not available in v1",
+      "note": "Do not substitute expression proxies for mutation status."
+    }
+  }
+}
