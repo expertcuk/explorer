@@ -6,6 +6,7 @@ Code and results for the study *Penalty structure can determine whether gene exp
 - **Reproducing the paper**: see [Reproducing the analysis](#reproducing-the-analysis) below.
 - **Run reports**: the JSON summary written by each analysis run is in [`reports/`](reports/).
 - **Pre-registration**: [`PREREGISTRATION_ctrp_frozen.md`](PREREGISTRATION_ctrp_frozen.md), committed at `1b4aa1b`.
+- **Frozen artifacts**: cell-line partitions, compound inclusion lists, identifier maps and SHA-256 manifests are in [`frozen_artifacts/`](frozen_artifacts/).
 
 ## What you need
 
@@ -173,6 +174,31 @@ The pre-registration was committed before any CTRPv2 penalty-structure run, and 
 git log --format="%h %ad %s" --date=iso      # 1b4aa1b precedes the analysis code commit
 git show --stat 1b4aa1b                      # adds only PREREGISTRATION_ctrp_frozen.md
 grep preregistration_commit reports/v15_ctrp_frozen/ctrp_frozen_report.json
+```
+
+### Frozen artifacts
+
+`frozen_artifacts/` holds byte-identical copies of the small files that fix the study design, at the paths the pipeline uses:
+
+| File | Content |
+|---|---|
+| `data/processed/partition.parquet` | GDSC2 cell lines: patient group, development or frozen split, fold, lineage |
+| `data/processed/ctrp/partition.parquet` | The same for CTRPv2 |
+| `results/inclusion.json`, `data/processed/ctrp/inclusion.json` | Compounds included and excluded, with the rule applied |
+| `data/processed/cell_crosswalk.parquet` | DepMap to Sanger cell-line identifiers |
+| `data/processed/compound_map.parquet`, `data/processed/ctrp/compound_map.parquet` | Compound identifiers and InChIKeys |
+| `data/processed/collapse_map.json`, `data/processed/ctrp/collapse_map.json` | Raw to collapsed lineage labels |
+| `data/interim/pubchem_inchikey_cache.json` | The PubChem InChIKey resolutions used for cross-screen matching |
+| `results/immutable_checksums.json`, `results/ctrp_immutable_checksums.json` | SHA-256 of every frozen file, recorded when it was created |
+| `results/raw_checksums.json` | SHA-256 of every downloaded source file |
+
+Processed response and expression matrices are not redistributed. The pipeline regenerates them from the source files, and the manifests record their checksums.
+
+Check the committed copies, or a reproduction, against the manifests:
+
+```bash
+python scripts/verify_frozen_artifacts.py            # committed copies
+python scripts/verify_frozen_artifacts.py --tree .   # files regenerated in data/ and results/
 ```
 
 ### Tests

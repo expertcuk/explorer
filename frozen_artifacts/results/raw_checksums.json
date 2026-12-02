@@ -1,0 +1,73 @@
+{
+  "gdsc2_dose_response": {
+    "path": "C:\\cellpanel\\data\\raw\\GDSC2_fitted_dose_response_27Oct23.xlsx",
+    "sha256": "f950a7027be265f8a7a74220a27fd18cbd368485349bd8c2048e88bb1cd07560",
+    "bytes": "21330376",
+    "status": "ok"
+  },
+  "gdsc_cell_lines": {
+    "path": "C:\\cellpanel\\data\\raw\\Cell_Lines_Details.xlsx",
+    "sha256": "5520e779d25469f864de9cc5d42b99bf9632bd346607c0ee6a9ebad7ece17ac3",
+    "bytes": "117316",
+    "status": "ok"
+  },
+  "gdsc_compounds": {
+    "path": "C:\\cellpanel\\data\\raw\\screened_compounds_rel_8.5.csv",
+    "sha256": "d3cbb8b595980b36bf92d54af1da1dd995d2e2ce624c7cc70aacf2a754dce782",
+    "bytes": "46414",
+    "status": "ok"
+  },
+  "cmp_model_list": {
+    "path": "C:\\cellpanel\\data\\raw\\model_list.csv.gz",
+    "sha256": "333affaa690c9f7e517467a6f78b00ffb418cb8449e2eb1cc5d93d85f7b0862e",
+    "bytes": "145029",
+    "status": "ok"
+  },
+  "depmap_model": {
+    "path": "C:\\cellpanel\\data\\raw\\Model.csv",
+    "sha256": "a4cac376131b41aa10b60a075b11c80264bfa860a5509d22cde259c5e85867f8",
+    "bytes": "559182",
+    "status": "ok"
+  },
+  "depmap_expression": {
+    "path": "C:\\cellpanel\\data\\raw\\OmicsExpressionProteinCodingGenesTPMLogp1.csv",
+    "sha256": "39eff342bbbbe0a40208545e93a69cc85a945899592f9d683f87e3b2bb121670",
+    "bytes": "460868099",
+    "status": "ok"
+  },
+  "depmap_mutations": {
+    "path": "C:\\cellpanel\\data\\raw\\OmicsSomaticMutations.csv",
+    "sha256": "a7af37643acc75e42946ba4a74767c4250ec588b264ecc0f0d0f818b7f42c35d",
+    "bytes": "314336675",
+    "status": "ok"
+  },
+  "depmap_mutations_hotspot": {
+    "path": "C:\\cellpanel\\data\\raw\\OmicsSomaticMutationsMatrixHotspot.csv",
+    "sha256": "a767624f6ee1997d2d6644f37796bbe486f58687c4c297ccd1972050b9c73468",
+    "bytes": "3874822",
+    "status": "ok"
+  },
+  "depmap_copy_number": {
+    "path": "C:\\cellpanel\\data\\raw\\OmicsCNGene.csv",
+    "sha256": "e2181126d4d2df375584b03fcd758b3ed6c48d95f10aa699966571b90a2e9b1c",
+    "bytes": "817586811",
+    "status": "ok"
+  },
+  "ctrpv2_archive": {
+    "path": "C:\\cellpanel\\data\\raw\\CTRPv2.0_2015_ctd2_ExpandedDataset.zip",
+    "status": "error: Downloaded CTRPv2.0_2015_ctd2_ExpandedDataset.zip is only 4063 bytes (min_bytes=1000000); treating as a failed fetch"
+  },
+  "cellosaurus": {
+    "path": "C:\\cellpanel\\data\\raw\\cellosaurus.txt",
+    "sha256": "b225da548b65e8db10597759bc152c78b1b9d23e123494744510d7569cf4ab3b",
+    "bytes": "122297334",
+    "status": "ok"
+  },
+  "ctrpv2_pset": {
+    "path": "C:\\cellpanel\\data\\raw\\PSet_CTRPv2.rds",
+    "sha256": "95c74304c08912f69d5e35e2863c1fe248cd0cbd21ade282a5e4e45200ee442e",
+    "bytes": "40707609",
+    "status": "ok",
+    "source": "PharmacoGx CTRPv2 PSet (Zenodo 7826870); original Broad CTD^2 release"
+  }
+}

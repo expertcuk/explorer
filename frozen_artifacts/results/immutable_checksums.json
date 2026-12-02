@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-08-16T13:58:09.782836+00:00",
+  "algorithm": "SHA256",
+  "files": [
+    {
+      "path": "data/processed/partition.parquet",
+      "sha256": "2c0cf8db014868b119b22c8d8d12f977f9368ff3104f2105328303f610198f0a",
+      "size_bytes": 14940
+    },
+    {
+      "path": "data/processed/response_long.parquet",
+      "sha256": "a42a67ef453925b8b7ddedb3fa17cd95fbbc992f42cb2f12a5236a49609af636",
+      "size_bytes": 1345379
+    },
+    {
+      "path": "data/processed/expression_development.parquet",
+      "sha256": "ef4f6e718283d6ae71943f3b8bc9d9d741e56d9538a10c4b4d62088a28821932",
+      "size_bytes": 49914792
+    },
+    {
+      "path": "data/processed/cell_crosswalk.parquet",
+      "sha256": "812e1ddf06e9be3edfaff52d3b0137947c9e4af784d325c751b031bda08d8850",
+      "size_bytes": 23884
+    },
+    {
+      "path": "data/processed/compound_map.parquet",
+      "sha256": "6d414ede57cb2b1f39b8cec3995e2e7910cb7d9ff7600c26626878e0e88ecea2",
+      "size_bytes": 1956
+    },
+    {
+      "path": "data/processed/collapse_map.json",
+      "sha256": "ce42091e8995d58436ca6479307023be35a86c8e9c4165901920f96e2e716bbf",
+      "size_bytes": 754
+    },
+    {
+      "path": "results/inclusion.json",
+      "sha256": "ea357953a613bf966ed8ef8b45ef5558f8d4bcb7bfe202fa976a007d0d094cbb",
+      "size_bytes": 3681
+    }
+  ],
+  "config_keys": {
+    "seed": 42,
+    "partition.frozen_fraction": 0.15,
+    "partition.n_folds": 5,
+    "evaluation.min_auc_iqr": 0.015321
+  },
+  "config_keys_sha256": "abfb239f5efd424093df1d2eb272fe1be20f760c79adcc66fe4f01157f0578e9"
+}
