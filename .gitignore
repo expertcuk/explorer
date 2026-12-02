@@ -1,7 +1,8 @@
 # Data and run artifacts — never commit. Partition and other frozen
 # artifacts live under these trees; they are pinned by
-# results/immutable_checksums.json, not by git.
-data/
+# results/immutable_checksums.json, not by git. Copies of the small frozen
+# artifacts are committed under frozen_artifacts/.
+/data/
 
 # Keep the Explorer bundle; ignore every other results path.
 results/*

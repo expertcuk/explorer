@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-08-18T23:10:10.123769+00:00",
+  "algorithm": "SHA256",
+  "note": "CTRP-only frozen artifacts. Parallel to results/immutable_checksums.json; the original Prompt 1 file is not modified.",
+  "files": [
+    {
+      "path": "data/processed/ctrp/partition.parquet",
+      "sha256": "33076b656cc0ff808051662b826f012421f72d8b0cedbef84d2857ceb0f586ae",
+      "size_bytes": 16300
+    },
+    {
+      "path": "data/processed/ctrp/response_long.parquet",
+      "sha256": "cfe52d551dbbe201c7018d537eccf374633eaafa1f97691a7ff24fca4acfe4a8",
+      "size_bytes": 1098247
+    },
+    {
+      "path": "data/processed/ctrp/inclusion.json",
+      "sha256": "655f140b2eaa4539f2b1ad40acfd3d987b113c6fc5961c6a1e8875cf382bda9a",
+      "size_bytes": 5849
+    }
+  ]
+}
