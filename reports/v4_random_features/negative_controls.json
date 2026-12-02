@@ -1,0 +1,114 @@
+{
+  "run_id": "v4_random_features",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v4_random_features",
+  "mode": "random_features",
+  "seed": 42,
+  "rng": "numpy.random.RandomState",
+  "n_drugs": 266,
+  "n_fits_lineage": 1330,
+  "n_fits_ridge": 1330,
+  "n_fits_en": 1330,
+  "n_skip_lineage": 0,
+  "n_skip_ridge": 0,
+  "n_skip_en": 0,
+  "shared_fold_transforms_unchanged": true,
+  "prompt1_checksums_ok": true,
+  "fold_transforms_dir": "C:\\cellpanel\\results\\runs\\v4_random_features\\fold_transforms",
+  "wall_seconds": {
+    "transforms": 8.569652,
+    "lineage_only": 266.560011,
+    "two_stage_ridge": 1864.613991,
+    "two_stage_en": 1173.140364,
+    "total": 3312.884018
+  },
+  "lineage_only": {
+    "name": "lineage_only",
+    "n": 266,
+    "median": 0.26246068367743,
+    "q10": 0.08535121312049601,
+    "q25": 0.169608831177243,
+    "q75": 0.34894130856227495,
+    "q90": 0.4162079061804067,
+    "mean": 0.25707791462776386,
+    "share_spearman_ge": {
+      "0.2": 0.6766917293233082,
+      "0.3": 0.40601503759398494
+    }
+  },
+  "two_stage_ridge": {
+    "name": "two_stage_ridge",
+    "n": 266,
+    "median": 0.2531154463255456,
+    "q10": 0.06408061291654797,
+    "q25": 0.15676087704799768,
+    "q75": 0.3453739093655795,
+    "q90": 0.410707916846143,
+    "mean": 0.24806843455382344,
+    "share_spearman_ge": {
+      "0.2": 0.631578947368421,
+      "0.3": 0.40601503759398494
+    }
+  },
+  "two_stage_en": {
+    "name": "two_stage_en",
+    "n": 266,
+    "median": 0.26024970843913336,
+    "q10": 0.08659415187107358,
+    "q25": 0.16052845638064972,
+    "q75": 0.34581859817324095,
+    "q90": 0.4147240671363768,
+    "mean": 0.2544518201707314,
+    "share_spearman_ge": {
+      "0.2": 0.6616541353383458,
+      "0.3": 0.40601503759398494
+    }
+  },
+  "lift_two_stage_ridge_minus_lineage": {
+    "n_drugs": 266,
+    "min": -0.17667881074514213,
+    "q10": -0.028416983642047346,
+    "q25": -0.01619389688853947,
+    "median": -0.0054991389746035235,
+    "q75": 0.0018120366791915948,
+    "q90": 0.010850817709793903,
+    "max": 0.1990417610798601,
+    "n_positive": 82,
+    "n_negative": 184,
+    "n_tie": 0
+  },
+  "lift_two_stage_en_minus_lineage": {
+    "n_drugs": 266,
+    "min": -0.08423316113690638,
+    "q10": -0.011707434493332211,
+    "q25": 0.0,
+    "median": 0.0,
+    "q75": 0.0,
+    "q90": 0.0,
+    "max": 0.07462466352992225,
+    "n_positive": 20,
+    "n_negative": 58,
+    "n_tie": 188
+  },
+  "two_stage_en_stage2_intercept_only": {
+    "n_fits": 1330,
+    "n_intercept_only": 1229,
+    "intercept_only_fraction": 0.9240601503759398
+  },
+  "two_stage_ridge_stage2_alpha": {
+    "min": 0.01,
+    "q10": 6020.894493336125,
+    "median": 1000000000.0,
+    "q90": 1000000000.0,
+    "max": 1000000000.0,
+    "n_at_grid_min": 3,
+    "n_at_grid_max": 682,
+    "mode_alpha": 1000000000.0,
+    "mode_count": 682,
+    "mode_at_boundary": true,
+    "grid_min": 0.01,
+    "grid_max": 1000000000.0,
+    "n_finite": 1330,
+    "boundary_note": "mode sits at the upper grid bound (1e+09, 682 of 1330 fits)"
+  },
+  "note": "Residualized expression replaced by a random matrix of identical shape and train-fold scale, generated once per fold. Lineage one-hot unchanged."
+}

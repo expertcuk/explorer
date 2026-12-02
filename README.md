@@ -159,6 +159,7 @@ Every run records its resolved configuration, package versions and the git commi
 | Bootstrap design audit | `reports/v12_resampling_audit/` |
 | GDSC2 frozen holdout | `reports/v8_frozen_final/` |
 | Removal of general chemosensitivity | `reports/v7_chemosensitivity/` |
+| Negative controls: label permutation and random features | `reports/v4_shuffle/`, `reports/v4_random_features/` |
 | CTRPv2 replication, shared compounds, response sign check | `reports/v9_ctrp_replication/`, `reports/sign_check.json` |
 | CTRPv2 penalty structure (development) | `reports/v14_ctrp_penalty/` |
 | CTRPv2 pre-registered frozen test | `reports/v15_ctrp_frozen/` |

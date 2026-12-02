@@ -1,0 +1,178 @@
+{
+  "block": "0c",
+  "run_id": "v2_sample_diag",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v2_sample_diag",
+  "started_utc": "2026-08-16T20:58:55.230475+00:00",
+  "finished_utc": "2026-08-16T21:10:20.459235+00:00",
+  "wall_seconds": 685.22876,
+  "seed": 42,
+  "l1_ratio_grid": [
+    0.01,
+    0.05,
+    0.1,
+    0.3,
+    0.5,
+    0.9,
+    0.99
+  ],
+  "n_drugs_sampled": 30,
+  "n_fits": 150,
+  "drug_ids": [
+    1026,
+    1030,
+    1032,
+    1047,
+    1069,
+    1073,
+    1529,
+    1578,
+    1580,
+    1613,
+    1615,
+    1632,
+    1634,
+    1706,
+    1738,
+    1810,
+    1826,
+    1828,
+    1839,
+    1844,
+    1845,
+    1855,
+    1912,
+    1918,
+    1925,
+    1936,
+    1941,
+    2107,
+    2109,
+    2362
+  ],
+  "repeat_drug_ids": [
+    1826,
+    1706,
+    1578,
+    1925,
+    1030
+  ],
+  "sample_path": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\block0c_sample.json",
+  "n_jobs_drugs": 4,
+  "intercept_only_fraction": 0.4066666666666667,
+  "n_intercept_only": 61,
+  "n_nonzero": {
+    "min": 0.0,
+    "q10": 0.0,
+    "median": 29.0,
+    "q90": 95.0,
+    "max": 151.0
+  },
+  "l1_ratio_counts": {
+    "0.01": 87,
+    "0.05": 9,
+    "0.1": 3,
+    "0.3": 3,
+    "0.5": 0,
+    "0.9": 0,
+    "0.99": 48
+  },
+  "n_fits_new_grid_l1": 99,
+  "alpha_over_alpha_max": {
+    "min": 0.1,
+    "q10": 0.2154434690031884,
+    "median": 0.464158883361278,
+    "q90": 1.0,
+    "max": 1.0,
+    "fraction_ge_0_95": 0.4066666666666667,
+    "fraction_ge_0_99": 0.4066666666666667
+  },
+  "convergence_warnings": {
+    "n_from_worker_catch": 0,
+    "n_from_worker_log_lines": 0,
+    "n_from_log_grep": 0,
+    "log_path": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\block0c_warnings.log",
+    "grep": {
+      "n_from_log_grep": 0,
+      "files_scanned": [
+        "block0c.log",
+        "block0c_warnings.log",
+        "pipeline.log",
+        "repeat5_warnings.log"
+      ],
+      "hits": []
+    }
+  },
+  "lineage_selection": {
+    "n_fits": 150,
+    "fraction_fits_with_any_lineage": 0.26,
+    "mean_n_lineage_features_per_fit": 0.3333333333333333,
+    "mean_n_gene_features_per_fit": 35.44,
+    "share_nonzero_coefficients_that_are_lineage": 0.009317927692881103,
+    "n_nonzero_lineage_rows": 50,
+    "n_nonzero_coefficient_rows": 5366,
+    "lineage_feature_selection_counts": {
+      "lineage::Lymphoid": 38,
+      "lineage::Myeloid": 11,
+      "lineage::Esophagus/Stomach": 1
+    }
+  },
+  "vs_v1_grid_narrow": {
+    "archived_path": "C:\\cellpanel\\results\\runs\\v1_grid_narrow\\block0c_oof.parquet",
+    "n_rows_new": 15858,
+    "n_rows_archived": 15858,
+    "n_rows_matched": 15858,
+    "n_rows_new_only": 0,
+    "n_rows_archived_only": 0,
+    "n_finite_pairs": 15858,
+    "max_abs_deviation": 0.11240938869486372,
+    "median_abs_deviation": 0.0,
+    "n_rows_with_nonzero_diff": 5889
+  },
+  "intra_run_repeat5": {
+    "cached_path": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\block0c_oof.parquet",
+    "atol": 1e-10,
+    "n_rows_new": 2597,
+    "n_rows_cached": 2597,
+    "n_rows_matched": 2597,
+    "n_rows_new_only": 0,
+    "n_rows_cached_only": 0,
+    "n_nan_new": 0,
+    "n_nan_cached": 0,
+    "n_finite_pairs": 2597,
+    "max_abs_deviation": 0.0,
+    "n_rows_exceeding_atol": 0,
+    "passed": true
+  },
+  "fold_transforms_unchanged": true,
+  "cpu": {
+    "n_samples": 57,
+    "min": 117.0,
+    "median": 391.0,
+    "mean": 370.280701754386,
+    "max": 412.0,
+    "interpretation": "near 400% is the expected 4-core saturation; near 100% means the drug-loop is not engaging; well above 400% with poor throughput suggests BLAS oversubscription"
+  },
+  "fit_summary": {
+    "n_drug_fold_fits": 150,
+    "n_drug_fold_skipped": 0,
+    "n_drugs_evaluated": 30,
+    "coefficient_store": {
+      "coefficients": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\block0c_coefficients.parquet",
+      "fit_meta": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\block0c_fit_meta.parquet",
+      "stability": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\block0c_coefficient_stability.parquet",
+      "oof": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\block0c_oof.parquet",
+      "warnings": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\block0c_warnings.log"
+    }
+  },
+  "repeat_summary": {
+    "n_drug_fold_fits": 25,
+    "n_drug_fold_skipped": 0,
+    "coefficient_store": {
+      "coefficients": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\repeat5_coefficients.parquet",
+      "fit_meta": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\repeat5_fit_meta.parquet",
+      "stability": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\repeat5_coefficient_stability.parquet",
+      "oof": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\repeat5_oof.parquet",
+      "warnings": "C:\\cellpanel\\results\\runs\\v2_sample_diag\\repeat5_warnings.log"
+    }
+  }
+}
