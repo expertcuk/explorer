@@ -1,0 +1,114 @@
+{
+  "run_id": "v4_shuffle",
+  "run_dir": "C:\\cellpanel\\results\\runs\\v4_shuffle",
+  "mode": "shuffle",
+  "seed": 42,
+  "rng": "numpy.random.RandomState",
+  "n_drugs": 266,
+  "n_fits_lineage": 1330,
+  "n_fits_ridge": 1330,
+  "n_fits_en": 1330,
+  "n_skip_lineage": 0,
+  "n_skip_ridge": 0,
+  "n_skip_en": 0,
+  "shared_fold_transforms_unchanged": true,
+  "prompt1_checksums_ok": true,
+  "fold_transforms_dir": "C:\\cellpanel\\results\\runs\\v4_shuffle\\fold_transforms",
+  "wall_seconds": {
+    "transforms": 4.76112,
+    "lineage_only": 229.570295,
+    "two_stage_ridge": 1743.763321,
+    "two_stage_en": 6394.729241,
+    "total": 8372.823977
+  },
+  "lineage_only": {
+    "name": "lineage_only",
+    "n": 266,
+    "median": 0.0012705300813792572,
+    "q10": -0.0764345144232326,
+    "q25": -0.038478737591124634,
+    "q75": 0.04267518343028796,
+    "q90": 0.08316401402925813,
+    "mean": 0.0015476746360157455,
+    "share_spearman_ge": {
+      "0.2": 0.0037593984962406013,
+      "0.3": 0.0
+    }
+  },
+  "two_stage_ridge": {
+    "name": "two_stage_ridge",
+    "n": 266,
+    "median": 0.0005824177095586983,
+    "q10": -0.08360247177393765,
+    "q25": -0.03914068754504011,
+    "q75": 0.04146570685794607,
+    "q90": 0.08660503875008549,
+    "mean": 0.0019083558071929171,
+    "share_spearman_ge": {
+      "0.2": 0.0,
+      "0.3": 0.0
+    }
+  },
+  "two_stage_en": {
+    "name": "two_stage_en",
+    "n": 266,
+    "median": 0.008879364838389012,
+    "q10": -0.06751999906670926,
+    "q25": -0.03269587059181516,
+    "q75": 0.04690839108595818,
+    "q90": 0.08415060874242321,
+    "mean": 0.005449016342089591,
+    "share_spearman_ge": {
+      "0.2": 0.0,
+      "0.3": 0.0
+    }
+  },
+  "lift_two_stage_ridge_minus_lineage": {
+    "n_drugs": 266,
+    "min": -0.1984776447010082,
+    "q10": -0.07943812648327797,
+    "q25": -0.045357881024503235,
+    "median": -0.009986935457725273,
+    "q75": 0.03581113121316486,
+    "q90": 0.09457665884509953,
+    "max": 0.22804452794703722,
+    "n_positive": 113,
+    "n_negative": 153,
+    "n_tie": 0
+  },
+  "lift_two_stage_en_minus_lineage": {
+    "n_drugs": 266,
+    "min": -0.12953891633077042,
+    "q10": 0.0,
+    "q25": 0.0,
+    "median": 0.0,
+    "q75": 0.0,
+    "q90": 0.014158942257732794,
+    "max": 0.2469543942370792,
+    "n_positive": 38,
+    "n_negative": 23,
+    "n_tie": 205
+  },
+  "two_stage_en_stage2_intercept_only": {
+    "n_fits": 1330,
+    "n_intercept_only": 1220,
+    "intercept_only_fraction": 0.9172932330827067
+  },
+  "two_stage_ridge_stage2_alpha": {
+    "min": 703.8135554931562,
+    "q10": 14208.308325339238,
+    "median": 2453751.106639817,
+    "q90": 1000000000.0,
+    "max": 1000000000.0,
+    "n_at_grid_min": 0,
+    "n_at_grid_max": 656,
+    "mode_alpha": 1000000000.0,
+    "mode_count": 656,
+    "mode_at_boundary": true,
+    "grid_min": 0.01,
+    "grid_max": 1000000000.0,
+    "n_finite": 1330,
+    "boundary_note": "mode sits at the upper grid bound (1e+09, 656 of 1330 fits)"
+  },
+  "note": "Within-drug AUC permutation, then residualization/gene selection/scaling and all three arms refit under the existing fold structure."
+}
