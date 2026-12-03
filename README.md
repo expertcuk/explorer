@@ -215,5 +215,5 @@ MIT. See [`LICENSE`](LICENSE).
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). A preprint describing the study is in preparation; this section will link to it once posted.
+See [`CITATION.cff`](CITATION.cff). The preprint describing the study is available at https://doi.org/10.5281/zenodo.24796609.
 
